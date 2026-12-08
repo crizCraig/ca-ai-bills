@@ -1,5 +1,5 @@
 {
- "updated": "Dec 8, 2026, 3:29PM PT",
+ "updated": "Dec 8, 2026, 3:43PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -5109,9 +5109,127 @@
     "followers": 8166,
     "as_of": "2026-12-08T23:29Z"
    }
+  },
+  {
+   "who": "Zvi Mowshowitz (@TheZvi)",
+   "affiliation": "Don't Worry About the Vase (blogger, per X bio)",
+   "category": "press",
+   "date": "2026-12-08",
+   "platform": "X",
+   "url": "https://x.com/TheZvi/status/2130440868783878428",
+   "quote": "We got two important bills on December 7 in California, AB 1 and SB 27. This post examines them both.",
+   "text": "https://x.com/i/article/2130440609940766720",
+   "bills": [
+    "AB 1",
+    "SB 27",
+    "SB 11"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "title": "Reads AB 1 and SB 27 in a long X article",
+   "truncated": true,
+   "posted": "2026-12-08T23:14:19Z",
+   "metrics": {
+    "views": 1029,
+    "likes": 3,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 46520,
+    "as_of": "2026-12-08T23:42Z"
+   }
+  },
+  {
+   "who": "Rohan Paul (@rohanpaul_ai)",
+   "affiliation": "AI newsletter (per X bio)",
+   "category": "press",
+   "date": "2026-12-08",
+   "platform": "X",
+   "url": "https://x.com/rohanpaul_ai/status/2130443810845110552",
+   "quote": "Frontier developers would publish monthly, independently verified reports splitting compute among risk mitigation, R&D and serving customers.",
+   "text": "State Senator Josh Becker's bill would let a state emergency agency cap frontier labs' AI research compute and RSI compute.\n\nThe Keeping Human Control of AI Act, filed as SB 27, targets recursive self-improvement: AI building its own successors. \n\nFrontier developers would publish monthly, independently verified reports splitting compute among risk mitigation, R&D and serving customers.\n\nThose reports would inform the California Governor's Office of Emergency Services (CalOES), which could limit R&D compute or delay internal use of research-automating models.",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "title": "Summarizes SB 27 compute reporting and limits",
+   "quoted": {
+    "text": "Dario Amodei welcomed California bills lowering the frontier AI threshold enough to cover Claude Opus 5.5.\n\nfor context, California's AI safety law picks which models to regulate by counting the calculations used to train them. The cutoff is 10^26 operations, and Amodei says Claude Opus 5.5 came in under it.\n\nSeveral new bills would cut it 10x, to 10^25, but only for firms spending or earning above a set amount, $1B a year in one bill.\n\nHe says that catches Anthropic and other giants while sparing most startups.\n\nThe ASSURE Act would station state-appointed safety evaluators inside the biggest AI labs and let California's emergency agency pause a model's training or launch.\n\nA Senate bill, the Keeping Human Control of AI Act, would cap compute for recursive self-improvement and make labs wait before using new models to build successors.",
+    "name": "Rohan Paul",
+    "handle": "rohanpaul_ai",
+    "url": "https://x.com/rohanpaul_ai/status/2130432722728628565"
+   },
+   "posted": "2026-12-08T23:26:00Z",
+   "metrics": {
+    "views": 896,
+    "likes": 1,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 163065,
+    "as_of": "2026-12-08T23:42Z"
+   }
+  },
+  {
+   "who": "MTS (@MTSlive)",
+   "affiliation": "MTS media account ('Chronicling the singularity', per X bio)",
+   "category": "press",
+   "date": "2026-12-08",
+   "platform": "X",
+   "url": "https://x.com/MTSlive/status/2130444163787440575",
+   "quote": "Dario Amodei says a compute loophole left Opus 5.5 outside AI safety regulation.",
+   "text": "SITUATION EXPLAINED: Dario Amodei says a compute loophole left Opus 5.5 outside AI safety regulation.\n\nNew California bills would close it by lowering the threshold from 10^26 to 10^25 FLOPs.\n\nHe says Anthropic is \"broadly happy\" to see the bills, which would cover his company while spending thresholds, like $1B a year in one bill, keep most startups exempt.",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "title": "Relays Amodei comments on frontier threshold",
+   "quoted": {
+    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human Control of AI Act, and others. It’s too early for us to take a position on them, but I can offer some initial thoughts. Generally, our views will aim to be consistent with the five principles laid out in my essay ‘We Must Pace the Frontier, Part 2’. Some elements we see as positive in these bills on a first read: • Multiple bills reduce the compute threshold for frontier models from 10^26 to 10^25, closing an important loophole where, e.g., Opus 5.5 would not have been subject to regulation. Because this is combined with a spending or revenue threshold ($1B/year in one of the bills), most startups will continue to be exempt while Anthropic and other large players will be covered. • Some of the bills include embedded evaluators (principle 3 in my essay), an important measure. • One bill strengthens whistleblower protections, which we are supportive of. • The bills don’t shield AI companies from liability — we agree with this. • One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support. …",
+    "name": "Dario Amodei",
+    "handle": "DarioAmodei",
+    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "truncated": true
+   },
+   "posted": "2026-12-08T23:27:25Z",
+   "metrics": {
+    "views": 1267,
+    "likes": 6,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 603704,
+    "as_of": "2026-12-08T23:42Z"
+   }
+  },
+  {
+   "who": "Daniel Kokotajlo (@DKokotajlo)",
+   "affiliation": "AI Futures Project; ex-OpenAI",
+   "category": "safety org",
+   "date": "2026-12-08",
+   "platform": "X",
+   "url": "https://x.com/DKokotajlo/status/2130444649747669069",
+   "quote": "We support both, but we're especially excited about SB 27, the Keeping Human Control of AI Act from Senator Becker.",
+   "text": "We at AIFP are very excited about the recent CA AI bills. We support both, but we're especially excited about SB 27, the Keeping Human Control of AI Act from Senator Becker.\n\nSB 27 could meaningfully slow down AI capabilities R&D in two ways.\n\n1. Implementing a \"waiting period\" of X months after a new model is trained before it can be used for AI R&D (see also @dwarkesh_sp's recent proposal, which adds that the model must be publicly deployed during the waiting period -- great idea, we say. If it's too dangerous for the public, it's too dangerous for RSI.)\n2. Limiting companies to using at most Y% of their compute on AI R&D, with the rest going to other things like serving customers\n\nThese are two of the four things we recommended a few months ago in \"How to Pace the US Frontier.\" Depending on the values of X and Y (which are yet to be determined...), this could meaningfully\"pace the frontier,\" i.e. slow down the rate of AI capabilities progress at the big AI companies by something like one half or three quarters. That would buy us more time to come up with a plan and prepare, more time for the world to wake up more, more time for more safety research, more time for the companies to improve their safety and security practices, etc.\n\nWhile we're overall quite excited about this bill, two things seem important to fix.\n\n1. The waiting period only applies to models trained with more than 10^25 FLOP. But algorithmic progress is fast enough that very good models can be trained with less compute, and those wouldn't be covered. This seems bad. The threshold should either drop to something like 10^22 FLOP or apply to all \"foundation models.\" To be clear we aren't concerned here about small startups or academics, we are trying to regulate the big AI companies that are pushing the frontier of general-purpose AI agents.\n\n2. The bill kicks in April 2027. My median for AI that's better than the best human AI researchers at AI R&D is around May 2027. So X and Y need to be aggressive -- closer to slamming the brakes than tapping the brakes -- and even then it might be too late. I'm worried that the companies will manage to water down this bill and pick weaksauce values of X and Y like 3 months and 20%. Those values would have been fine years ago, but given how long we are waiting to do this, we have to do the more intense version. Our policy explorer linked below uses the AI Futures Model to predict the effects of different values of X and Y -- you can plug in different values and see the forecasted AI timelines that result!\n\nOverall, though, this is a big step in the right direction, and I'm very excited to see CA doing something here!",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "title": "Supports SB 27, urges stronger thresholds and timing",
+   "posted": "2026-12-08T23:29:20Z",
+   "metrics": {
+    "views": 1731,
+    "likes": 44,
+    "replies": 3,
+    "reposts": 4,
+    "followers": 65517,
+    "as_of": "2026-12-08T23:42Z"
+   }
   }
  ],
- "last_added": "Dec 8, 2026, 3:19PM PT",
+ "last_added": "Dec 8, 2026, 3:43PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
