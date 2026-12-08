@@ -5121,12 +5121,11 @@
    "text": "https://x.com/i/article/2130440609940766720",
    "bills": [
     "AB 1",
-    "SB 27",
-    "SB 11"
+    "SB 27"
    ],
-   "stance": "neutral-informational",
+   "stance": "support",
    "confidence": "verified",
-   "title": "Reads AB 1 and SB 27 in a long X article",
+   "title": "Endorses AB 1 and SB 27",
    "truncated": true,
    "posted": "2026-12-08T23:14:19Z",
    "metrics": {
