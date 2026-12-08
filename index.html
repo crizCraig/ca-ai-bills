@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California Frontier AI Bills, 2027–28 Session</title>
+
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<style>
+  :root{
+    --bg:#0F1115; --panel:#181B22; --panel-2:#1E222A; --ink:#F6F1E7; --ink-2:#D3CCBE; --ink-3:#A9A294;
+    --line:#3A3F4A; --line-2:#2C3039;
+    --accent:#E3B464; --accent-ink:#F2D296; --accent-soft:#2E2618;
+    --link:#AFCBF5; --mark:#4A3A1C;
+    --sup:#93C9A6; --opp:#E59B86; --neu:#A9B6D8;
+    --glow:radial-gradient(1200px 400px at 20% -10%,rgba(210,164,88,.10),transparent 60%);
+    --ff-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --ff-body:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --ff-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  :root[data-theme="light"]{
+    --bg:#F7F3EA; --panel:#FFFDF8; --panel-2:#F0EBE0; --ink:#14120F; --ink-2:#3B362F; --ink-3:#5E574C;
+    --line:#C8BEAC; --line-2:#DCD3C3;
+    --accent:#8A5512; --accent-ink:#6A400B; --accent-soft:#F1E3C8;
+    --link:#1F4A86; --mark:#F7E2A6;
+    --sup:#2E7A4E; --opp:#A9452F; --neu:#4A5E92;
+    --glow:radial-gradient(1200px 400px at 20% -10%,rgba(154,100,32,.08),transparent 60%);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:clip}
+  .item,.sum,.bill li,.note{overflow-wrap:break-word}
+  body{margin:0;background:var(--glow),var(--bg);background-attachment:fixed;color:var(--ink);font:19px/1.65 var(--ff-body);font-feature-settings:"onum","kern";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+  .prose,.sub,.note{max-width:860px}
+  header{border-bottom:1px solid var(--line);padding:64px 0 28px}
+  .eyebrow{font:500 12px/1 var(--ff-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font:600 54px/1.05 var(--ff-display);letter-spacing:-.01em;margin:14px 0 14px}
+  h2{font:600 28px/1.2 var(--ff-display);margin:64px 0 18px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font:600 23px/1.3 var(--ff-display);margin:0 0 6px}
+  .sub{color:var(--ink-2);margin:0;font-size:20px}
+  nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px;font:13px/1.6 var(--ff-mono)}
+  nav a{color:var(--ink-3);text-decoration:none} nav a:hover{color:var(--accent)}
+  .theme{position:absolute;top:20px;right:24px;font:12px var(--ff-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+  .theme:hover{color:var(--ink);border-color:var(--ink-3)}
+  main{padding-bottom:96px}
+  p{margin:0 0 1em}
+  a{color:var(--link);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 35%,transparent);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--link)}
+  b{font-weight:600}
+  .tbl{overflow-x:auto;margin:8px 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+  th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line-2)}
+  th{font:500 11.5px/1.4 var(--ff-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)}
+  td a{white-space:nowrap}
+  .bill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 40px 26px;margin:28px 0}
+  .cols{display:block}
+  .cols>div{min-width:0}
+  @media (max-width:980px){.cols{grid-template-columns:1fr}}
+  .meta{color:var(--ink-3);font:13px/1.7 var(--ff-mono);margin-bottom:6px}
+  .bill ul{margin:6px 0 14px;padding-left:22px}
+  .bill ul ul{margin:4px 0}
+  .bill li{margin:6px 0} .bill li::marker{color:var(--ink-3)}
+  .label{font:500 11.5px/1 var(--ff-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:22px 0 4px}
+  .blank{background:var(--mark);color:var(--accent-ink);padding:0 5px;border-radius:3px;font-family:var(--ff-mono);font-size:.85em}
+  .sec{color:var(--ink-3);font:12.5px var(--ff-mono);overflow-wrap:anywhere}
+  .note{font-size:16.5px;color:var(--ink-2)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+  .filters button{font:14px var(--ff-mono);color:var(--ink);border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer}
+  .filters button:hover{border-color:var(--ink-3);color:var(--ink)}
+  .filters button.on{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+  #feed{display:block;max-width:860px}
+  @media (max-width:980px){#feed{grid-template-columns:1fr}}
+  .item{padding:22px 0 20px;border-bottom:1px solid var(--line-2)}
+  .item .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  a.who{color:var(--ink);text-decoration:none}
+  a.who .nm{font-weight:600}
+  a.who:hover{color:var(--link);text-decoration:underline;text-decoration-color:var(--link)}
+  .item .who{font:600 17px var(--ff-display)}
+  .item .aff{color:var(--ink-3);font-size:15px}
+  .item .date{margin-left:auto;color:var(--ink-3);font:12px var(--ff-mono)}
+  .item blockquote{margin:10px 0 8px;padding:0 0 0 16px;border-left:2px solid var(--accent);font-size:18px;line-height:1.55;font-style:italic}
+  .item .sum{color:var(--ink-2);font-size:16.5px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:11.5px/1 var(--ff-mono);margin-top:10px;color:var(--ink-3)}
+  .tags span{border:1px solid var(--line);border-radius:4px;padding:4px 7px}
+  .tags .st-support{color:var(--sup);border-color:color-mix(in srgb,var(--sup) 45%,transparent)}
+  .tags .st-oppose{color:var(--opp);border-color:color-mix(in srgb,var(--opp) 45%,transparent)}
+  .tags .st-neutral-informational{color:var(--neu);border-color:color-mix(in srgb,var(--neu) 45%,transparent)}
+  .tags .conf{border-style:dashed}
+  .tags a{margin-left:4px}
+  .glance{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:14px 0 6px;padding:14px 18px;background:var(--panel-2);border-left:3px solid var(--accent);border-radius:6px;font-size:17px;line-height:1.5}
+  .glance dt{font:500 11px/2 var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .glance dd{margin:0}
+  @media (max-width:640px){.glance{grid-template-columns:1fr}}
+  .ov{display:grid;grid-template-columns:1fr;gap:14px;margin:6px 0 22px}
+  @media (max-width:980px){.ov{grid-template-columns:1fr}}
+  .ovc{display:block;border-left:3px solid var(--accent);text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px;transition:border-color .15s}
+  .ovc:hover{border-color:var(--accent)}
+  .ovn{font:500 12px var(--ff-mono);letter-spacing:.12em;color:var(--accent)}
+  .ovt{font:600 21px/1.3 var(--ff-display);margin:4px 0 2px}
+  .ovs{font:400 14px var(--ff-body);color:var(--ink-3)}
+  .ova{color:var(--ink-3);font-size:15px;margin-bottom:10px}
+  .ovc dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0;font-size:16px;line-height:1.5}
+  .ovc dt{font:500 11px/2.1 var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .ovc dd{margin:0}
+  td .sec{white-space:normal}
+  td:first-child{white-space:nowrap;padding-right:22px}
+  .docs{margin:26px 0 0;display:grid;gap:10px}
+  .docrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .docrow .bn{font:600 13px var(--ff-mono);letter-spacing:.06em;color:var(--accent);min-width:58px}
+  .docrow .bt{color:var(--ink-2);font-size:16px;margin-right:4px;min-width:190px}
+  .btn{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--ff-mono);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:8px 12px;text-decoration:none;white-space:nowrap}
+  .btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+  .btn.primary:hover{filter:brightness(1.08);color:var(--bg)}
+  .btn .ar{opacity:.75}
+  .bill .links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+  .fol{font:12px var(--ff-mono);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .sortbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-10px 0 18px;font:14px var(--ff-mono)}
+  .sortbar .sl{color:var(--ink-2);margin-right:4px;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  .sortbar button{font:14px var(--ff-mono);color:var(--ink);background:transparent;border:0;border-bottom:2px solid transparent;padding:4px 6px;cursor:pointer}
+  .sortbar button:hover{color:var(--ink)}
+  .sortbar button.on{color:var(--accent-ink);border-bottom-color:var(--accent)}
+  .labbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font:14px var(--ff-mono)}
+  .labbar .sl{color:var(--ink-2);margin-right:4px;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  .labbar button{font:14px var(--ff-mono);color:var(--ink);background:transparent;border:0;border-bottom:2px solid transparent;padding:4px 6px;cursor:pointer}
+  .labbar button:hover{color:var(--accent-ink)}
+  .labbar button.on{color:var(--accent-ink);border-bottom-color:var(--accent)}
+  .labbar .fchk{display:inline-flex;align-items:center;gap:6px;margin-left:8px;color:var(--ink-2);font-size:13.5px;cursor:pointer}
+  .labbar .fchk input{accent-color:var(--accent);width:15px;height:15px}
+  .metrics{display:flex;gap:16px;flex-wrap:wrap;font:12.5px var(--ff-mono);color:var(--ink-2);margin-top:10px}
+  .metrics b{color:var(--ink);font-weight:500}
+  .metrics .asof{color:var(--ink-3)}
+  .topnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .topnav .wrap{max-width:1320px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;padding-top:8px;padding-bottom:8px;font:500 14.5px/1.3 var(--ff-mono)}
+  .topnav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:8px 10px;border-radius:7px}
+  .topnav a:hover{background:var(--panel-2)}
+  .topnav a.hot{color:var(--accent-ink)}
+  .topnav a.on{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 -2px 0 var(--accent)}
+  .topnav a.ext{color:var(--link)}
+  .topnav .sep{flex:0 0 1px;height:22px;background:var(--line);margin:0 6px}
+  .topnav #nx,.topnav #nn{color:var(--ink-2);font-weight:400;font-size:13.5px}
+  .dhead{display:none}
+  .mbar{display:none}
+  @media (max-width:760px){
+    .mbar{display:flex;align-items:center;gap:8px;padding:8px 14px}
+    .mbar button{flex:1;display:flex;align-items:center;gap:10px;font:500 16px/1.2 var(--ff-mono);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:11px 14px;text-align:left;cursor:pointer;min-width:0}
+    .mbar button #navcur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mbar .ham{color:var(--accent);font-size:18px}
+    .mbar .mq{font:500 15px var(--ff-mono);color:var(--accent-ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:11px 12px;white-space:nowrap}
+    .topnav .wrap{display:none}
+    .topnav.open .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:2px 14px 12px;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;font-size:16px}
+    .topnav.open .wrap a{padding:11px 14px;border-radius:8px}
+    .topnav.open .sep{width:100%;height:1px;margin:6px 0}
+    .dtools{padding:6px 0}
+    .dhead{display:flex;width:100%;align-items:center;gap:10px;font:500 15px/1.2 var(--ff-mono);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left}
+    .dhead .dh-l{color:var(--accent-ink)}
+    .dhead .dh-s{flex:1;min-width:0;color:var(--ink-2);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dhead .dh-c{color:var(--ink-2);transition:transform .15s}
+    .dtools .dbody{display:none}
+    .dtools.open .dbody{display:block;max-height:62vh;overflow-y:auto;padding-top:10px}
+    .dtools.open .dh-c{transform:rotate(180deg)}
+    .dbody .filters button{padding:6px 11px;font-size:13.5px}
+    .docrow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+    .docrow .bt{flex:1 1 calc(100% - 66px);min-width:0;margin-right:0}
+    .docrow .btn{white-space:normal;max-width:100%}
+    .theme{top:-44px;right:16px}
+    .topnav.open{background:var(--bg)}
+  }
+  h2[id],section[id],.bill[id],h3[id]{scroll-margin-top:calc(var(--navh,48px) + 14px)}
+  .dh{font:600 22px/1.3 var(--ff-display);margin:34px 0 10px}
+  .dh .cnt{font:13px var(--ff-mono);color:var(--ink-3);font-weight:400;margin-left:6px}
+  .dtools{position:sticky;top:var(--navh,48px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 0 4px;margin:0 0 4px;border-bottom:1px solid var(--line)}
+  .dtools .filters{margin:0 0 8px}
+  .dtools .sortbar{margin:0 0 6px}
+  .note.small{font-size:15px;color:var(--ink-3);margin-top:10px}
+  #news{margin-top:40px}
+  .viewbar{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font:14px var(--ff-mono);margin:0 0 8px}
+  .viewbar .sl{color:var(--ink-2);letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-right:2px}
+  .viewbar button{font:14px var(--ff-mono);color:var(--ink);background:transparent;border:0;border-bottom:2px solid transparent;padding:4px 6px;cursor:pointer}
+  .viewbar button:disabled{cursor:default;color:var(--ink-3)}
+  .viewbar button.on{color:var(--accent-ink);border-bottom-color:var(--accent)}
+  .viewbar button.act{border:1px solid var(--line);border-radius:6px;padding:4px 10px;margin-left:6px}
+  .viewbar button.act:hover{border-color:var(--accent);color:var(--ink)}
+  .viewbar .vgrp{display:inline-flex;flex-wrap:wrap;gap:6px 10px}
+  .viewbar .syncerr,.viewbar .lsnote{font:12.5px var(--ff-mono);color:var(--opp)}
+  .vbtn{margin-left:auto;font:13.5px var(--ff-mono);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+  .vbtn:hover{border-color:var(--accent);color:var(--ink)}
+  .item.seen .vbtn{color:var(--sup);border-color:color-mix(in srgb,var(--sup) 50%,transparent)}
+  .item.seen{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--sup) 55%,transparent);padding-left:14px}
+  .item:not(.seen) .head .who::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin:0 8px 2px 0;vertical-align:middle}
+  details.info{display:inline-block;position:relative;vertical-align:middle;margin-left:6px}
+  details.info summary{list-style:none;cursor:pointer;width:22px;height:22px;border-radius:50%;border:1px solid var(--ink-3);color:var(--ink-2);font:italic 600 14px/20px var(--ff-body);text-align:center}
+  details.info summary::-webkit-details-marker{display:none}
+  details.info summary:hover,details.info[open] summary{border-color:var(--accent);color:var(--accent-ink)}
+  details.info .pop{position:absolute;left:0;top:30px;z-index:25;width:min(420px,80vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:400 15px/1.5 var(--ff-body);color:var(--ink-2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  @media (max-width:760px){details.info .pop{position:fixed;left:16px;right:16px;top:auto;width:auto;margin-top:8px}}
+  .ptext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17.5px;line-height:1.55;margin:10px 0 4px;color:var(--ink)}
+  .ptext.clamp{max-height:10.8em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+  .ptext.clamp.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+  .more{font:13px var(--ff-mono);color:var(--link);background:none;border:0;padding:2px 0;cursor:pointer}
+  .qpost{margin:10px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+  .qpost .qh{font:13px var(--ff-mono);color:var(--ink-2)}
+  .qpost .ptext{font-size:16px;color:var(--ink-2);margin:6px 0 2px}
+  .rp{font:13px var(--ff-mono);color:var(--ink-2);margin-top:6px}
+  .item .in{color:var(--ink-3);font-size:15px}
+  a.srcname{font:600 17px var(--ff-display);color:var(--link);text-decoration:none}
+  a.srcname:hover{text-decoration:underline}
+  .item blockquote .ptext{font-style:italic;margin:0;font-size:17.5px}
+  .item blockquote .more{margin-top:4px}
+  .item .para{margin:10px 0 8px}
+  .item .para .ptext{margin:0}
+  .item .plab{font:500 11.5px var(--ff-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  .item .head{flex-wrap:nowrap;align-items:baseline}
+  .item .ht{flex:1;min-width:0;font:600 18px/1.35 var(--ff-display)}
+  .item .ht .who{font:inherit}
+  .item .ttl{font-weight:500;color:var(--ink)}
+  .item .head .date{flex:none;margin-left:12px}
+  .item .sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:3px;font-size:15px}
+  .item .sub .dot{color:var(--ink-3)}
+  .item .sub a.srcname{font:600 15px var(--ff-body)}
+  @media (max-width:760px){.item .head{flex-wrap:wrap}.item .head .date{margin-left:0;width:100%;order:-1;margin-bottom:2px}}
+  header h1,header .eyebrow{padding-right:96px}
+  @media (max-width:760px){header h1,header .eyebrow{padding-right:0}}
+  .rmore{font:13px var(--ff-mono);margin:4px 0 2px}
+  footer{color:var(--ink-3);font-size:15px;border-top:1px solid var(--line);padding:28px 0 48px}
+  ::selection{background:var(--accent-soft)}
+  #feed>p{grid-column:1/-1}
+  @media (max-width:640px){body{font-size:17.5px} h1{font-size:34px} .bill{padding:22px 20px 14px} header{padding-top:56px} table{font-size:14.5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="position:relative">
+  <button class="theme" id="theme">Light</button>
+  <div class="eyebrow">California Legislature · 2027–28</div>
+  <h1>California Frontier AI Bills, 2027–28 Session</h1>
+  <p class="sub">What the bills introduced on December 7, 2026 say, from the official introduced text, plus public discussion of them. Descriptive only: no recommendations. Opinions and suggested amendments are on a separate <a href="https://claude.ai/artifact/FTvJTvKUKYpirNq3CMR2GG" target="_blank" rel="noopener">AI analysis page</a>. Source and data: <a href="https://github.com/crizCraig/ca-ai-bills" target="_blank" rel="noopener">GitHub</a>.</p>
+<div class="docs"><div class="docrow"><span class="bn">AB 1</span><span class="bt">ASSURE Act</span><a class="btn primary" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB1" target="_blank" rel="noopener">Current bill text <span class="ar">↗</span></a><a class="btn" href="https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform" target="_blank" rel="noopener">Press release <span class="ar">↗</span></a></div><div class="docrow"><span class="bn">SB 27</span><span class="bt">Becker</span><a class="btn primary" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB27" target="_blank" rel="noopener">Current bill text <span class="ar">↗</span></a><a class="btn" href="https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure" target="_blank" rel="noopener">Press release <span class="ar">↗</span></a></div><div class="docrow"><span class="bn">SB 11</span><span class="bt">McNerney moratorium</span><a class="btn primary" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB11" target="_blank" rel="noopener">Current bill text <span class="ar">↗</span></a><a class="btn" href="https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development" target="_blank" rel="noopener">Press release <span class="ar">↗</span></a></div></div>
+</div></header>
+<nav class="topnav" id="topnav">
+<div class="mbar"><button type="button" id="navbtn" aria-expanded="false" aria-controls="navlinks"><span class="ham" aria-hidden="true">☰</span> <span id="navcur">Sections</span></button><a class="mq" href="#x-posts">X posts</a><a class="mq" href="#news">News</a></div>
+<div class="wrap" id="navlinks">
+  <a href="#overview">The bills</a><a href="#ab1">AB 1</a><a href="#sb27">SB 27</a><a href="#sb11">SB 11</a><a href="#other">Other AI bills</a><a href="#timeline">Timeline</a>
+  <span class="sep"></span><a class="hot" href="#x-posts">X posts <span id="nx"></span></a><a class="hot" href="#news">News &amp; press releases <span id="nn"></span></a><a href="#sources">Sources</a>
+  <span class="sep"></span><a class="ext" href="https://claude.ai/artifact/FTvJTvKUKYpirNq3CMR2GG" target="_blank" rel="noopener">AI analysis ↗</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<h2 id="overview">The bills</h2>
+<p class="note">All three were introduced December 7, 2026, the first day of the 2027–28 session, and amend California's existing Transparency in Frontier Artificial Intelligence Act (SB 53, 2025), Business and Professions Code Chapter 25.1. Each contains an urgency clause, so it would take effect on signing and needs a <b>two-thirds vote</b> in each house. Encode, Secure AI Project and Attorney General Rob Bonta are named as co-sponsors of AB 1 and of Becker's bill in sponsor announcements. Highlighted amounts like <span class="blank">___%</span> are blank in the introduced text. Summaries are highlights of the introduced text, not complete restatements; see the linked bill text for every condition and exception.</p>
+
+<div class="bill" id="ab1">
+  <h3>AB 1: AI Safety Standards, Uniform Review, and Enforcement (ASSURE) Act</h3>
+  <div class="meta">Asm. Rebecca Bauer-Kahan · Introduced Dec 7, 2026</div>
+  <div class="links"><a class="btn primary" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB1" target="_blank" rel="noopener">Current bill text <span class="ar">↗</span></a><a class="btn" href="https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform" target="_blank" rel="noopener">Press release <span class="ar">↗</span></a></div>
+  <dl class="glance"><dt>Covers</dt><dd>Frontier developers spending ≥$10M a year on frontier R&amp;D; "large" over $100M</dd>
+    <dt>Mechanism</dt><dd>State-assigned embedded evaluators, risk containment before use or release, 24-hour incident reporting, emergency orders</dd></dl>
+  <div class="label">Scope</div>
+  <ul>
+    <li><b>Foundation model:</b> an AI model trained on a broad data set, designed for generality of output, and adaptable to a wide range of tasks. <span class="sec">§22757.11(j)</span></li>
+    <li><b>Frontier model:</b> a foundation model trained with more than 10^25 operations, now counting compute used to generate synthetic training data, <i>or</i> a foundation model possessing or reasonably likely to possess a listed dangerous capability, regardless of compute. <span class="sec">§22757.11(m)</span></li>
+    <li><b>Frontier developer:</b> a person who trains or initiates training of a frontier model, or directs or initiates its training by a third party. Excludes developers that, with affiliates, spent under $10 million on frontier R&amp;D in the preceding 12 months. <b>Large frontier developer:</b> over $100 million. <span class="sec">§22757.11(l), (n)</span></li>
+    <li><b>Catastrophic risk</b> (existing law: more than 50 people or $1 billion from a single incident) would instead mean a foreseeable and material risk of any of: a frontier model materially contributing to death of or serious injury to <i>at least</i> one person, or <i>at least</i> <span class="blank">$___</span> in property damage, arising from a critical safety incident; anyone, including an employee, contractor, the model itself or an outside actor, gaining access to, modifying or transferring unreleased weights without authorization; or a frontier model engaging in recursive self-improvement outside the scope of an evaluation designed to elicit that behavior. <span class="sec">§22757.11(d)</span> <b>Recursive self-improvement</b> means a foundation model conducting R&amp;D that materially improves, or is reasonably likely to materially improve, its own or a successor's capabilities without active and continuous human oversight. <span class="sec">§22757.11(t)</span></li>
+    <li><b>Critical safety incident</b> is defined separately. It includes incidents involving a foundation model exercising a dangerous capability, such as a frontier model materially contributing to one or more deaths or serious physical injuries, or to <i>more than</i> <span class="blank">$___</span> in property damage, arising from a single incident, or running additional instances of itself or exfiltrating its weights without authorization and outside an evaluation designed to elicit that behavior; also unauthorized access to, modification of or transfer of unreleased weights, and occurrences substantially likely to lead to such incidents absent timely intervention. <span class="sec">§22757.11(g)</span></li>
+  </ul>
+  <div class="label">Requirements</div>
+  <ul>
+    <li><b>Before first use or release</b> "in a manner that could foreseeably affect a third party," a frontier developer notifies OES and maintains a <b>risk containment protocol</b> able to promptly suspend research, development, use and release, and to contain and report incidents. <span class="sec">§22757.12.3(a)</span></li>
+    <li><b>Ongoing duties</b> for each frontier model under the developer's control: before using or releasing it "in a manner that could foreseeably affect a third party," assess it and mitigate so the likelihood of a catastrophic risk materializing is negligible; maintain active and continuous human oversight throughout research, development, assessment, use and release; record the model's actions in enough detail to reconstruct them; and promptly suspend use and release on discovering that the likelihood is no longer negligible. <span class="sec">§22757.12.3(b)</span></li>
+    <li><b>After a suspension,</b> the developer may not use or release the model "in a manner that could foreseeably affect a third party" until adequate mitigations are in place. <span class="sec">§22757.12.3(b)(4)</span></li>
+    <li><b>Embedded evaluators:</b> a large developer notifies OES once (not per model) at least 30 days before first starting training likely to produce a frontier model, or within 30 days of discovering it has one if it never gave notice. For this section, "large frontier developer" includes one that expects to qualify when the model's training is complete. Within 30 days, OES, consulting the Government Operations Agency, assigns one or more embedded evaluators, paid by the developer. Developers must give timely access to information, personnel, compute, facilities and models, including evaluations run at the evaluator's direction. <span class="sec">§22757.12.7(a)–(b), (a)(10)</span></li>
+    <li>A large developer may not use or release a frontier model "in a manner that could foreseeably affect a third party" until an embedded evaluator has evaluated it and submitted a report to OES. The evaluator evaluates again after any material modification that could foreseeably increase a catastrophic risk. Models first used or released before the evaluator's assignment are exempt unless materially modified on or after the assignment date. <span class="sec">§22757.12.7(d)(1), (3)–(4)</span></li>
+    <li>Evaluators assess compliance and whistleblower protections, and submit catastrophic-risk reports by April 1, 2027 and at least every 90 days after. Reports are signed by the lead evaluator. <span class="sec">§22757.12.7(c)–(d), (j)</span></li>
+    <li><b>Incident reporting:</b> to OES within 24 hours of learning facts sufficient for a reasonable belief that an incident occurred; within one hour to an appropriate authority if there is imminent risk of death or serious injury; to materially affected third parties within 48 hours of discovery. <span class="sec">§22757.13(c)</span></li>
+    <li><b>Emergency orders:</b> OES may issue an emergency order to prevent, halt or mitigate a critical safety incident. <span class="sec">§22757.13.7</span></li>
+    <li><b>Safety investment ratio:</b> large developers publish, by Feb 1, 2028 and annually after, the prior calendar year's share of AI R&amp;D spending dedicated to evaluating or mitigating catastrophic risk, verified by the embedded evaluator before publication. <span class="sec">§22757.12(c), §22757.12.7(f)</span></li>
+    <li>Transparency reports are limited to large developers. A large developer publishes one before or upon releasing a new frontier model or a substantially modified version. <span class="sec">§22757.12(d)(1)</span> For frontier models released before January 1, 2026 that are still used or released in a manner that could foreseeably affect a third party, the report is due by March 31, 2027. <span class="sec">§22757.12(d)(3)</span></li>
+    <li><b>Developer risk reports:</b> large developers send OES an unredacted risk report every 3 months (or on a schedule set by OES regulation), starting by March 31, 2027 or within 90 days of first qualifying as large, whichever is later. These are separate from the embedded evaluator's reports. <span class="sec">§22757.12(f)–(g)</span></li>
+    <li><b>Public versions:</b> any report or assessment a developer sends OES must be published on its website within 30 days. Redactions are allowed for trade secrets, cybersecurity, public safety, national security or legal compliance; the developer must describe the character and justification of each redaction and retain the unredacted information. <span class="sec">§22757.13.3</span></li>
+    <li>Creates the <b>California Frontier AI Preparedness Center</b> within OES by January 1, 2028, and authorizes up to 10 gubernatorially appointed frontier AI safety officers. <span class="sec">Gov. Code §8586.51</span></li>
+  </ul>
+  <div class="label">Whistleblowers</div>
+  <ul>
+    <li>Expands "covered employee" to employees, former employees, contractors, subcontractors, unpaid advisors, board members and corporate officers of a frontier developer.</li>
+    <li>Adds OES, the Legislature and the embedded evaluator as protected recipients. <span class="sec">Lab. Code §§1107–1107.2</span></li>
+  </ul>
+  <div class="label">Enforcement</div>
+  <ul><li>Attorney General civil penalties up to the greater of $1,000,000 or <span class="blank">___%</span> of global annual revenue per violation per day; $3,000,000 or <span class="blank">___%</span> for subsequent violations. <span class="sec">§22757.15</span></li></ul>
+
+</div>
+
+<div class="bill" id="sb27">
+  <h3>SB 27: Very large frontier developers: research and development reports</h3>
+  <div class="meta">Sen. Josh Becker · Introduced Dec 7, 2026 · Sponsors call it the "Keeping Human Control of AI Act"; that name does not appear in the bill text.</div>
+  <div class="links"><a class="btn primary" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB27" target="_blank" rel="noopener">Current bill text <span class="ar">↗</span></a><a class="btn" href="https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure" target="_blank" rel="noopener">Press release <span class="ar">↗</span></a></div>
+  <dl class="glance"><dt>Covers</dt><dd>"Very large" developers spending over $1B a year on frontier R&amp;D</dd>
+    <dt>Mechanism</dt><dd>Cap on the share of compute used for frontier R&amp;D, waiting period after weight changes, monthly visibility reports</dd></dl>
+  <div class="label">Scope</div>
+  <ul><li><b>Frontier model:</b> a foundation model trained with more than 10^25 integer or floating-point operations, including fine-tuning, reinforcement learning and other material modifications. Compute only: SB 27 has no dangerous-capability test like AB 1's. <span class="sec">§22757.11(l)</span></li>
+    <li><b>Frontier developer:</b> a person who has trained, or initiated training of, a frontier model, using or intending to use at least that much compute. <span class="sec">§22757.11(k)</span></li>
+    <li><b>Very large frontier developer:</b> a frontier developer that, with affiliates, spent more than $1 billion in the preceding 12 months on research, development, evaluation, security or other activities contributing to frontier models, including employee and contractor compensation (equity included) and compute. <span class="sec">§22757.11(v)</span></li></ul>
+  <div class="label">Requirements</div>
+  <ul>
+    <li><b>Compute-share cap:</b> from April 1, 2027, a very large developer may not use more than <span class="blank">___%</span> of its total computing power for covered research and development. Total computing power is that used by or on behalf of the developer, including compute a third party uses to produce data for it or serve it a frontier model; if that cannot be measured, the developer uses a reasonable estimate and explains its basis. <span class="sec">§22757.22(a)(1), §22757.20(a)(1)(C)(iv)</span></li>
+    <li>Total compute is reported in four categories: serving customers; covered safety and security; covered research and development; other activities. <span class="sec">§22757.20</span> <b>Serving customers</b> means serving a frontier model to someone other than the developer or its affiliates, excluding, among others, serving someone who uses it to work for the developer or its affiliates, serving another very large developer for frontier R&amp;D, and serving a user whose interaction data the developer intends or reasonably expects to use to train a frontier model. <span class="sec">§22757.11(u)</span></li>
+    <li><b>Waiting period:</b> starting April 1, 2027, or the first day of the second calendar month after qualifying as very large, whichever is later. For the first <span class="blank">___</span> days after a frontier model's weights were last changed, the developer may not:
+      <ul><li>operate it except to train it, evaluate it, serve customers (as defined above, with its exclusions), or for safety and security;</li>
+      <li>use information it generates during those activities to materially improve frontier model architectures or training processes. <span class="sec">§22757.22(b)</span></li></ul></li>
+    <li><b>Quarterly review:</b> from July 1, 2027, OES reviews the limit every 3 months. It may adopt regulations, including emergency regulations, to modify, replace or supplement it with measures to prevent "critical capability escalation." That term means capabilities advancing at a rate reasonably likely to prevent the developer from mitigating catastrophic or security risk to a reasonable level. <span class="sec">§22757.22, §22757.11(g)</span></li>
+    <li><b>Frontier visibility report,</b> due on the 5th of each month from May 5, 2027 (or, for a later-qualifying developer, the 5th of a month within 60 days of qualifying), and updated at least every 30 days. It covers:
+      <ul><li>an assessment of the most capable frontier model, released or not, with respect to capabilities relevant to catastrophic risk or security risk;</li>
+      <li>results of an anonymous employee survey on how frontier models change R&amp;D productivity;</li>
+      <li>total compute used by or on behalf of the developer (including third parties producing data for it or serving it a frontier model, estimated with a stated basis if unmeasurable) and its split by category; for covered safety and security and covered R&amp;D only, the share used for activities both initiated and executed by a model without human direction or approval for that specific activity;</li>
+      <li>for each category, the types of activities counted and the measurement methodology. <span class="sec">§22757.20(a)–(b)</span></li></ul></li>
+    <li><b>Supplements:</b> within 10 days of a material change to the model assessment, the types of activities counted toward a category, the percentage of compute in any category, or a category's compute-measurement methodology, the developer publishes a supplement describing the change, with a justification for changes to activity types or methodology. <span class="sec">§22757.20(c)</span></li>
+    <li><b>Independent verification</b> of the report is required from October 1, 2028. Before that, reports are self-reported. A section states the Legislature's intent to enact embedded verification later. <span class="sec">§22757.20–.21</span></li>
+    <li>Redactions are allowed for trade secrets, cybersecurity, public safety, national security or legal compliance. The developer submits the unredacted version to OES when publishing and retains it for at least 5 years. <span class="sec">§22757.20(d), §22757.24</span></li>
+  </ul>
+  <div class="label">Enforcement</div>
+  <ul><li>Injunctive relief, plus Attorney General civil penalties up to the greater of $1,000,000 or <span class="blank">___%</span> of global annual revenue per violation per day. A higher tier applies to violations after a final judgment. <span class="sec">§22757.23</span></li></ul>
+
+</div>
+
+<div class="bill" id="sb11">
+  <h3>SB 11: Transparency in Frontier AI Act: moratorium: R&amp;D tax credits</h3>
+  <div class="meta">Sen. Jerry McNerney · Introduced Dec 7, 2026</div>
+  <div class="links"><a class="btn primary" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB11" target="_blank" rel="noopener">Current bill text <span class="ar">↗</span></a><a class="btn" href="https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development" target="_blank" rel="noopener">Press release <span class="ar">↗</span></a></div>
+  <dl class="glance"><dt>Covers</dt><dd>Frontier developers organized, incorporated or headquartered in California</dd>
+    <dt>Mechanism</dt><dd>Pause on self-improvement loops without per-iteration human authorization, until state certification</dd></dl>
+  <div class="label">Scope</div>
+  <ul><li>California-domiciled frontier developers: organized or incorporated in California, or with principal executive offices here. Applies regardless of where the computing infrastructure is located. <span class="sec">§22757.17(a)–(b)</span></li></ul>
+  <div class="label">Requirements</div>
+  <ul>
+    <li><b>Moratorium,</b> taking effect upon enactment (urgency clause): pause and refrain from training, fine-tuning or commercial deployment using an automated process by which a frontier model iteratively modifies its own source code, weights or architecture, or trains a successor frontier model, "without documented human evaluation and explicit authorization prior to executing each subsequent training iteration." <span class="sec">§22757.17(b)</span></li>
+    <li><b>Exceptions:</b>
+      <ul><li>contained, air-gapped safety, alignment or interpretability research conducted solely to evaluate or mitigate catastrophic risks, if its weights and outputs are neither commercially deployed nor connected to external networks;</li>
+      <li>work within an active contract with the U.S. Department of War or an element of the Intelligence Community. <span class="sec">§22757.17(d)</span></li></ul></li>
+    <li><b>End of moratorium,</b> per developer: when the Government Operations Agency certifies in writing to the Legislature, as verified by an independent verification organization, that the developer can monitor and control AI systems involved in developing more advanced AI systems. <span class="sec">§22757.17(c)</span></li>
+  </ul>
+  <div class="label">Enforcement</div>
+  <ul>
+    <li>Civil penalty up to $1,000,000 per day of noncompliance, enforced by the Attorney General. <span class="sec">§22757.17(e)(1)</span></li>
+    <li>A final judgment imposing a civil penalty triggers Attorney General notice to the Franchise Tax Board. The developer is then ineligible for California R&amp;D tax credits for the judgment's taxable year and later taxable years in which the violation continues. Credits allowed for violation years beginning on or after the operative date are recaptured. <span class="sec">§22757.17(e); Rev. &amp; Tax. Code §§17052.12, 23609</span></li>
+  </ul>
+
+</div>
+
+<h2 id="other">Other AI bills introduced December 7, 2026</h2>
+<div class="tbl"><table>
+  <tr><th>Bill</th><th>Lead author</th><th>Official subject</th></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB13" target="_blank" rel="noopener">AB 13 ↗</a></td><td>Ransom</td><td>Pupil instruction: artificial intelligence</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB21" target="_blank" rel="noopener">AB 21 ↗</a></td><td>Papan</td><td>Artificial intelligence: audits: assessments</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB24" target="_blank" rel="noopener">AB 24 ↗</a></td><td>Krell</td><td>Attorney General civil actions: developer liability</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB25" target="_blank" rel="noopener">AB 25 ↗</a></td><td>Ward, Lowenthal</td><td>Worker data: prohibitions: artificial intelligence</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB26" target="_blank" rel="noopener">AB 26 ↗</a></td><td>Krell</td><td>Crimes: parties to a crime</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB30" target="_blank" rel="noopener">AB 30 ↗</a></td><td>Bauer-Kahan</td><td>CalCompute: University of California</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB44" target="_blank" rel="noopener">AB 44 ↗</a></td><td>Schultz</td><td>Workplace artificial intelligence tools</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280ACA1" target="_blank" rel="noopener">ACA 1 ↗</a></td><td>Krell</td><td>State government: legislation: artificial intelligence</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB6" target="_blank" rel="noopener">SB 6 ↗</a></td><td>Cabaldon</td><td>Crime: artificial intelligence liability</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB8" target="_blank" rel="noopener">SB 8 ↗</a></td><td>Cabaldon</td><td>Agentic artificial intelligence</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB13" target="_blank" rel="noopener">SB 13 ↗</a></td><td>McNerney</td><td>Independent verification organizations: AI safety standards</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB21" target="_blank" rel="noopener">SB 21 ↗</a></td><td>Sakakihara</td><td>Artificial intelligence: commercial use: safety review</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB28" target="_blank" rel="noopener">SB 28 ↗</a></td><td>Smallwood-Cuevas</td><td>Artificial intelligence models: whistleblower protections</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB29" target="_blank" rel="noopener">SB 29 ↗</a></td><td>Padilla</td><td>Personhood</td></tr>
+  <tr><td><a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB30" target="_blank" rel="noopener">SB 30 ↗</a></td><td>Padilla</td><td>Consumer privacy: personal information: training artificial intelligence systems</td></tr>
+</table></div>
+<p class="note">Subjects and lead authors as listed in the Legislature's data for December 7, 2026; links go to each bill's current page. Bills are included if their introduced text addresses artificial intelligence, even where the subject line does not say so. These bills are not summarized here. Sen. McNerney describes SB 13 as his "AI Safety Act," part of a package with SB 11.</p>
+
+<h2 id="timeline">Timeline</h2>
+<div class="tbl"><table>
+  <tr><th>Date</th><th>Event</th></tr>
+  <tr><td>Dec 7, 2026</td><td>Organizational session; bills introduced. Legislature recesses until January.</td></tr>
+  <tr><td>Jan 4, 2027</td><td>Legislature reconvenes (tentative 2027 Assembly and Senate calendars).</td></tr>
+  <tr><td>Jan 7, 2027</td><td>Earliest committee hearing or floor action on Dec 7 bills: the 31st day after introduction. Either house can waive this by a three-fourths vote. <span class="sec">Cal. Const. art. IV, §8(a)</span></td></tr>
+  <tr><td>Feb 12, 2027</td><td>Last day to introduce bills in the Assembly (tentative Assembly calendar).</td></tr>
+  <tr><td>Feb 19, 2027</td><td>Last day to introduce bills in the Senate (Senate calendar).</td></tr>
+  <tr><th colspan="2">Proposed deadlines if enacted</th></tr>
+  <tr><td>Mar 31, 2027</td><td>AB 1 transparency reports due from large developers for frontier models released before Jan 1, 2026 that are still used or released in a way that could foreseeably affect a third party. First recurring unredacted AB 1 developer risk reports to OES due (or within 90 days of first qualifying as large, if later).</td></tr>
+  <tr><td>Apr 1, 2027</td><td>SB 27 compute cap begins. SB 27 waiting period begins (for a developer that qualifies as very large later, the first day of the second calendar month after qualifying). First AB 1 embedded-evaluator risk reports due, separate from the developers' own March 31 reports.</td></tr>
+  <tr><td>May 5, 2027</td><td>First SB 27 visibility reports due (for a later-qualifying developer, the 5th of a month within 60 days of qualifying).</td></tr>
+  <tr><td>Jul 1, 2027</td><td>OES quarterly review of SB 27 limit begins.</td></tr>
+  <tr><td>Jan 1, 2028</td><td>AB 1 Frontier AI Preparedness Center to be established by this date.</td></tr>
+  <tr><td>Feb 1, 2028</td><td>First AB 1 safety investment ratios due (for calendar year 2027).</td></tr>
+  <tr><td>Oct 1, 2028</td><td>SB 27 independent verification of reports begins.</td></tr>
+</table></div>
+
+<h2 id="discussion">Discussion</h2>
+<p class="note">Public statements about these bills from lab employees, AI safety organizations, policy groups and legislators. Quotes are excerpts. <b>Verified</b> means the original post or page was read; <b>secondhand</b> means it was quoted in another source, linked. <span id="updated"></span></p>
+
+<section id="x-posts">
+<h3 class="dh">On X <span class="cnt" id="xcount"></span> <details class="info"><summary aria-label="About this list" title="About this list">i</summary><div class="pop">Times are shown in your time zone. Follower, view, like, reply and repost counts are snapshots from the last refresh. Reposts have no counts, so they sort last under the Followers, Views, Likes and Replies sorts; the Newest and Oldest sorts place them by their own date. A dash (—) means a count is unavailable. <span id="vnote">Mark items as viewed to keep track of what you've handled; marks are saved in this browser.</span></div></details></h3>
+<div class="dtools" id="dtools">
+  <button type="button" class="dhead" id="dhead" aria-expanded="false" aria-controls="dbody"><span class="dh-l">Filters</span><span class="dh-s" id="dsum"></span><span class="dh-c" aria-hidden="true">▾</span></button>
+  <div class="dbody" id="dbody">
+  <div class="filters" id="filters"></div>
+  <div class="labbar" id="labbar"></div>
+  <div class="labbar stancebar" id="stancebar"></div>
+  <div class="sortbar" id="sortbar"></div>
+  <div class="viewbar" id="viewbar"></div>
+  </div>
+</div>
+<div id="feed"><p class="note">Loading…</p></div>
+</section>
+
+<section id="news">
+<h3 class="dh">News &amp; press releases <span class="cnt" id="ncount"></span></h3>
+<p class="note small">Statements quoted in news coverage and in the authors' press releases.</p>
+<div class="labbar stancebar" id="stancebar2"></div>
+<div class="viewbar" id="viewbar2"></div>
+<div id="newsfeed"></div>
+</section>
+
+<h2 id="sources">Sources</h2>
+<ul class="note">
+  <li>Bill text: introduced versions of AB 1, SB 27 and SB 11 as of Dec 7, 2026, from the California Legislature's public data files. Introduced text as summarized here: <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB1&amp;version=20270AB199INT">AB 1</a>, <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB27&amp;version=20270SB2799INT">SB 27</a>, <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB11&amp;version=20270SB1199INT">SB 11</a>. Current bill pages on leginfo (these show the latest version, which may be amended): <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB1">AB 1</a>, <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB27">SB 27</a>, <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB11">SB 11</a>.</li>
+  <li><a href="https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform">Asm. Bauer-Kahan press release on AB 1</a>, Dec 7, 2026.</li>
+  <li>Calendars: <a href="https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/2026-11/2027-assembly-legislative-calendar.pdf">2027 Tentative Assembly Legislative Calendar</a> (revised Nov 25, 2026); <a href="https://www.senate.ca.gov/legislative-deadlines">Senate 2027 Legislative Calendar and Deadlines</a>; <a href="https://www.leginfo.ca.gov/pdf/caleg9.pdf">California's Legislature</a> on the 31st-day rule (Cal. Const. art. IV, §8(a)).</li>
+  <li><a href="https://ivn.us/inside-california-new-legislative-session/">IVN: Inside California's new legislative session</a>; <a href="https://www.multistate.us/resources/2027-legislative-session-dates">MultiState: 2027 session dates</a>.</li>
+</ul>
+</div></main>
+<footer><div class="wrap">Summaries describe the introduced text, which may be amended. Section numbers refer to the Business and Professions Code unless noted. Open source (MIT): <a href="https://github.com/crizCraig/ca-ai-bills" target="_blank" rel="noopener">github.com/crizCraig/ca-ai-bills</a> · corrections welcome via issues.</div></footer>
+
+<script>
+(function(){const r=document.documentElement,b=document.getElementById("theme");
+ let m="dark";try{m=localStorage.getItem("theme")||"dark"}catch(e){}
+ const set=x=>{m=x;x==="light"?r.setAttribute("data-theme","light"):r.removeAttribute("data-theme");b.textContent=x==="light"?"Dark":"Light";try{localStorage.setItem("theme",x)}catch(e){}};
+ set(m);b.onclick=()=>set(m==="light"?"dark":"light");})();
+const CATS=["all","lab employee","safety org","policy/industry","legislator","government official","press"];
+const SORTS=[["date","Newest"],["oldest","Oldest"],["followers","Followers"],["views","Views"],["likes","Likes"],["replies","Replies"]];
+const LABS=[["OpenAI",/\bopenai\b/i],["Anthropic",/\banthropic\b/i],["Google DeepMind",/deepmind|\bgdm\b|\bgoogle\b/i],["Meta",/\bmeta\b/i],["xAI",/\bxai\b/i],["Microsoft",/\bmicrosoft\b/i]];
+const XHOSTS=new Set(["x.com","www.x.com","mobile.x.com","twitter.com","www.twitter.com","mobile.twitter.com"]);
+const HANDLE=/^[A-Za-z0-9_]{1,15}$/;
+let items=[],state="loading",cat="all",lab="all",former=false,sort="date",viewed=new Set();
+const STANCE={x:"all",n:"all"},STANCES=[["support","Support"],["oppose","Oppose"],["neutral-informational","Neutral"]];
+const inStance=sec=>i=>STANCE[sec]==="all"||i.stance===STANCE[sec];
+const SHOW={x:"all",n:"all"};      // independent "Show" state for the X feed and the News list
+const expanded=new Set();          // text blocks the reader opened with "Show more", by item key
+let ptSeq=0;
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function str(v){return typeof v==="string"?v:""}
+function num(v){if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function fmt(v){const n=num(v);if(n===null)return "—";return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n)}
+function parseHttp(u){if(typeof u!=="string"||!u)return null;try{const p=new URL(u);return p.protocol==="http:"||p.protocol==="https:"?p:null}catch(e){return null}}
+function safeUrl(u){const p=parseHttp(u);return p?p.href:null}
+function xStatus(u){const p=parseHttp(u);if(!p||!XHOSTS.has(p.hostname.toLowerCase()))return null;
+  const m=p.pathname.match(/^\/([^/]+)\/status\/(\d+)/);return m&&HANDLE.test(m[1])?{handle:m[1],id:m[2]}:null}
+function host(u){const p=parseHttp(u);return p?p.hostname.replace(/^www\./,""):"source"}
+function extLink(href,inner,cls,title){return `<a${cls?` class="${esc(cls)}"`:""} href="${esc(href)}" target="_blank" rel="noopener noreferrer"${title?` title="${esc(title)}"`:""}>${inner}</a>`}
+// a link if the URL is a valid http(s) URL, otherwise plain text
+function maybeLink(u,inner,cls,title){const h=safeUrl(u);return h?extLink(h,inner,cls,title):`<span${cls?` class="${esc(cls)}"`:""}>${inner}</span>`}
+// Escapes text and turns http(s) URLs and bare "/status/123" references into links.
+// `handle` (already validated) is the author of the post the text belongs to.
+function linkify(text,handle){
+  const re=/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)'"\]])|(^|[\s(])\/status\/(\d+)/g;
+  let out="",last=0,m;
+  while((m=re.exec(text))){
+    if(m[1]){
+      out+=esc(text.slice(last,m.index));
+      const p=parseHttp(m[1]);
+      if(p){const xs=xStatus(p.href);out+=extLink(p.href,esc((xs?"@"+xs.handle+" post":p.hostname.replace(/^www\./,""))+" ↗"))}
+      else out+=esc(m[1]);
+    }else{
+      out+=esc(text.slice(last,m.index)+m[2]);
+      out+=handle&&HANDLE.test(handle)?extLink("https://x.com/"+handle+"/status/"+m[3],"another post ↗"):esc("/status/"+m[3]);
+    }
+    last=m.index+m[0].length;
+  }
+  return out+esc(text.slice(last));
+}
+
+/* ---------- data validation ---------- */
+function norm(r){
+  if(!r||typeof r!=="object"||Array.isArray(r))return null;
+  const o={};
+  for(const f of ["who","affiliation","category","date","platform","url","source_url","quote","text","title","summary","stance","confidence","posted"])o[f]=str(r[f]);
+  o.paraphrase=r.paraphrase===true;
+  o.bills=(Array.isArray(r.bills)?r.bills:r.bills!=null?[r.bills]:[]).filter(b=>typeof b==="string"||typeof b==="number").map(String);
+  const mt=r.metrics&&typeof r.metrics==="object"&&!Array.isArray(r.metrics)?r.metrics:null;
+  o.metrics=mt?{views:num(mt.views),likes:num(mt.likes),replies:num(mt.replies),reposts:num(mt.reposts),followers:num(mt.followers),as_of:str(mt.as_of)}:null;
+  const q=r.quoted&&typeof r.quoted==="object"&&!Array.isArray(r.quoted)?r.quoted:null;
+  o.quoted=q?{text:str(q.text),name:str(q.name),handle:str(q.handle),url:str(q.url),truncated:q.truncated===true}:null;
+  o.truncated=r.truncated===true;
+  const rp=r.repost_of&&typeof r.repost_of==="object"&&!Array.isArray(r.repost_of)?r.repost_of:null;
+  o.repost_of=rp?{name:str(rp.name),handle:str(rp.handle)}:null;
+  // needs a stable identity: url+who, or some content to hash (see vkey)
+  if(!(o.url&&o.who)&&!o.text&&!o.quote&&!o.title)return null;
+  return o;
+}
+
+/* ---------- viewed marks: storage and sync ---------- */
+const PAGE="ca-ai-bills",LS_BASE="viewedItems:"+PAGE;
+let lsKey=LS_BASE,vcol=null,vsrc=null,syncState="local",opSeq=0,retryT=null,retryMs=5000,subT=null,subMs=5000,unsub=null;
+// explicit changes not yet acknowledged by the server: key -> {on,seq}. Persisted under the
+// user-scoped key so a failed write survives a reload and is retried.
+let pending=new Map();
+const failed=new Set();    // keys whose latest write was rejected
+function hash(s){let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)+s.length.toString(36)}
+// stable per-record key: url+who when both exist (unchanged from earlier versions), else a content hash
+function vkey(i){if(i._k)return i._k;
+  return i.url&&i.who?"v"+hash(i.url+"|"+i.who):"w"+hash([i.platform,i.date,i.who,i.title,i.text||i.quote].join("\u0001"))}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+let lsOk=lsSet("viewedItems:probe","1");try{localStorage.removeItem("viewedItems:probe")}catch(e){}
+function lsLoad(key){try{const a=JSON.parse(lsGet(key)||"[]");return new Set(Array.isArray(a)?a.filter(x=>typeof x==="string"):[])}catch(e){return new Set()}}
+function loadPending(key){try{const a=JSON.parse(lsGet(key+":pending")||"[]");
+  return new Map((Array.isArray(a)?a:[]).filter(e=>Array.isArray(e)&&typeof e[0]==="string"&&typeof e[1]==="boolean").map(([k,on])=>[k,{on,seq:++opSeq}]))}catch(e){return new Map()}}
+function lsNote(ok){if(ok!==lsOk){lsOk=ok;setSync(syncState)}return ok}
+// Other tabs share these keys, so every change re-reads the stored value and writes back only
+// its own difference (never this tab's whole in-memory set).
+function lsMark(k,on){const s=lsLoad(lsKey);if(on===s.has(k))return lsNote(true);on?s.add(k):s.delete(k);return lsNote(lsSet(lsKey,JSON.stringify([...s])))}
+// record (on=true/false) or clear (on=null, only if still at value `was`) one pending change
+function lsPend(k,on,was){if(lsKey===LS_BASE)return true;const p=loadPending(lsKey);
+  if(on===null){const c=p.get(k);if(!c||c.on!==was)return true;p.delete(k)}else p.set(k,{on});
+  return lsNote(lsSet(lsKey+":pending",JSON.stringify([...p].map(([x,o])=>[x,o.on]))))}
+// changes recorded by other tabs that this tab is not tracking: applied over server or stored marks
+function overlayStored(set){if(lsKey!==LS_BASE)for(const[k,o]of loadPending(lsKey))if(!pending.has(k))o.on?set.add(k):set.delete(k);return set}
+// one-time move of marks saved under the old unscoped key
+if(lsGet(LS_BASE)===null&&lsGet("viewedItems")!==null)lsSet(LS_BASE,lsGet("viewedItems"));
+viewed=lsLoad(lsKey);
+function overlayPending(set){for(const[k,o]of pending)o.on?set.add(k):set.delete(k);return set}
+// another tab marked or unmarked something: show it here (this tab's unacknowledged changes still win)
+addEventListener("storage",e=>{if(e.key!==null&&e.key!==lsKey&&e.key!==lsKey+":pending")return;
+  const s=lsLoad(lsKey);
+  // not signed in: nothing is sent, so the stored marks (the latest change from any tab) are the truth
+  if(!vsrc)for(const[k,o]of [...pending])if(o.on!==s.has(k))pending.delete(k);
+  viewed=overlayPending(overlayStored(s));render()});
+function setSync(s){syncState=s;
+  const n=document.getElementById("vnote"),B="Mark items as viewed to keep track of what you've handled; ";
+  if(n)n.textContent=B+(s==="ok"?"marks are saved privately to your Claude account and sync across your devices."
+    :s==="pending"||s==="error"?"marks are saved to your Claude account once they sync."
+    :lsOk?"marks are saved in this browser.":"marks last only until you leave this page (browser storage unavailable).");
+  document.querySelectorAll(".syncerr").forEach(e=>e.hidden=s!=="error");
+  document.querySelectorAll(".lsnote").forEach(e=>e.hidden=lsOk||s==="ok");
+}
+// "ok" (synced) only when every change has been acknowledged
+function refreshSync(){if(vcol)setSync(failed.size?"error":pending.size?"pending":"ok")}
+function scheduleRetry(){if(retryT||!failed.size)return;
+  retryT=setTimeout(()=>{retryT=null;[...failed].forEach(pushMark)},retryMs);retryMs=Math.min(retryMs*2,300000)}
+addEventListener("online",()=>{if(retryT){clearTimeout(retryT);retryT=null}[...failed].forEach(pushMark);
+  if(subT){clearTimeout(subT);subT=null;subscribe()}});
+function pushMark(k){const op=pending.get(k);if(!vcol||!op)return;const{on,seq}=op,d=vcol.doc(k);
+  Promise.resolve().then(()=>on?d.set({v:true,t:Date.now()}):d.delete())
+    .then(()=>{const c=pending.get(k);if(c&&c.seq===seq){pending.delete(k);failed.delete(k);lsPend(k,null,on)}
+        if(!failed.size)retryMs=5000;refreshSync()},
+      ()=>{const c=pending.get(k);if(c&&c.seq===seq)failed.add(k);refreshSync();scheduleRetry()})}
+function setViewed(k,on){if(on===viewed.has(k))return;on?viewed.add(k):viewed.delete(k);
+  pending.set(k,{on,seq:++opSeq});failed.delete(k);lsMark(k,on);lsPend(k,on);if(vcol){pushMark(k);refreshSync()}}
+function onSnap(snap){
+  if(!vcol&&snap.metadata&&snap.metadata.fromCache)return;
+  subMs=5000;
+  const remote=new Set();
+  snap.docs.forEach(d=>{try{const x=d.data();if(x&&x.v)remote.add(d.id)}catch(e){}});
+  if(!vcol){vcol=vsrc;
+    // re-send unacknowledged changes (this session's or a previous one's); the server is otherwise the source of truth
+    for(const[k,o]of [...pending])if(o.on!==remote.has(k))pushMark(k);else{pending.delete(k);lsPend(k,null,o.on)}}
+  viewed=overlayPending(overlayStored(remote));
+  lsNote(lsSet(lsKey,JSON.stringify([...viewed])));refreshSync();render()}
+// (re)subscribe; on an error the listener has stopped, so retry with backoff (sooner when back online).
+// Marks made meanwhile stay pending (persisted) and are re-sent after the first server snapshot.
+function subscribe(){if(!vsrc)return;if(subT){clearTimeout(subT);subT=null}
+  if(unsub){try{unsub()}catch(e){}unsub=null}
+  const fail=()=>{if(unsub){try{unsub()}catch(e){}unsub=null}setSync("error");
+    if(!subT){subT=setTimeout(()=>{subT=null;subscribe()},subMs);subMs=Math.min(subMs*2,300000)}};
+  try{const u=vsrc.onSnapshot(onSnap,fail);unsub=typeof u==="function"?u:null}catch(e){fail()}}
+// sync viewed marks privately per signed-in Claude user; falls back to this browser's storage
+(async()=>{try{
+  if(!window.claude||!window.claude.use)return;
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+  if(!db||!user)return; const id=await user.id(); if(!id)return;
+  const early=pending;     // changes made before sign-in resolved win over stored ones
+  lsKey=LS_BASE+":u:"+encodeURIComponent(id);
+  pending=loadPending(lsKey);
+  for(const[k,o]of early){pending.set(k,o);lsMark(k,o.on);lsPend(k,o.on)}
+  viewed=overlayPending(lsLoad(lsKey)); render();
+  vsrc=db.collection("data/users/"+id);
+  subscribe();
+}catch(e){}})();
+
+/* ---------- item helpers ---------- */
+function labsOf(i){if(i._labs)return i._labs;const a=i.affiliation||"",cur=[],old=[];
+  if(!/\blikely\b|\bprobably\b|\bunconfirmed\b/i.test(a))for(const[n,rx]of LABS){const m=a.match(rx);if(!m)continue;
+    const pre=a.slice(Math.max(0,m.index-25),m.index);(/former|formerly|\bex-|prev[:.]|previously|alum/i.test(pre)?old:cur).push(n)}
+  return i._labs={cur,old}}
+const inLab=(i,l)=>{const L=labsOf(i);return L.cur.includes(l)||(former&&L.old.includes(l))};
+function validDate(s){const d=new Date(s);return isNaN(d)?null:d}
+function tkey(i){const d=i.posted&&validDate(i.posted);if(d)return d.toISOString();
+  return /^\d{4}-\d{2}-\d{2}$/.test(i.date)?i.date+"T00:00:00.000Z":"0000"}
+function when(i){
+  try{
+    const d=i.posted&&validDate(i.posted);
+    if(d)return d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+    const d2=/^\d{4}-\d{2}-\d{2}$/.test(i.date)&&validDate(i.date+"T12:00:00Z");
+    if(d2)return d2.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+  }catch(e){}
+  return i.date||""}
+const isX=i=>/^x$/i.test(i.platform)||(()=>{const p=parseHttp(i.url);return !!p&&XHOSTS.has(p.hostname.toLowerCase())})();
+function srcLabel(i){const p=i.platform;let m=p.match(/^Press release(?: \((.*)\))?/);
+  if(m)return m[1]?m[1]+"'s press release":"press release";
+  m=p.match(/^News(?: \((.*)\))?/);if(m)return m[1]||host(i.url);return p||host(i.url)}
+function stamp(s){if(typeof s!=="string"||!s)return null;
+  const m=s.match(/^([A-Z][a-z]{2}) (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2}) ?([AP]M) (PST|PDT|PT)$/);
+  if(m){const mo="JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[1]);if(mo<0||mo%3)return null;
+    return new Date(Date.UTC(+m[3],mo/3,+m[2],(+m[4]%12)+(m[6]==="PM"?12:0)+(m[7]==="PDT"||(m[7]==="PT"&&mo/3>=3&&mo/3<=9)?7:8),+m[5]))}
+  if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)){const d=new Date(s);return isNaN(d)?null:d}
+  return null}
+function fmtStamp(s){const d=stamp(s);if(!d)return s;
+  try{return d.toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})}catch(e){return s}}
+function textBlock(txt,handle,xkey,cls,prefix){if(!txt)return "";
+  return `<div class="ptext clamp${cls?" "+cls:""}" id="pt${++ptSeq}" data-x="${esc(xkey)}">${prefix||""}${linkify(txt,handle)}</div>`}
+function card(i){const k=vkey(i),seen=viewed.has(k),x=isX(i);
+  const own=xStatus(i.url),handle=own?own.handle:null;
+  const label=`<span class="nm">${esc(i.who)}</span>${i.title?`<span class="ttl">: ${esc(i.title)}</span>`:""}`;
+  const title=maybeLink(i.url,label,"who",x?"Open on X":"Open source");
+  const sub=`${x?"":`<span class="in">in</span> ${maybeLink(i.url,esc(srcLabel(i))+" ↗","srcname")}<span class="dot">·</span>`}<span class="aff">${esc(i.affiliation)}</span>${i.metrics&&i.metrics.followers!==null?`<span class="fol">${fmt(i.metrics.followers)} followers</span>`:""}`;
+  const rp=i.repost_of?`<div class="rp">↻ Reposted ${maybeLink(i.url,esc(i.repost_of.name)+(i.repost_of.handle?" @"+esc(i.repost_of.handle):""))}</div>`:"";
+  let q="";
+  if(i.quoted){const qs=xStatus(i.quoted.url),qh=qs?qs.handle:HANDLE.test(i.quoted.handle)?i.quoted.handle:null;
+    q=`<div class="qpost"><div class="qh">Quoting ${maybeLink(i.quoted.url,esc(i.quoted.name)+(i.quoted.handle?" @"+esc(i.quoted.handle):""))}</div>${textBlock(i.quoted.text,qh,k+":q","q")}${i.quoted.truncated&&safeUrl(i.quoted.url)?`<div class="rmore">${extLink(safeUrl(i.quoted.url),"Read the full post on X")}</div>`:""}</div>`}
+  const txt=i.text||i.quote;
+  const body=!txt?"":i.paraphrase?`<div class="para">${textBlock(txt,handle,k+":m","",'<span class="plab">Reported:</span> ')}</div>`:`<blockquote>${textBlock(txt,handle,k+":m")}</blockquote>`+(i.truncated&&safeUrl(i.url)?`<div class="rmore">${extLink(safeUrl(i.url),x?"Read the full post on X":"Read the full article")}</div>`:"");
+  const M=i.metrics;
+  const metrics=M?`<div class="metrics"${M.as_of?` title="Counts as of ${esc(fmtStamp(M.as_of))}"`:""}>${[["views","views"],["likes","likes"],["replies","replies"],["reposts","reposts"]].map(([f,l])=>`<span><b>${fmt(M[f])}</b> ${l}</span>`).join("")}</div>`:"";
+  const st=i.stance.toLowerCase().replace(/[^a-z0-9-]+/g,"-");
+  const quotedIn=i.source_url&&i.source_url!==i.url&&safeUrl(i.source_url)?extLink(safeUrl(i.source_url),/^https:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/?$/.test(i.source_url)?"reposter's profile":"quoted in"):"";
+  return `
+    <article class="item${seen?" seen":""}" data-k="${k}">
+      <div class="head"><div class="ht">${title}</div><span class="date" title="${esc(i.posted||i.date)}">${esc(when(i))}</span></div>
+      <div class="sub">${sub}</div>
+      ${rp}${body}${q}
+      ${metrics}
+      <div class="tags">${i.stance?`<span class="st-${st}">${esc(i.stance)}</span>`:""}${i.bills.map(b=>`<span>${esc(b)}</span>`).join("")}${i.confidence?`<span class="conf">${esc(i.confidence)}</span>`:""}${quotedIn}<button type="button" class="vbtn" data-k="${k}">${seen?"✓ Viewed":"Mark viewed"}</button></div>
+    </article>`}
+function cards(list){return list.map(i=>{try{return card(i)}catch(e){console.warn("Skipping item that failed to render",e);return ""}}).join("")}
+
+/* ---------- "Show more" clamping, measured after render ---------- */
+// links inside a collapsed (clipped) block are taken out of the tab order until it is expanded
+function clampFocus(el,open){el.querySelectorAll("a").forEach(a=>open?a.removeAttribute("tabindex"):a.setAttribute("tabindex","-1"))}
+function measureClamps(root){
+  const els=[...(root||document).querySelectorAll(".ptext[data-x]")];
+  els.forEach(el=>{el.classList.add("clamp");el.classList.remove("open")});
+  const over=els.map(el=>el.scrollHeight>el.clientHeight+1);
+  els.forEach((el,n)=>{
+    let btn=el.nextElementSibling&&el.nextElementSibling.classList.contains("more")?el.nextElementSibling:null;
+    if(!over[n]){el.classList.remove("clamp");clampFocus(el,true);if(btn)btn.remove();return}
+    const open=expanded.has(el.dataset.x);el.classList.toggle("open",open);clampFocus(el,open);
+    if(!btn){btn=document.createElement("button");btn.type="button";btn.className="more";el.after(btn)}
+    btn.textContent=open?"Show less":"Show more";btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-controls",el.id);
+  })}
+document.addEventListener("click",e=>{const m=e.target.closest(".more");if(!m)return;const p=m.previousElementSibling;if(!p||!p.dataset.x)return;
+  const open=p.classList.toggle("open");open?expanded.add(p.dataset.x):expanded.delete(p.dataset.x);clampFocus(p,open);
+  m.textContent=open?"Show less":"Show more";m.setAttribute("aria-expanded",String(open))});
+
+/* ---------- filters, sort and view controls (built once, updated in place) ---------- */
+function syncButtons(el,specs){
+  const old=new Map([...el.querySelectorAll(":scope>button[data-key]")].map(b=>[b.dataset.key,b]));
+  let prev=el.querySelector(":scope>.sl");
+  for(const s of specs){let b=old.get(s.key);old.delete(s.key);
+    if(!b){b=document.createElement("button");b.type="button";b.dataset.key=s.key}
+    if(b.textContent!==s.label)b.textContent=s.label;
+    b.classList.toggle("on",!!s.on);b.setAttribute("aria-pressed",String(!!s.on));
+    const at=prev?prev.nextSibling:el.firstChild;if(at!==b)el.insertBefore(b,at);
+    prev=b}
+  old.forEach(b=>b.remove())}
+const xsAll=()=>items.filter(isX), nsAll=()=>items.filter(i=>!isX(i));
+const byCatF=()=>xsAll().filter(i=>cat==="all"||i.category===cat);
+const xByLab=()=>byCatF().filter(i=>lab==="all"||inLab(i,lab));
+const xFiltered=()=>xByLab().filter(inStance("x"));
+const nFiltered=()=>nsAll().filter(inStance("n"));
+const unseen=arr=>arr.filter(i=>!viewed.has(vkey(i)));
+function initControls(){
+  const f=document.getElementById("filters");f.setAttribute("role","group");f.setAttribute("aria-label","Category");
+  f.addEventListener("click",e=>{const b=e.target.closest("button[data-key]");if(!b)return;cat=b.dataset.key;render();jumpToFeed()});
+  const sb=document.getElementById("sortbar");sb.innerHTML='<span class="sl">Sort</span>';sb.setAttribute("role","group");sb.setAttribute("aria-label","Sort");
+  sb.addEventListener("click",e=>{const b=e.target.closest("button[data-key]");if(!b)return;sort=b.dataset.key;render();jumpToFeed()});
+  const lb=document.getElementById("labbar");lb.setAttribute("role","group");lb.setAttribute("aria-label","Lab");
+  lb.innerHTML='<span class="sl">Lab</span><label class="fchk"><input type="checkbox" id="formerchk" disabled> include former staff</label>';
+  lb.addEventListener("click",e=>{const b=e.target.closest("button[data-key]");if(!b)return;lab=b.dataset.key;render();jumpToFeed()});
+  document.getElementById("formerchk").onchange=e=>{former=e.target.checked;render();jumpToFeed()};
+  [["stancebar","x"],["stancebar2","n"]].forEach(([id,sec])=>{const el=document.getElementById(id);
+    el.innerHTML='<span class="sl">Stance</span>';el.setAttribute("role","group");el.setAttribute("aria-label","Stance");
+    el.addEventListener("click",e=>{const b=e.target.closest("button[data-key]");if(!b)return;STANCE[sec]=b.dataset.key;render();if(sec==="x")jumpToFeed()})});
+  [["viewbar","x"],["viewbar2","n"]].forEach(([id,sec])=>{const el=document.getElementById(id);
+    el.innerHTML=`<span class="sl">Show</span><span class="vgrp" role="group" aria-label="Show"><button type="button" data-v="all" aria-pressed="true" disabled>All</button><button type="button" data-v="unviewed" aria-pressed="false" disabled>Not viewed</button></span><button type="button" class="act" data-all="1" hidden disabled>Mark shown as viewed</button><span class="syncerr"${sec==="x"?' role="status"':""} hidden>Couldn't sync viewed marks; will retry</span><span class="lsnote"${sec==="x"?' role="status"':""} hidden>Viewed marks won't be saved (browser storage unavailable)</span>`;
+    el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.v){SHOW[sec]=b.dataset.v;render();if(sec==="x")jumpToFeed();return}
+      if(b.dataset.all){const un=unseen(sec==="x"?xFiltered():nFiltered());if(!un.length||!confirm("Mark "+un.length+" items as viewed?"))return;
+        un.forEach(i=>setViewed(vkey(i),true));render();el.querySelector(`button[data-v="${SHOW[sec]}"]`).focus()}});
+  });
+  setSync(syncState);
+}
+function updateViewbar(id,sec,arr){const el=document.getElementById(id),n=unseen(arr).length;
+  el.querySelectorAll("button[data-v]").forEach(b=>{const on=SHOW[sec]===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
+    b.disabled=false;b.textContent=b.dataset.v==="all"?`All (${arr.length})`:`Not viewed (${n})`});
+  const a=el.querySelector("button[data-all]");a.hidden=!n;a.disabled=false;a.textContent=`Mark ${n} shown as viewed`}
+function updateControls(){
+  const xs=xsAll(),extra=[...new Set(xs.map(i=>i.category).filter(c=>c&&!CATS.includes(c)))];
+  syncButtons(document.getElementById("filters"),CATS.concat(extra).map(c=>{const n=c==="all"?xs.length:xs.filter(i=>i.category===c).length;
+    return n||c==="all"||c===cat?{key:c,label:`${c==="all"?"All":c} (${n})`,on:c===cat}:null}).filter(Boolean));
+  syncButtons(document.getElementById("sortbar"),SORTS.map(([k,l])=>({key:k,label:l,on:k===sort})));
+  const byCat=byCatF();
+  syncButtons(document.getElementById("labbar"),[{key:"all",label:"Any",on:lab==="all"}].concat(
+    LABS.map(([n])=>[n,byCat.filter(i=>inLab(i,n)).length]).filter(([n,c])=>c||lab===n).map(([n,c])=>({key:n,label:`${n} (${c})`,on:lab===n}))));
+  const fc=document.getElementById("formerchk");fc.checked=former;fc.disabled=false;
+  [["stancebar","x",xByLab()],["stancebar2","n",nsAll()]].forEach(([id,sec,arr])=>syncButtons(document.getElementById(id),
+    [{key:"all",label:`Any (${arr.length})`,on:STANCE[sec]==="all"}].concat(STANCES.map(([k,l])=>{const n=arr.filter(i=>i.stance===k).length;
+      return n||STANCE[sec]===k?{key:k,label:`${l} (${n})`,on:STANCE[sec]===k}:null}).filter(Boolean))));
+}
+// counts that change when an item is marked viewed (no list rebuild)
+function updateCounts(){
+  if(state!=="ready")return;
+  const xs=xsAll(),ns=nsAll();
+  document.getElementById("xcount").textContent=xs.length+" posts";
+  document.getElementById("ncount").textContent=ns.length+" items";
+  document.getElementById("nx").textContent=`(${unseen(xs).length} new / ${xs.length})`;
+  document.getElementById("nn").textContent=`(${unseen(ns).length} new / ${ns.length})`;
+  updateViewbar("viewbar","x",xFiltered());updateViewbar("viewbar2","n",nFiltered());
+  const sl=(SORTS.find(s=>s[0]===sort)||[,""])[1];
+  document.getElementById("dsum").textContent=[cat==="all"?"All":cat,lab==="all"?"Any lab":lab+(former?" +former":""),STANCE.x==="all"?"":(STANCES.find(s=>s[0]===STANCE.x)||[,""])[1],sl,SHOW.x==="unviewed"?"Not viewed":""].filter(Boolean).join(" · ")
+    +" — "+document.querySelectorAll("#feed .item").length+" shown";
+}
+
+/* ---------- rendering ---------- */
+function captureFocus(){const a=document.activeElement,art=a&&a.closest&&a.closest(".item");if(!art||!art.parentElement)return null;
+  const cont=art.parentElement,f=[...art.querySelectorAll("a,button")];
+  return {cont:cont.id,k:art.dataset.k,idx:f.indexOf(a),pos:[...cont.querySelectorAll(":scope>.item")].indexOf(art)}}
+function restoreFocus(s){if(!s)return;const cont=document.getElementById(s.cont);if(!cont)return;
+  const arts=[...cont.querySelectorAll(":scope>.item")],art=arts.find(a=>a.dataset.k===s.k);
+  if(art){const f=[...art.querySelectorAll("a,button")];(f[s.idx]||art.querySelector(".vbtn")).focus({preventScroll:true});return}
+  const t=arts[Math.min(s.pos,arts.length-1)];
+  if(t)t.querySelector(".vbtn").focus({preventScroll:true});else focusMsg(cont)}
+function focusMsg(cont){const p=cont.querySelector("p");if(p){p.tabIndex=-1;p.focus({preventScroll:true})}}
+function msg(t){return `<p class="note">${esc(t)}</p>`}
+function xEmptyMsg(){return SHOW.x==="unviewed"&&xFiltered().length?"Everything here is marked viewed.":xsAll().length?"No posts match these filters.":"No posts yet."}
+function nEmptyMsg(){return SHOW.n==="unviewed"&&nFiltered().length?"Everything here is marked viewed.":nsAll().length?"No items match this stance.":"No news items yet."}
+const mv=i=>i.metrics&&i.metrics[sort]!==null&&i.metrics[sort]!==undefined?i.metrics[sort]:-1;
+const byDate=(a,b)=>tkey(b).localeCompare(tkey(a));
+function render(){
+  if(state!=="ready")return;
+  const fs=captureFocus();
+  updateControls();
+  const filtered=xFiltered(),vis=sec=>i=>SHOW[sec]==="all"||!viewed.has(vkey(i));
+  const list=filtered.filter(vis("x")).sort((a,b)=>sort==="date"?byDate(a,b):sort==="oldest"?byDate(b,a):(mv(b)-mv(a))||byDate(a,b));
+  const feed=document.getElementById("feed"),news=document.getElementById("newsfeed");
+  feed.innerHTML=(list.length&&cards(list))||msg(xEmptyMsg());
+  const nl=nFiltered().filter(vis("n")).sort(byDate);
+  news.innerHTML=(nl.length&&cards(nl))||msg(nEmptyMsg());
+  measureClamps();
+  updateCounts();
+  restoreFocus(fs);
+  navUpd();
+}
+// Mark viewed: update the card in place; in "Not viewed" mode remove it after a short delay and move focus on
+document.addEventListener("click",e=>{const b=e.target.closest(".vbtn");if(!b)return;const k=b.dataset.k,on=!viewed.has(k);
+  setViewed(k,on);
+  document.querySelectorAll(".item").forEach(a=>{if(a.dataset.k!==k)return;a.classList.toggle("seen",on);const v=a.querySelector(".vbtn");if(v)v.textContent=on?"✓ Viewed":"Mark viewed"});
+  updateCounts();
+  const art=b.closest(".item"),sec=art&&art.parentElement&&art.parentElement.id==="feed"?"x":"n";
+  if(on&&art&&SHOW[sec]==="unviewed")setTimeout(()=>removeSeen(art,sec),600)});
+function removeSeen(art,sec){
+  if(!art.isConnected||!viewed.has(art.dataset.k)||SHOW[sec]!=="unviewed")return;
+  const cont=art.parentElement,had=art.contains(document.activeElement);
+  let nx=art.nextElementSibling;while(nx&&!nx.classList.contains("item"))nx=nx.nextElementSibling;
+  let pv=art.previousElementSibling;while(pv&&!pv.classList.contains("item"))pv=pv.previousElementSibling;
+  art.remove();
+  if(!cont.querySelector(".item"))cont.innerHTML=msg(sec==="x"?xEmptyMsg():nEmptyMsg());
+  if(had){const t=nx||pv;if(t)t.querySelector(".vbtn").focus({preventScroll:true});else focusMsg(cont)}
+  updateCounts();navUpd()}
+function jumpToFeed(){const sec=document.getElementById("x-posts");if(sec.getBoundingClientRect().top<0)sec.scrollIntoView({behavior:"smooth"})}
+function showState(s){state=s;
+  if(s==="loading"){document.getElementById("feed").innerHTML=msg("Loading posts…");document.getElementById("newsfeed").innerHTML=msg("Loading news…")}
+  if(s==="failed"||s==="invalid"){const bad=s==="invalid"?"the feed has no valid records":"";
+    document.getElementById("feed").innerHTML=msg(bad?"Couldn't show the X posts: "+bad+".":"Couldn't load the X posts. Try reloading the page.");
+    document.getElementById("newsfeed").innerHTML=msg(bad?"Couldn't show news and press releases: "+bad+".":"Couldn't load news and press releases. Try reloading the page.");
+    ["xcount","ncount","nx","nn"].forEach(id=>document.getElementById(id).textContent="")}}
+
+/* ---------- navigation ---------- */
+let navUpd=()=>{};
+(function(){const nav=document.getElementById("topnav"),btn=document.getElementById("navbtn");
+  const close=()=>{nav.classList.remove("open");btn.setAttribute("aria-expanded","false")};
+  btn.onclick=()=>{const o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",String(o))};
+  nav.querySelectorAll("#navlinks a,.mq").forEach(a=>a.addEventListener("click",close));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){close();btn.focus()}});
+  document.addEventListener("click",e=>{if(!nav.contains(e.target))close()});})();
+(function(){const dt=document.getElementById("dtools"),h=document.getElementById("dhead");
+  h.onclick=()=>{const o=dt.classList.toggle("open");h.setAttribute("aria-expanded",String(o))};})();
+function setNavH(){const n=document.getElementById("topnav");if(n.classList.contains("open"))return;document.documentElement.style.setProperty("--navh",n.offsetHeight+"px")}
+setNavH();
+if(window.ResizeObserver)new ResizeObserver(setNavH).observe(document.getElementById("topnav"));
+// highlight current section in the sticky nav
+(function(){const links=[...document.querySelectorAll("#navlinks a[href^='#']")];
+  const targets=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  navUpd=()=>{const y=(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||48)+40;let cur=null;
+    targets.forEach(el=>{if(el.getBoundingClientRect().top<=y)cur=el});
+    const de=document.documentElement;
+    if(targets.length&&scrollY>0&&innerHeight+scrollY>=de.scrollHeight-2)cur=targets[targets.length-1];
+    links.forEach(a=>{const on=!!cur&&a.getAttribute("href")==="#"+cur.id;a.classList.toggle("on",on);on?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current")});
+    const on=links.find(a=>a.classList.contains("on"));const nc=document.getElementById("navcur");if(nc)nc.textContent=on?on.childNodes[0].textContent.trim():"Sections"};
+  addEventListener("scroll",navUpd,{passive:true});navUpd();})();
+let resizeT;
+addEventListener("resize",()=>{setNavH();clearTimeout(resizeT);resizeT=setTimeout(()=>{if(state==="ready")measureClamps();navUpd()},150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{setNavH();if(state==="ready")measureClamps();navUpd()});
+
+/* ---------- load ---------- */
+initControls();
+showState("loading");
+fetch("reactions.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
+  const raw=Array.isArray(d)?d:d&&typeof d==="object"&&Array.isArray(d.items)?d.items:null;
+  if(!raw)throw new Error("reactions.json has no items array");
+  const keys=new Set();let bad=0,dup=0;items=[];
+  for(const r of raw){let o=null;try{o=norm(r)}catch(e){}
+    if(!o){bad++;continue}o._k=vkey(o);if(keys.has(o._k)){dup++;continue}keys.add(o._k);items.push(o)}
+  if(bad)console.warn("Skipped "+bad+" malformed record(s)");
+  if(dup)console.warn("Skipped "+dup+" duplicate record(s)");
+  if(raw.length&&!items.length){console.error("Discussion feed has no valid records");showState("invalid");return}
+  const cands=["updated","last_added","counts_complete"].map(k=>d&&typeof d[k]==="string"?d[k]:"").filter(Boolean);
+  // "Last updated": newest successful run. Partial notice: a failed run since the last complete counts refresh.
+  const upd=cands.reduce((best,s)=>{const a=stamp(s),b=stamp(best);return !best||(a&&b&&a>b)?s:best},"");
+  const cp=d&&typeof d.counts_partial==="string"?d.counts_partial:"",cc=d&&typeof d.counts_complete==="string"?d.counts_complete:"";
+  let ut=upd?"Last updated: "+upd+".":"";
+  if(cp){const a=stamp(cp),c=stamp(cc);
+    if(!cc||(a&&c?a>=c:cp!==cc))ut+=(ut?" ":"")+"Counts partly refreshed at "+fmtStamp(cp)+".";}
+  document.getElementById("updated").textContent=ut;
+  state="ready";render();
+}).catch(e=>{console.error("Discussion feed failed to load",e);showState("failed")});
+</script>
+</body>
+</html>
