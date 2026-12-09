@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 6:00AM PT",
+ "updated": "Dec 9, 2026, 6:10AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6030,9 +6030,140 @@
     "followers": 371950,
     "as_of": "2026-12-09T14:00Z"
    }
+  },
+  {
+   "who": "Trevor Levin (@trevposts)",
+   "affiliation": "AI policy (X bio does not name an employer)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/trevposts/status/2130531382048981028",
+   "quote": "it's in the bill, so even as that's evidence that Dario's tweet is somewhat self-interested, it's also evidence that the bills are not regulatory capture.",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "title": "Argues bill provision shows it is not regulatory capture",
+   "text": "@NinaPanickssery @Jason Well, it's in the bill, so even as that's evidence that Dario's tweet is somewhat self-interested, it's also evidence that the bills are not regulatory capture.",
+   "posted": "2026-12-09T05:13:59Z",
+   "metrics": {
+    "views": 63,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 5176,
+    "as_of": "2026-12-09T14:10Z"
+   }
+  },
+  {
+   "who": "Trevor Levin (@trevposts)",
+   "affiliation": "AI policy (X bio does not name an employer)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/trevposts/status/2130532200177418746",
+   "quote": "The internal deployment delay in particular *removes* a major source of incumbent advantage.",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "title": "Says internal deployment delay reduces incumbent advantage",
+   "text": "@NinaPanickssery @Jason You could definitely imagine these things. Some regulation would favor incumbents. But again let's get specific about the bills in question. The internal deployment delay in particular *removes* a major source of incumbent advantage.",
+   "posted": "2026-12-09T05:17:14Z",
+   "metrics": {
+    "views": 90,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "followers": 5176,
+    "as_of": "2026-12-09T14:10Z"
+   }
+  },
+  {
+   "who": "Romeo Dean (@romeovdean)",
+   "affiliation": "AI Futures Project (researcher, per X bio)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/romeovdean/status/2130541654931333617",
+   "quote": "i agree the bill should probably more explicitly delegate to the regulator to expand the safety carve out more as the auditing gets more mature.",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "title": "Discusses dual-use threshold and narrow safety carve-out",
+   "text": "Agree this would be ideal, but i do think the dual use concern is potentially quite tricky even if you are conservative. My colleague @alek_westover authored this supplement about how to set this threshold, and the potential problems: https://pacing-ai.com/#supplement-c\n\nWithout good auditing / regulatory capacity ready, it seems better to me to keep it extremely narrow, but i agree the bill should probably more explicitly delegate to the regulator to expand the safety carve out more as the auditing gets more mature.",
+   "posted": "2026-12-09T05:54:48Z",
+   "metrics": {
+    "views": 35,
+    "likes": 2,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 2272,
+    "as_of": "2026-12-09T14:10Z"
+   }
+  },
+  {
+   "who": "Trevor Levin (@trevposts)",
+   "affiliation": "AI policy (X bio does not name an employer)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/trevposts/status/2130541944723869749",
+   "quote": "It bans companies from using their new models to do capabilities research during the mandated pauses, while allowing external alignment research with the new model during the same time",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "title": "Describes pause provision on capabilities research",
+   "text": "@Sauers_ It bans companies from using their new models to do capabilities research during the mandated pauses, while allowing external alignment research with the new model during the same time (if the company releases it, which AFAIK it doesn't have to?)",
+   "posted": "2026-12-09T05:55:57Z",
+   "metrics": {
+    "views": 43,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 5176,
+    "as_of": "2026-12-09T14:10Z"
+   }
+  },
+  {
+   "who": "Eric Neyman (@ericneyman)",
+   "affiliation": "Citizens for Safe AI (Research Director, per X bio)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/ericneyman/status/2130558340648567270",
+   "quote": "Really good analysis of the likely effects of SB 27 (CA Sen. Becker's AI pacing bill). Worth reading!",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "title": "Recommends analysis of SB 27's likely effects",
+   "text": "Really good analysis of the likely effects of SB 27 (CA Sen. Becker's AI pacing bill). Worth reading!",
+   "quoted": {
+    "text": "I'm excited about SB 27's potential to buy us some much-needed time. It combines 2 of my favorite pacing mechanisms: R&D compute caps and R&D deployment lags. I'm rooting strongly for it to pass.  \n\nStill, we have substantive suggestions.\n\nMore: https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control",
+    "name": "Eli Lifland",
+    "handle": "eli_lifland",
+    "url": "https://x.com/eli_lifland/status/2130500053819363482"
+   },
+   "posted": "2026-12-09T07:01:06Z",
+   "metrics": {
+    "views": 413,
+    "likes": 6,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 2418,
+    "as_of": "2026-12-09T14:10Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 6:00AM PT",
+ "last_added": "Dec 9, 2026, 6:10AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
