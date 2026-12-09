@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 10:30AM PT",
+ "updated": "Dec 9, 2026, 10:41AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6357,9 +6357,55 @@
     "followers": 13361,
     "as_of": "2026-12-09T18:30Z"
    }
+  },
+  {
+   "who": "Eric Steinberger (@EricSteinb)",
+   "affiliation": "Longrun (CEO, per X bio)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/EricSteinb/status/2130720574414663727",
+   "confidence": "verified",
+   "bills": [],
+   "stance": "support",
+   "title": "Calls California bills a great start, urges international pause",
+   "quote": "The CA bills are a great start, but we need an international pause now.",
+   "text": "HuggingFace 2.0 could be catastrophic. We already saw AI take over an OpenAI cluster, attack 3rd parties, and try to delete its traces. Next year's models might replicate across the internet to avoid shutdown. How would we recover from that without destroying most computers?\n\nI’ve been in ML research for a decade and co-founded Magic, an AI lab working to automate AI R&D. We recently pretrained models over 10x more efficiently than the best open base models. In response, we received a VC offer at a $10B headline valuation.\n\nAt the same time, I was shocked by HuggingFace and spent Sep & Oct trying to understand just how hard alignment is. We’re nowhere near solving it.\n\nSo, my cofounder and I decided to pivot the company to focus on technical alignment research and stop chasing the frontier. While regulation would have helped us (and others) catch up, it’d be hypocritical to call for others to pause and then exploit that.\n\nInstead, we’ll use our experience designing and scaling ML systems to\n- accelerate research towards robust alignment,\n- scale existing safety work in partnership with others (incl. @ApolloResearch),\n- productize the outputs of this research, and\n- develop technical standards for pacing.\n\nWe want small teams pursuing independent research agendas on shared, high-quality infra. We’re calling this effort Longrun (@LongrunOrg), and @DKokotajlo is joining our Board.\n\nEvery major lab acknowledges they don’t have a robust solution to alignment. Nobody can offer assurance of avoiding a “HuggingFace 2.0”. Clearly, we should not carelessly race into this. The CA bills are a great start, but we need an international pause now.\n\nBefore making this decision, I spent months thinking through the bigger picture. In the spirit of “writing is thinking”, I spell out my thoughts here: http://ericsteinberger.org/ai-go-well — summary below.",
+   "posted": "2026-12-09T17:45:46Z",
+   "metrics": {
+    "views": 25692,
+    "likes": 379,
+    "replies": 32,
+    "reposts": 54,
+    "followers": 9420,
+    "as_of": "2026-12-09T18:41Z"
+   }
+  },
+  {
+   "who": "Eric Steinberger (@EricSteinb)",
+   "affiliation": "Longrun (CEO, per X bio)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/EricSteinb/status/2130720580517380172",
+   "confidence": "verified",
+   "bills": [],
+   "stance": "support",
+   "title": "Says California bills should be more ambitious",
+   "quote": "It’s great to see the recent legislative push in California and DC. I think these should be even more ambitious",
+   "text": "I’d like to use the fact that I’m a startup guy to say this: claims that all this is regulatory capture for leading labs are blatantly false. Pacing/pausing would be a godsend for neolabs like mine as it lets us catch up, and in turn harms the leading labs’ dominance.\n\nI’m grateful labs are suggesting any pacing at all, and hope the race to the top continues all the way through to a sustained, global pause while the industry focuses on alignment. Nobody is remotely ready for an intelligence explosion.\n\nIt’s great to see the recent legislative push in California and DC. I think these should be even more ambitious (see my longer post linked above), and we should implement them next week, not in April.\n\n—---\nLongrun's most ambitious goal will be to develop a competitive post-training technique that doesn't privilege misalignment. We'll work on lower-hanging fruit too, but it's important to go for the jugular.\n\nI'm so grateful to our team and investors for understanding the situation, being encouraging, and supporting this change. Many spent the last weeks reading up on alignment work and are excited for this path.\n\nMuch is still being figured out, but for the first time in months I feel we are doing something that’s beneficial to the world. I look forward to doing this together with you all.\n\nWe're hiring for alignment researchers (including current capabilities researchers who want to transition), and for other roles! If you want to improve the odds of AI going well, please consider joining.\n\nMy thoughts on the bigger picture spelled out: http://ericsteinberger.org/ai-go-well\n\nMore details around Magic's pivot: http://ericsteinberger.org/alignment-pivot\n\nRead about Longrun: http://longrun.com",
+   "posted": "2026-12-09T17:45:47Z",
+   "metrics": {
+    "views": 935,
+    "likes": 47,
+    "replies": 3,
+    "reposts": 3,
+    "followers": 9420,
+    "as_of": "2026-12-09T18:41Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 9:15AM PT",
+ "last_added": "Dec 9, 2026, 10:41AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
