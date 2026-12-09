@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 11:30AM PT",
+ "updated": "Dec 9, 2026, 11:45AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6434,9 +6434,157 @@
     "followers": 5251,
     "as_of": "2026-12-09T19:30Z"
    }
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744961117421727",
+   "quote": "I’m really excited about a bunch of the new AI bills in CA, especially SB 27 (Becker).",
+   "text": "I’m really excited about a bunch of the new AI bills in CA, especially SB 27 (Becker).\n\nNow is a good time to pace the frontier, otherwise I worry AI progress will disrupt society faster than it can adapt & respond. We also need time to get safety, security, and alignment right.",
+   "title": "Excited about new California AI bills, especially SB 27",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:40Z",
+   "metrics": {
+    "views": 3996,
+    "likes": 89,
+    "replies": 10,
+    "reposts": 9,
+    "followers": 147208,
+    "as_of": "2026-12-09T19:45Z"
+   }
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744963730411819",
+   "quote": "SB 27 has two main mechanisms for slowing down RSI: restricting compute for AI R&D (labs can only use up to X% of their total compute), and deployment delays",
+   "text": "SB 27 has two main mechanisms for slowing down RSI: restricting compute for AI R&D (labs can only use up to X% of their total compute), and deployment delays (how long you need to wait after a new model is trained before it can be used for AI R&D).",
+   "title": "Describes SB 27 compute and deployment-delay mechanisms",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:41Z",
+   "metrics": {
+    "views": 679,
+    "likes": 4,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 147208,
+    "as_of": "2026-12-09T19:45Z"
+   }
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744965223575870",
+   "quote": "SB 27 defines safety pretty narrowly (logging, blocking misuse, patching vulnerabilities and remediating intrusions), which is good!",
+   "text": "Separating AI capabilities research from safety/alignment research is pretty messy. Over my career I’ve seen many attempts to shoehorn things into safety that don’t belong there.\n\nSB 27 defines safety pretty narrowly (logging, blocking misuse, patching vulnerabilities and remediating intrusions), which is good! I would add control-style monitoring for misalignment to the list, but nothing else.",
+   "title": "Approves of SB 27 narrow definition of safety",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:41Z",
+   "metrics": {
+    "views": 156,
+    "likes": 3,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 147208,
+    "as_of": "2026-12-09T19:45Z"
+   }
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744967182360954",
+   "quote": "I believe we need a pacing mechanism quickly, and so quibbling over what is and isn’t safety will slow us down.",
+   "text": "I believe we need a pacing mechanism quickly, and so quibbling over what is and isn’t safety will slow us down.\n\nIdeally we get a crude pacing mechanism asap and build a more fine-grained mechanism that takes longer in parallel.\n\nCA bills can also only be a stop gap: we ultimately need federal and international pacing mechanisms.",
+   "title": "Argues for quick pacing mechanism; California bills a stopgap",
+   "bills": [],
+   "stance": "support",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:42Z",
+   "metrics": {
+    "views": 135,
+    "likes": 3,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 147208,
+    "as_of": "2026-12-09T19:45Z"
+   }
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744968792940626",
+   "quote": "Mandating embedded evaluators with employee-like access is great.",
+   "text": "I also like the ASSURE act (AB 1, Bauer-Kahan), which seems like a great upgrade to SB 53, the bill that mandates transparency for frontier model developers.\n\nLowering the compute threshold for what counts as frontier AI from 10^26 to 10^25 flops is appropriate – e.g. all of the models Anthropic released this year were trained with less than 10^26 flops.\n\nMandating embedded evaluators with employee-like access is great.\n\nLove whistleblower protections.\n\nLowering the bar for “catastrophic risks” to one death seems weird.",
+   "title": "Likes AB 1 provisions but questions one-death threshold",
+   "bills": [
+    "AB 1"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:42Z",
+   "metrics": {
+    "views": 640,
+    "likes": 1,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 147208,
+    "as_of": "2026-12-09T19:45Z"
+   }
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744970311258365",
+   "quote": "The core idea looks promising to me: frontier AI labs can’t have automated loops where a model changes its own code, weights or architecture, or trains its successor, unless a human evaluates and explicitly authorizes each training iteration first.",
+   "text": "SB 11 (McNerney) is interesting.\n\nThe core idea looks promising to me: frontier AI labs can’t have automated loops where a model changes its own code, weights or architecture, or trains its successor, unless a human evaluates and explicitly authorizes each training iteration first.\n\nCan it prevent runaway RSI? Probably not as written.\n\nThe key problem is how you define human authorization (currently missing). How does the bill ensure that humans meaningfully understand and oversee what’s happening? Otherwise you can just spam the approve button without looking at what’s happening.",
+   "title": "Finds SB 11 promising but lacking authorization definition",
+   "bills": [
+    "SB 11"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:42Z",
+   "metrics": {
+    "views": 627,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 147208,
+    "as_of": "2026-12-09T19:45Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 11:14AM PT",
+ "last_added": "Dec 9, 2026, 11:45AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
