@@ -1,5 +1,5 @@
 {
- "updated": "Dec 8, 2026, 8:30PM PT",
+ "updated": "Dec 8, 2026, 8:47PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -5876,9 +5876,65 @@
    ],
    "stance": "support",
    "confidence": "verified"
+  },
+  {
+   "who": "Nate Soares (@So8res)",
+   "affiliation": "X bio: 'Trying to make AI not kill everyone'",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "url": "https://x.com/So8res/status/2130514624793747597",
+   "title": "Bill solid start but compute-threshold gap",
+   "quote": "The bill is a solid start, but it is faildeadly: If companies manage to slowly, incrementally make a smart AI just barely small enough to fit under the compute threshold, it can legally undergo a runaway intelligence explosion.",
+   "text": "Great analysis. The bill is a solid start, but it is faildeadly: If companies manage to slowly, incrementally make a smart AI just barely small enough to fit under the compute threshold, it can legally undergo a runaway intelligence explosion.",
+   "quoted": {
+    "text": "I'm excited about SB 27's potential to buy us some much-needed time. It combines 2 of my favorite pacing mechanisms: R&D compute caps and R&D deployment lags. I'm rooting strongly for it to pass.  \n\nStill, we have substantive suggestions.\n\nMore: https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control",
+    "name": "Eli Lifland",
+    "handle": "eli_lifland",
+    "url": "https://x.com/eli_lifland/status/2130500053819363482"
+   },
+   "posted": "2026-12-09T04:07:24Z",
+   "metrics": {
+    "views": 1613,
+    "likes": 50,
+    "replies": 2,
+    "reposts": 4,
+    "followers": 26665,
+    "as_of": "2026-12-09T04:47Z"
+   }
+  },
+  {
+   "who": "Nate Soares (@So8res)",
+   "affiliation": "X bio: 'Trying to make AI not kill everyone'",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "url": "https://x.com/So8res/status/2130514626819535183",
+   "title": "Gaps likely patched; concern about speed",
+   "quote": "I think there's a good chance that these (subtle) gaps are patched, given the competence evident in the initial drafts.",
+   "text": "I think there's a good chance that these (subtle) gaps are patched, given the competence evident in the initial drafts. My next worry, same as Eli, is that it won't happen fast enough -- not bc Sacramento is moving slow (they aren't, by legal standards) hit bc AI moves so so fast",
+   "posted": "2026-12-09T04:07:24Z",
+   "metrics": {
+    "views": 388,
+    "likes": 8,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 26665,
+    "as_of": "2026-12-09T04:47Z"
+   }
   }
  ],
- "last_added": "Dec 8, 2026, 8:09PM PT",
+ "last_added": "Dec 8, 2026, 8:47PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
