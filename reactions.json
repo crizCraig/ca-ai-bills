@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 8:30AM PT",
+ "updated": "Dec 9, 2026, 8:42AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6203,9 +6203,73 @@
    "stance": "support",
    "confidence": "secondhand",
    "source_url": "https://statescoop.com/california-lawmakers-propose-sweeping-new-safeguards-for-advanced-ai-systems/"
+  },
+  {
+   "who": "Jason Wolfe (@w01fe)",
+   "affiliation": "OpenAI (alignment / model spec, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/w01fe/status/2130700571103617189",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Urges passing the bill and AB 1 quickly",
+   "quote": "It is critically important that we don’t let the perfect be the enemy of the good and get this bill (and AB1) passed and into effect in a small number of months.",
+   "text": "It is critically important that we don’t let the perfect be the enemy of the good and get this bill (and AB1) passed and into effect in a small number of months.  We don’t have time to wait for the normal legislative process (2028 or 2029?!) let alone to nitpick and wait around for a “better” solution.",
+   "quoted": {
+    "text": "UPDATE: Yesterday, several state lawmakers introduced measures to regulate and increase governmental oversight of AI.\n\nJoined by CA Attorney General @AGRobBonta, Senator @JoshBeckerSV introduced a bill to establish limits on self-improving AI and computing resources geared towards its development.\n\nThe bill also authorizes CalOES to intervene when AI advancements threaten human safety and control.\n\nSen. Becker on the timeline their hoping to get it passed:",
+    "name": "Darrielle Fair",
+    "handle": "DarrielleFairTV",
+    "url": "https://x.com/DarrielleFairTV/status/2130399371640619043"
+   },
+   "posted": "2026-12-09T16:26:17Z",
+   "metrics": {
+    "views": 792,
+    "likes": 9,
+    "replies": 0,
+    "reposts": 3,
+    "followers": 7160,
+    "as_of": "2026-12-09T16:42Z"
+   }
+  },
+  {
+   "who": "Zvi Mowshowitz (@TheZvi)",
+   "affiliation": "Don't Worry About the Vase (blogger, per X bio)",
+   "category": "commentator",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/TheZvi/status/2130701940522721299",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "AB 1 must pass; SB 27 should be strengthened",
+   "quote": "Strongly agree that we need to get at least AB 1 passed, no matter what happens with SB 27, which ideally we would punch up and then also pass.",
+   "text": "Strongly agree that we need to get at least AB 1 passed, no matter what happens with SB 27, which ideally we would punch up and then also pass.",
+   "quoted": {
+    "text": "It is critically important that we don’t let the perfect be the enemy of the good and get this bill (and AB1) passed and into effect in a small number of months.  We don’t have time to wait for the normal legislative process (2028 or 2029?!) let alone to nitpick and wait around for a “better” solution.",
+    "name": "Jason Wolfe",
+    "handle": "w01fe",
+    "url": "https://x.com/w01fe/status/2130700571103617189"
+   },
+   "posted": "2026-12-09T16:31:43Z",
+   "metrics": {
+    "views": 652,
+    "likes": 10,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 46546,
+    "as_of": "2026-12-09T16:42Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 7:11AM PT",
+ "last_added": "Dec 9, 2026, 8:42AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
