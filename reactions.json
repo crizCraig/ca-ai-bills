@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 12:31PM PT",
+ "updated": "Dec 9, 2026, 12:42PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6582,9 +6582,34 @@
     "followers": 147223,
     "as_of": "2026-12-09T20:30Z"
    }
+  },
+  {
+   "who": "Justin Miller (@JustinMiller_NV)",
+   "affiliation": "Ark Philanthropy (AI policy, per X bio)",
+   "category": "policy/industry",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/JustinMiller_NV/status/2130762251992744335",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Praises SB 27 urgency clause",
+   "quote": "AI progress, and associated risks, are moving too fast to rely on the standard, slow cadence of rulemaking.",
+   "text": "One of many things to love about CA SB27:\n \"relating to artificial intelligence, and declaring the urgency thereof, to take effect immediately.\"\n\nFable 5, the first mythos class model, was release just 6 months ago today. AI progress, and associated risks, are moving too fast to rely on the standard, slow cadence of rulemaking.\n\n It's refreshing to see policymakers recognize the urgency of the moment!",
+   "posted": "2026-12-09T20:31:23Z",
+   "metrics": {
+    "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 181,
+    "as_of": "2026-12-09T20:42Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 11:45AM PT",
+ "last_added": "Dec 9, 2026, 12:42PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
