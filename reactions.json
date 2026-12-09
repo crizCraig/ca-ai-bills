@@ -1,5 +1,5 @@
 {
- "updated": "Dec 8, 2026, 4:19PM PT",
+ "updated": "Dec 8, 2026, 4:21PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -5284,9 +5284,75 @@
     "followers": 2744,
     "as_of": "2026-12-09T00:19Z"
    }
+  },
+  {
+   "who": "James Li (@5149jamesli)",
+   "affiliation": "Independent journalist and documentary filmmaker (per X bio)",
+   "category": "press",
+   "date": "2026-12-08",
+   "platform": "X",
+   "url": "https://x.com/5149jamesli/status/2130445245297111291",
+   "quote": "What’s actually happening right now is a psyop to trick us into handing the keys over to them, under the guise of safety.",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "oppose",
+   "confidence": "verified",
+   "title": "Says CEO support for regulation is a psyop",
+   "text": "When in the history of corporations have you seen a CEO be worried that their product is so dangerous and then cheer on regulation? \n\nThe answer is never.\n\nWhat’s actually happening right now is a psyop to trick us into handing the keys over to them, under the guise of safety.",
+   "quoted": {
+    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human Control of AI Act, and others. It’s too early for us to take a position on them, but I can offer some initial thoughts. Generally, our views will aim to be consistent with the five principles laid out in my essay ‘We Must Pace the Frontier, Part 2’. Some elements we see as positive in these bills on a first read: • Multiple bills reduce the compute threshold for frontier models from 10^26 to 10^25, closing an important loophole where, e.g., Opus 5.5 would not have been subject to regulation. Because this is combined with a spending or revenue threshold ($1B/year in one of the bills), most startups will continue to be exempt while Anthropic and other large players will be covered. • Some of the bills include embedded evaluators (principle 3 in my essay), an important measure. • One bill strengthens whistleblower protections, which we are supportive of. • The bills don’t shield AI companies from liability — we agree with this. • One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support. …",
+    "name": "Dario Amodei",
+    "handle": "DarioAmodei",
+    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "truncated": true
+   },
+   "posted": "2026-12-08T23:31:42Z",
+   "metrics": {
+    "views": 3513,
+    "likes": 226,
+    "replies": 8,
+    "reposts": 62,
+    "followers": 238993,
+    "as_of": "2026-12-09T00:21Z"
+   }
+  },
+  {
+   "who": "Jason Calacanis (@Jason)",
+   "affiliation": "Host of This Week in Startups and All-In podcasts; startup investor (per X bio)",
+   "category": "policy/industry",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/Jason/status/2130454037762044284",
+   "quote": "Regulatory. Capture.",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "oppose",
+   "confidence": "verified",
+   "title": "Calls Amodei's post on bills regulatory capture",
+   "text": "Regulatory. Capture.",
+   "quoted": {
+    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human Control of AI Act, and others. It’s too early for us to take a position on them, but I can offer some initial thoughts. Generally, our views will aim to be consistent with the five principles laid out in my essay ‘We Must Pace the Frontier, Part 2’. Some elements we see as positive in these bills on a first read: • Multiple bills reduce the compute threshold for frontier models from 10^26 to 10^25, closing an important loophole where, e.g., Opus 5.5 would not have been subject to regulation. Because this is combined with a spending or revenue threshold ($1B/year in one of the bills), most startups will continue to be exempt while Anthropic and other large players will be covered. • Some of the bills include embedded evaluators (principle 3 in my essay), an important measure. • One bill strengthens whistleblower protections, which we are supportive of. • The bills don’t shield AI companies from liability — we agree with this. • One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support. …",
+    "name": "Dario Amodei",
+    "handle": "DarioAmodei",
+    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "truncated": true
+   },
+   "posted": "2026-12-09T00:06:39Z",
+   "metrics": {
+    "views": 6255,
+    "likes": 141,
+    "replies": 24,
+    "reposts": 19,
+    "followers": 1868306,
+    "as_of": "2026-12-09T00:21Z"
+   }
   }
  ],
- "last_added": "Dec 8, 2026, 4:19PM PT",
+ "last_added": "Dec 8, 2026, 4:21PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
