@@ -5690,6 +5690,23 @@
     "followers": 5178,
     "as_of": "2026-12-09T02:59Z"
    }
+  },
+  {
+   "who": "AI Futures Project (Eli Lifland, Brendan Halstead, Zach Stein-Perlman and 2 others)",
+   "affiliation": "AI Futures Project (organization blog)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "Substack",
+   "url": "https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control",
+   "quote": "We support both bills, but we’re especially excited about SB 27: we think it has a chance to meaningfully slow down AI development",
+   "text": "Yesterday, two AI bills that we’re excited about were introduced in the California legislature: AB 1, the ASSURE Act from Assemblymember Rebecca Bauer-Kahan, and SB 27, the Keeping Human Control of AI Act, from Senator Josh Becker. We support both bills, but we’re especially excited about SB 27: we think it has a chance to meaningfully slow down AI development, giving us more time to transition to a durable slowdown (like Plan A or Plan S, or to a lesser extent Plan B) and do more safety research. We think it would be great for the world if this bill were passed.",
+   "title": "Support both bills, especially SB 27",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 8, 2026, 6:39PM PT",
