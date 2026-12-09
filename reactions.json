@@ -1,5 +1,5 @@
 {
- "updated": "Dec 8, 2026, 4:29PM PT",
+ "updated": "Dec 8, 2026, 4:40PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -5350,9 +5350,104 @@
     "followers": 1868313,
     "as_of": "2026-12-09T00:29Z"
    }
+  },
+  {
+   "who": "Arun Rao (@sudoraohacker)",
+   "affiliation": "UCLA (adjunct professor, per X bio)",
+   "category": "commentator",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/sudoraohacker/status/2130455935995056129",
+   "quote": "[that I and my lobbyists planted to get moving fast]",
+   "text": "@Jason “We’re starting to see state AI safety bills” [that I and my lobbyists planted to get moving fast]",
+   "title": "Says state bills were planted by lobbyists",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "oppose",
+   "confidence": "verified",
+   "posted": "2026-12-09T00:14:11Z",
+   "metrics": {
+    "views": 38,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 1,
+    "followers": 8136,
+    "as_of": "2026-12-09T00:40Z"
+   }
+  },
+  {
+   "who": "Chris Lehane",
+   "affiliation": "OpenAI (head of public/global affairs)",
+   "category": "lab employee",
+   "date": "2026-12-07",
+   "platform": "News (The Record)",
+   "url": "https://therecord.media/california-lawmakers-push-ai-safety-legislation",
+   "quote": "As models become more capable and take on more work with less human supervision, safety rules need to keep pace",
+   "text": "California lawmakers have a “chance to help ensure that increasingly powerful AI improves people’s lives and that the companies building it are doing so safely. As models become more capable and take on more work with less human supervision, safety rules need to keep pace.”",
+   "title": "Says safety rules need to keep pace",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "secondhand",
+   "source_url": "https://therecord.media/california-lawmakers-push-ai-safety-legislation"
+  },
+  {
+   "who": "Sen. Josh Becker",
+   "affiliation": "California State Senate (D-Menlo Park); author",
+   "category": "legislator",
+   "date": "2026-12-07",
+   "platform": "News (The Record)",
+   "url": "https://therecord.media/california-lawmakers-push-ai-safety-legislation",
+   "quote": "If someone told you there's a 10 or 20 percent chance when you get on a plane that the plane is going to crash",
+   "text": "“If someone told you there's a 10 or 20 percent chance when you get on a plane that the plane is going to crash — though it goes at supersonic speeds — would you get on that plane?”",
+   "title": "Plane-crash analogy for AI risk",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://therecord.media/california-lawmakers-push-ai-safety-legislation"
+  },
+  {
+   "who": "Asm. Rebecca Bauer-Kahan",
+   "affiliation": "California State Assembly (D-Orinda); author",
+   "category": "legislator",
+   "date": "2026-12-08",
+   "platform": "News (Tech Times)",
+   "url": "https://www.techtimes.com/articles/332330/20261208/california-ai-auditor-bill-introduced-state-assigned-evaluators-would-sit-inside-openai-anthropic.htm",
+   "quote": "safe, tested, monitored and able to be contained",
+   "text": "Bauer-Kahan said AI technology must be “safe, tested, monitored and able to be contained,” according to the attorney general's release.",
+   "title": "AI must be safe, tested and containable",
+   "bills": [
+    "AB 1"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://www.techtimes.com/articles/332330/20261208/california-ai-auditor-bill-introduced-state-assigned-evaluators-would-sit-inside-openai-anthropic.htm"
+  },
+  {
+   "who": "Sen. Jerry McNerney",
+   "affiliation": "CA State Senate (D-Pleasanton); author",
+   "category": "legislator",
+   "date": "2026-12-08",
+   "platform": "Press release (via Manteca Bulletin)",
+   "url": "https://www.mantecabulletin.com/news/local-news/sen-mcnerney-seeks-pause-on-self-improving-ai-technology/",
+   "quote": "I have long advocated for human oversight of artificial intelligence. We must have humans in the loop to ensure safety.",
+   "text": "“I have long advocated for human oversight of artificial intelligence. We must have humans in the loop to ensure safety.”",
+   "title": "Long advocated human oversight of AI",
+   "bills": [
+    "SB 11"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://www.mantecabulletin.com/news/local-news/sen-mcnerney-seeks-pause-on-self-improving-ai-technology/"
   }
  ],
- "last_added": "Dec 8, 2026, 4:21PM PT",
+ "last_added": "Dec 8, 2026, 4:40PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
