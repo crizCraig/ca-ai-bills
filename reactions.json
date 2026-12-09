@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 7:00AM PT",
+ "updated": "Dec 9, 2026, 7:11AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6161,9 +6161,34 @@
     "followers": 2418,
     "as_of": "2026-12-09T15:00Z"
    }
+  },
+  {
+   "who": "Tim Sweeney (@TimSweeneyEpic)",
+   "affiliation": "Epic Games founder and CEO, per X bio",
+   "category": "policy/industry",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/TimSweeneyEpic/status/2130638851521867864",
+   "confidence": "verified",
+   "bills": [
+    "AB 1"
+   ],
+   "stance": "oppose",
+   "title": "Objects to embedded evaluators in companies",
+   "quote": "Embedding politicians into companies to dictate what they are allowed to say and do is anti-American, unconstitutional, and resembles the Soviet Commisar system.",
+   "text": "@NatPurser @SenMcNerney Embedding politicians into companies to dictate what they are allowed to say and do is anti-American, unconstitutional, and resembles the Soviet Commisar system.  LAWS rightly govern the rights of private citizens and their companies, not embedded political agents.",
+   "posted": "2026-12-09T12:21:02Z",
+   "metrics": {
+    "views": 5758,
+    "likes": 426,
+    "replies": 28,
+    "reposts": 41,
+    "followers": 372033,
+    "as_of": "2026-12-09T15:11Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 6:10AM PT",
+ "last_added": "Dec 9, 2026, 7:11AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
