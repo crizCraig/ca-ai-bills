@@ -5445,6 +5445,63 @@
    "stance": "support",
    "confidence": "secondhand",
    "source_url": "https://www.mantecabulletin.com/news/local-news/sen-mcnerney-seeks-pause-on-self-improving-ai-technology/"
+  },
+  {
+   "who": "David Shor (@davidshor)",
+   "affiliation": "Blue Rose Research (Head of Data Science, per X bio)",
+   "category": "policy/industry",
+   "date": "2026-12-09",
+   "platform": "X",
+   "confidence": "verified",
+   "stance": "support",
+   "url": "https://x.com/davidshor/status/2130459759107358773",
+   "quote": "Our polling finds that this is broadly popular with California voters!",
+   "bills": [
+    "SB 27"
+   ],
+   "title": "Polling finds SB 27 broadly popular",
+   "text": "SB 27—the Keeping Humans in Control of AI Act—would pace the frontier of AI development by limiting the amount of compute developers can use for recursive self-improvement.\n\nOur polling finds that this is broadly popular with California voters!",
+   "quoted": {
+    "text": "Today, two bills were introduced in California that are likely to be the most significant pieces of proposed AI policy for at least the next few months (a lifetime in AI policy!). Secure AI Project is supporting both, and you should too. The first bill is the ASSURE Act by Assemblymember Rebecca Bauer-Kahan. Under existing law, AI companies must be transparent about their safety policies, but there is no remedy if they write them to be weak, and there is no mechanism to assess whether their policies actually protect the public. Assemblymember Bauer-Kahan’s bill would be a large leap forward. It ensures that AI companies are held to baseline minimum requirements to protect the public from catastrophic risks, that they provide access to independent experts to alert authorities if dangers appear, and require substantially more transparency. And it empowers the government to take action in emergencies. The bill is co-authored by @CASpeakerRivas. The second bill is the Keeping Human Control of AI Act by Senator Josh Becker. This bill is aimed at “pacing the frontier” and preventing runaway recursive self-improvement, where AI is used to build more advanced AI systems in a manner that could outrun human control. It does so in two ways: by limiting the fraction of compute that the largest AI companies (spending $1B on AI R&D per year) can use for AI R&D rather than serving their customers, and by imposing a waiting period before AI companies can use new models for internal AI R&D. …",
+    "name": "Thomas Woodside 🫜",
+    "handle": "Thomas_Woodside",
+    "url": "https://x.com/Thomas_Woodside/status/2130017808431853857",
+    "truncated": true
+   },
+   "posted": "2026-12-09T00:29:23Z",
+   "metrics": {
+    "views": 1392,
+    "likes": 23,
+    "replies": 1,
+    "reposts": 5,
+    "followers": 84099,
+    "as_of": "2026-12-09T00:40Z"
+   }
+  },
+  {
+   "who": "David Shor (@davidshor)",
+   "affiliation": "Blue Rose Research (Head of Data Science, per X bio)",
+   "category": "policy/industry",
+   "date": "2026-12-09",
+   "platform": "X",
+   "confidence": "verified",
+   "stance": "support",
+   "url": "https://x.com/davidshor/status/2130459769785745652",
+   "quote": "Key provisions of the ASSURE Act are also broadly popular.",
+   "bills": [
+    "AB 1"
+   ],
+   "title": "Key ASSURE Act provisions broadly popular",
+   "text": "Key provisions of the ASSURE Act are also broadly popular. \n\nVoters are not excited about unregulated AI!",
+   "posted": "2026-12-09T00:29:25Z",
+   "metrics": {
+    "views": 681,
+    "likes": 7,
+    "replies": 0,
+    "reposts": 1,
+    "followers": 84099,
+    "as_of": "2026-12-09T00:40Z"
+   }
   }
  ],
  "last_added": "Dec 8, 2026, 4:40PM PT",
