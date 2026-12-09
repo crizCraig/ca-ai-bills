@@ -1,5 +1,5 @@
 {
- "updated": "Dec 8, 2026, 5:29PM PT",
+ "updated": "Dec 8, 2026, 5:37PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -5570,9 +5570,40 @@
     "followers": 5177,
     "as_of": "2026-12-09T01:29Z"
    }
+  },
+  {
+   "who": "Trevor Levin (@trevposts)",
+   "affiliation": "AI policy (X bio does not name an employer)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/trevposts/status/2130475383636021486",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Welcomes SB 27 provisions polling well with Trump voters",
+   "quote": "Awesome that these provisions are +20, +28, and +26 among Trump 2024 voters",
+   "text": "Awesome that these provisions are +20, +28, and +26 among Trump 2024 voters (in addition to being very popular overall, especially among Californians)!",
+   "quoted": {
+    "text": "SB 27—the Keeping Humans in Control of AI Act—would pace the frontier of AI development by limiting the amount of compute developers can use for recursive self-improvement.\n\nOur polling finds that this is broadly popular with California voters!",
+    "name": "David Shor",
+    "handle": "davidshor",
+    "url": "https://x.com/davidshor/status/2130459759107358773"
+   },
+   "posted": "2026-12-09T01:31:28Z",
+   "metrics": {
+    "views": 26,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 5177,
+    "as_of": "2026-12-09T01:37Z"
+   }
   }
  ],
- "last_added": "Dec 8, 2026, 5:29PM PT",
+ "last_added": "Dec 8, 2026, 5:37PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
