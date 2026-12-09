@@ -5844,6 +5844,38 @@
     "followers": 2271,
     "as_of": "2026-12-09T04:30Z"
    }
+  },
+  {
+   "who": "AG Rob Bonta",
+   "affiliation": "California Attorney General; co-sponsor",
+   "category": "government official",
+   "date": "2026-12-07",
+   "platform": "News (The San Francisco Standard)",
+   "url": "https://sfstandard.com/2026/12/07/california-wants-put-speed-limit-ai-builds-smarter-versions-itself/",
+   "quote": "California must act and act with urgency and aggressiveness",
+   "text": "California must act and act with urgency and aggressiveness",
+   "title": "Says California must act with urgency",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
+  },
+  {
+   "who": "Leonie Koessler",
+   "affiliation": "Secure AI Project (Policy Director)",
+   "category": "safety org",
+   "date": "2026-12-07",
+   "platform": "News (The San Francisco Standard)",
+   "url": "https://sfstandard.com/2026/12/07/california-wants-put-speed-limit-ai-builds-smarter-versions-itself/",
+   "quote": "a chance to get the science right before we lose control",
+   "text": "a chance to get the science right before we lose control",
+   "title": "Says bill gives lawmakers time to get science right",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 8, 2026, 8:09PM PT",
