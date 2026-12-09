@@ -5987,6 +5987,23 @@
    "confidence": "secondhand",
    "source_url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
    "summary": "Told Newsweek (via Yahoo); the article identifies both bills as co-sponsored by Secure AI Project."
+  },
+  {
+   "who": "Larry Gerston",
+   "affiliation": "San Jose State University emeritus political science professor, per Mercury News",
+   "category": "commentator",
+   "date": "2026-12-07",
+   "platform": "News (Mercury News via Hastings Tribune)",
+   "url": "https://www.hastingstribune.com/ap/national/new-bill-would-let-california-force-ai-giants-to-slow-or-stop-ai-development/article_9b415206-6ff8-53ec-968c-ecacc3d36267.html",
+   "quote": "The state really can’t go and attempt to guard against unacceptable risk and critical escalation and all these other concerns without leaning heavily on the industry it needs to regulate",
+   "text": "The state really can’t go and attempt to guard against unacceptable risk and critical escalation and all these other concerns without leaning heavily on the industry it needs to regulate.",
+   "title": "Says state must lean on industry to regulate it",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "secondhand",
+   "source_url": "https://www.hastingstribune.com/ap/national/new-bill-would-let-california-force-ai-giants-to-slow-or-stop-ai-development/article_9b415206-6ff8-53ec-968c-ecacc3d36267.html"
   }
  ],
  "last_added": "Dec 8, 2026, 8:47PM PT",
