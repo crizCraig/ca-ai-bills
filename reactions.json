@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 1:01PM PT",
+ "updated": "Dec 9, 2026, 1:10PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6607,9 +6607,34 @@
     "followers": 181,
     "as_of": "2026-12-09T21:00Z"
    }
+  },
+  {
+   "who": "Sen. Jerry McNerney (@SenMcNerney)",
+   "affiliation": "CA State Senate (D-Pleasanton); author",
+   "category": "legislator",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/SenMcNerney/status/2130767094962888990",
+   "confidence": "verified",
+   "bills": [
+    "SB 11"
+   ],
+   "stance": "support",
+   "title": "SB 11 would pause self-improving AI development",
+   "quote": "It would pause the development of self-improving AI - AI w/out human control - until we have stronger guardrails.",
+   "text": "This excellent news story highlights several of the 20+ bills introduced in the CA Capitol to establish safeguards for AI, including my SB 11. It would pause the development of self-improving AI - AI w/out human control - until we have stronger guardrails. https://www.youtube.com/watch?v=P76Sl-_obb4",
+   "posted": "2026-12-09T20:50:37Z",
+   "metrics": {
+    "views": 98,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 2,
+    "followers": 29234,
+    "as_of": "2026-12-09T21:10Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 12:42PM PT",
+ "last_added": "Dec 9, 2026, 1:10PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
