@@ -5601,6 +5601,22 @@
     "followers": 5177,
     "as_of": "2026-12-09T01:37Z"
    }
+  },
+  {
+   "who": "Sneha Revanur",
+   "affiliation": "Encode (founder/president)",
+   "category": "safety org",
+   "date": "2026-12-07",
+   "platform": "News (Los Angeles Times, via Yahoo)",
+   "url": "https://www.yahoo.com/news/politics/articles/flurry-ai-safety-legislation-put-232547822.html",
+   "quote": "Every month that we don't take action, the risk increases",
+   "text": "Every month that we don't take action, the risk increases,",
+   "title": "Risk grows each month without action",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 8, 2026, 5:37PM PT",
