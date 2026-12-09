@@ -5932,6 +5932,61 @@
     "followers": 26671,
     "as_of": "2026-12-09T06:00Z"
    }
+  },
+  {
+   "who": "Asm. Rebecca Bauer-Kahan",
+   "affiliation": "CA Assembly (D-Orinda); author",
+   "category": "legislator",
+   "date": "2026-12-08",
+   "platform": "News (Newsweek)",
+   "url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
+   "quote": "With the introduction of my AB1, the message to Californians is that we will ensure these models are safe and independently evaluated at every step",
+   "text": "The time to act to control the dangers of frontier AI is now, and California is stepping up to lead the way. With the introduction of my AB1, the message to Californians is that we will ensure these models are safe and independently evaluated at every step—from development to deployment—and we will empower our government to shut them down if the risks are too high. I look forward to working with all my colleagues across the legislature to enact the bold leadership this moment so clearly calls for.",
+   "title": "Says California is stepping up on frontier AI",
+   "bills": [
+    "AB 1"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
+   "summary": "Statement to Newsweek (via Yahoo) on AB 1."
+  },
+  {
+   "who": "Sen. Josh Becker",
+   "affiliation": "CA State Senate (D-Menlo Park); author",
+   "category": "legislator",
+   "date": "2026-12-08",
+   "platform": "News (Newsweek)",
+   "url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
+   "quote": "I'm talking about a runaway train that we don't understand, and we need to hit the brakes. And that's what my bill does.",
+   "text": "AI is being built faster than we're learning how to control it [and] AI building AI presents catastrophic risk to both Californians and and really all of humanity. I'm talking about a runaway train that we don't understand, and we need to hit the brakes. And that's what my bill does. This bill puts speed limits on AI development so safety can keep up with capabilities.",
+   "title": "Calls his bill a brake on runaway AI",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
+   "summary": "Told Newsweek (via Yahoo) about SB 27, the Keeping Human Control of AI Act."
+  },
+  {
+   "who": "Thomas Woodside",
+   "affiliation": "Secure AI Project (co-founder); bill co-sponsor",
+   "category": "safety org",
+   "date": "2026-12-08",
+   "platform": "News (Newsweek)",
+   "url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
+   "quote": "Given the potential for severe risks in the coming months, these laws must be enacted as quickly as possible.",
+   "text": "To keep Californians safe, laws need to ensure that AI companies are required to keep risks at a manageable level, that there is oversight and accountability if they don't and that the pace of AI advances doesn't outpace our ability to control it. We're honored to work with Assemblymember Bauer-Kahan and Senator Becker on bills that deliver on these priorities. Given the potential for severe risks in the coming months, these laws must be enacted as quickly as possible.",
+   "title": "Urges enacting the bills as quickly as possible",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://www.yahoo.com/news/politics/articles/california-unveils-ai-bills-states-204911573.html",
+   "summary": "Told Newsweek (via Yahoo); the article identifies both bills as co-sponsored by Secure AI Project."
   }
  ],
  "last_added": "Dec 8, 2026, 8:47PM PT",
