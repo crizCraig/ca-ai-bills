@@ -5502,6 +5502,23 @@
     "followers": 84101,
     "as_of": "2026-12-09T00:59Z"
    }
+  },
+  {
+   "who": "AG Rob Bonta",
+   "affiliation": "California Attorney General; co-sponsor",
+   "category": "government official",
+   "date": "2026-12-07",
+   "platform": "Press release (California DOJ)",
+   "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-sponsors-ai-bills-urgently-needed-respond-evolving-risks",
+   "quote": "The rapidly evolving nature of AI technology demands flexibility, urgency, and responsiveness — California is ready to meet the moment.",
+   "text": "The rapidly evolving nature of AI technology demands flexibility, urgency, and responsiveness — California is ready to meet the moment. Today, I announce my support for legislation that will allow California to meet evolving AI in this critical moment. We must continue to harness the benefits of AI while also taking further steps to protect our residents from the full spectrum of risks associated with AI, including the risk rapidly designed tech will hurt our kids, harm our economy, threaten our privacy, or throw our communities into chaos. California has been a leader in both innovation and the responsible regulation of emerging technologies, and our continued leadership in adopting state-level protections is essential.",
+   "title": "Announces sponsorship of urgent AI bills",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 8, 2026, 4:40PM PT",
