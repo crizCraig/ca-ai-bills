@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 11:00AM PT",
+ "updated": "Dec 9, 2026, 11:14AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6403,9 +6403,40 @@
     "followers": 9647,
     "as_of": "2026-12-09T19:00Z"
    }
+  },
+  {
+   "who": "Gavin Weinberg (@gavinlweinberg)",
+   "affiliation": "Encode AI (Director of Technical Policy); ex-Anthropic (per X bio)",
+   "category": "safety org",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/gavinlweinberg/status/2130739382806343955",
+   "quote": "We don't have time to allow the normal legislative timeline to play out; this is an emergency.",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "title": "Calls AI an emergency and thanks Becker",
+   "text": "The AI situation is dire. This is the time we need our leaders to step up, and I'm so grateful to @JoshBeckerSV for doing just that in California. \n\nHe says, \"1,400 employees at the leading labs signed a letter a few months ago saying we need to Pace the Frontier, saying that safety has to keep up with capabilities. Usually it's a January through mid-September time frame. We don't have that with AI. If you talk to folks at the labs themselves, they'll say, \"No, we have a small number of months to prevent this catastrophic risk.\"\"\n\nWe don't have time to allow the normal legislative timeline to play out; this is an emergency.\n\nTo those at the AI companies: speak up. Your voices carry more weight than you realize. A key dynamic of AI is that reliably those closest to the technology are the most concerned. The more you share what you're seeing, the better equipped our government will be to meet the moment.",
+   "quoted": {
+    "text": "UPDATE: Yesterday, several state lawmakers introduced measures to regulate and increase governmental oversight of AI.\n\nJoined by CA Attorney General @AGRobBonta, Senator @JoshBeckerSV introduced a bill to establish limits on self-improving AI and computing resources geared towards its development.\n\nThe bill also authorizes CalOES to intervene when AI advancements threaten human safety and control.\n\nSen. Becker on the timeline their hoping to get it passed:",
+    "name": "Darrielle Fair",
+    "handle": "DarrielleFairTV",
+    "url": "https://x.com/DarrielleFairTV/status/2130399371640619043"
+   },
+   "posted": "2026-12-09T19:00:30Z",
+   "metrics": {
+    "views": 93,
+    "likes": 4,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 5245,
+    "as_of": "2026-12-09T19:14Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 10:41AM PT",
+ "last_added": "Dec 9, 2026, 11:14AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
