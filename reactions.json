@@ -6186,6 +6186,23 @@
     "followers": 372033,
     "as_of": "2026-12-09T15:11Z"
    }
+  },
+  {
+   "who": "Asm. Rebecca Bauer-Kahan",
+   "affiliation": "CA Assembly (D-Orinda); author",
+   "category": "legislator",
+   "date": "2026-12-09",
+   "platform": "News (StateScoop)",
+   "url": "https://statescoop.com/california-lawmakers-propose-sweeping-new-safeguards-for-advanced-ai-systems/",
+   "quote": "we are stepping up to do what the Federal Government has failed to do: slow down the pace of acceleration",
+   "text": "The message to all Californians today is that we are stepping up to do what the Federal Government has failed to do: slow down the pace of acceleration and take steps to ensure that the AI systems being built do not create risks to you, the people. We believe Californians deserve no less. AB 1 will do what leading technology companies, to this point, have refused to do. AB 1 will require that their technology is safe, tested, monitored and able to be contained.",
+   "title": "Says California is stepping in where federal government failed",
+   "bills": [
+    "AB 1"
+   ],
+   "stance": "support",
+   "confidence": "secondhand",
+   "source_url": "https://statescoop.com/california-lawmakers-propose-sweeping-new-safeguards-for-advanced-ai-systems/"
   }
  ],
  "last_added": "Dec 9, 2026, 7:11AM PT",
