@@ -6703,6 +6703,22 @@
    ],
    "stance": "support",
    "confidence": "verified"
+  },
+  {
+   "who": "Joseph Gordon-Levitt",
+   "affiliation": "author, Joe's Journal (journal.hitrecord.org), per Substack byline",
+   "category": "commentator",
+   "date": "2026-12-09",
+   "platform": "Substack",
+   "url": "https://journal.hitrecord.org/p/ai-companies-are-about-to-cross-a",
+   "quote": "we need California State lawmakers to get behind SB 27 and make it pass. We cannot let the big AI and tech lobbyists get in the way of this bill.",
+   "text": "AI companies are racing to cross a red line, and that red line is called recursive self-improvement, which just means that AI gets good enough at writing code that it can build a better AI all by itself. So what can be done about any of this and done fast enough? Well, it turns out there is a bill that was just proposed in the California State legislature called the Keeping Human Control of AI Act, SB 27. It does a lot of things to force AI companies to operate in a safer way. But maybe the most important thing it does is it draws a red line around recursive self-improvement and it says, you may not cross. So we need California State lawmakers to get behind SB 27 and make it pass. We cannot let the big AI and tech lobbyists get in the way of this bill. I was born and raised in California. This is a moment for the history books and I would be proud as hell if my home state stood up and did the right thing here. Let's make it happen.",
+   "title": "Urges lawmakers to pass SB 27",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 9, 2026, 5:42PM PT",
