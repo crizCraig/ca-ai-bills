@@ -1,5 +1,5 @@
 {
- "updated": "Dec 10, 2026, 3:01AM PT",
+ "updated": "Dec 10, 2026, 3:17AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6753,9 +6753,34 @@
    "stance": "support",
    "confidence": "secondhand",
    "source_url": "https://iapp.org/news/a/california-state-lawmakers-introduce-2027-ai-safety-bills"
+  },
+  {
+   "who": "Jan Leike (@janleike)",
+   "affiliation": "Anthropic (AI research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-09",
+   "platform": "X",
+   "url": "https://x.com/janleike/status/2130744962384056683",
+   "quote": "safety, security and societal adaptation aren’t automated as much and so struggle to keep up.",
+   "text": "We’ve gotten very good at making AI more capable, and this process is already automated to a large degree (recursive self-improvement / RSI). However, safety, security and societal adaptation aren’t automated as much and so struggle to keep up.",
+   "title": "Safety work is not automated like capabilities",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified",
+   "posted": "2026-12-09T19:22:41Z",
+   "metrics": {
+    "views": 4459,
+    "likes": 43,
+    "replies": 3,
+    "reposts": 4,
+    "followers": 147389,
+    "as_of": "2026-12-10T11:16Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 5:42PM PT",
+ "last_added": "Dec 10, 2026, 3:17AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
