@@ -1,5 +1,5 @@
 {
- "updated": "Dec 9, 2026, 5:31PM PT",
+ "updated": "Dec 9, 2026, 5:42PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6657,9 +6657,38 @@
     "followers": 101334,
     "as_of": "2026-12-10T01:30Z"
    }
+  },
+  {
+   "who": "Eric Neyman (@ericneyman)",
+   "affiliation": "Citizens for Safe AI (Research Director, per X bio)",
+   "category": "safety org",
+   "date": "2026-12-10",
+   "platform": "X",
+   "url": "https://x.com/ericneyman/status/2130818997935567257",
+   "confidence": "verified",
+   "bills": [],
+   "stance": "support",
+   "title": "Rejects regulatory capture claim about California bills",
+   "quote": "no, this is very obviously not regulatory capture. These bills will (rightly) regulate frontier developers way more than startups!",
+   "text": "Over the past few months, I've frequently been critical of Anthropic and Anthropic leadership on here. So hopefully I have the credibility to say: no, this is very obviously not regulatory capture. These bills will (rightly) regulate frontier developers way more than startups!",
+   "quoted": {
+    "text": "Regulatory. Capture.",
+    "name": "@jason",
+    "handle": "Jason",
+    "url": "https://x.com/Jason/status/2130454037762044284"
+   },
+   "posted": "2026-12-10T00:16:52Z",
+   "metrics": {
+    "views": 677,
+    "likes": 32,
+    "replies": 4,
+    "reposts": 2,
+    "followers": 2422,
+    "as_of": "2026-12-10T01:42Z"
+   }
   }
  ],
- "last_added": "Dec 9, 2026, 2:01PM PT",
+ "last_added": "Dec 9, 2026, 5:42PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
