@@ -1,5 +1,5 @@
 {
- "updated": "Dec 10, 2026, 2:33PM PT",
+ "updated": "Dec 10, 2026, 2:37PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6778,6 +6778,22 @@
     "followers": 147461,
     "as_of": "2026-12-10T22:33Z"
    }
+  },
+  {
+   "who": "Sen. Josh Becker",
+   "affiliation": "CA State Senate (D-Menlo Park); author",
+   "category": "legislator",
+   "date": "2026-12-07",
+   "platform": "news (KBAK/KBFX Bakersfield)",
+   "url": "https://bakersfieldnow.com/newsletter-daily/bonta-backs-human-control-over-ai-act-calling-for-transparency-and-speed-limits",
+   "quote": "Independent evaluators will confirm these reports so that the public and regulators know they can trust them. Third and most importantly, the bill sets speed limits on development",
+   "text": "The bill requires AI developers to publish monthly reports on their most intelligent models. Independent evaluators will confirm these reports so that the public and regulators know they can trust them. Third and most importantly, the bill sets speed limits on development.",
+   "title": "Independent evaluators and speed limits on development",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 10, 2026, 3:17AM PT",
