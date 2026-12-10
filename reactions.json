@@ -6686,6 +6686,23 @@
     "followers": 2422,
     "as_of": "2026-12-10T03:01Z"
    }
+  },
+  {
+   "who": "Mitchell Howe",
+   "affiliation": "author, AI StopWatch daily digest, per byline",
+   "category": "commentator",
+   "date": "2026-12-09",
+   "platform": "Substack",
+   "url": "https://aistop.watch/p/narrow-window",
+   "quote": "a pair of newly introduced bills show real promise at slowing the AI frontier",
+   "text": "A lot of hope for surviving AI is directed at Sacramento this week, where a pair of newly introduced bills show real promise at slowing the AI frontier. The AI Futures Project posted their thoughts on the more exciting of the two. SB 27, the Keeping Human Control of AI Act, would, among other things, put a cap on the fraction of a company's compute that it is allowed to spend on frontier research and development. It would also put a mandatory waiting period on using a newly-trained model to do frontier R&D, in an effort to keep humans from taking themselves out of that loop. The Futures team sees room for improvement in both bills, particularly around what counts as a frontier model. But even as written, they think SB 27, if passed into law, could buy the world an extra 3-6 months without the kind of broadly superhuman models that threaten existential catastrophe, and maybe up to a year. Given the pace of the tech, 3-6 months is a lot.",
+   "title": "Digest: new California bills show promise",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 9, 2026, 5:42PM PT",
