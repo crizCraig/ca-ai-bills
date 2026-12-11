@@ -1,5 +1,5 @@
 {
- "updated": "Dec 11, 2026, 12:02PM PT",
+ "updated": "Dec 11, 2026, 12:05PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6876,9 +6876,35 @@
    "title": "Weighs federal implications of California bills",
    "quote": "If we are as close to recursive self-improvement and truly dangerous AI models as the evidence suggests, a bill like SB 27 is both necessary and urgent.",
    "text": "The strongest bill, SB 27, introduced by state Sen. Josh Becker, would limit the proportion of compute AI companies can use on AI R&D, and give the California government the power to \"limit the level or rate of advancement of frontier model capabilities relevant to catastrophic risk or security risk\" altogether, effectively creating a \"pacing\" regime in a matter of months. If it passes (which, given the California DOJ backs it, seems eminently possible), it will be far stronger than anything with a realistic chance in Congress. If we are as close to recursive self-improvement and truly dangerous AI models as the evidence suggests, a bill like SB 27 is both necessary and urgent. But it is far from optimal for California to be AI's ultimate regulator. In an ideal world, we would have a federal version of SB 27. For now, then, SB 27 is a uniquely consequential bill. The coming months in Sacramento may end up a fight for the ages."
+  },
+  {
+   "who": "Joseph Gordon-Levitt",
+   "affiliation": "author, Joe's Journal (journal.hitrecord.org), per Substack byline",
+   "category": "commentator",
+   "date": "2026-12-11",
+   "platform": "X",
+   "url": "https://x.com/hitRECordJoe/status/2131478666064589207",
+   "confidence": "verified",
+   "bills": [
+    "SB 27",
+    "AB 1"
+   ],
+   "stance": "support",
+   "title": "Urges pressuring lawmakers to pass SB 27 and AB 1",
+   "quote": "We need to pressure California State lawmakers to pass SB 27 Keeping Human Control of AI Act from State Senator Becker @JoshBeckerSV.",
+   "text": "We need to pressure California State lawmakers to pass SB 27 Keeping Human Control of AI Act from State Senator Becker @JoshBeckerSV. While we're at it, another great bill to support is AB 1 ASSURE Act proposed by Assemblymember @BauerKahan.",
+   "posted": "2026-12-11T19:58:09Z",
+   "metrics": {
+    "views": 1328,
+    "likes": 7,
+    "replies": 0,
+    "reposts": 1,
+    "followers": 3316936,
+    "as_of": "2026-12-11T20:05Z"
+   }
   }
  ],
- "last_added": "Dec 11, 2026, 8:35AM PT",
+ "last_added": "Dec 11, 2026, 12:05PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
