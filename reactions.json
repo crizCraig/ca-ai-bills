@@ -1,5 +1,5 @@
 {
- "updated": "Dec 11, 2026, 3:02PM PT",
+ "updated": "Dec 11, 2026, 3:06PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6902,9 +6902,41 @@
     "followers": 3316915,
     "as_of": "2026-12-11T23:02Z"
    }
+  },
+  {
+   "who": "Ro Khanna (@RoKhanna)",
+   "affiliation": "Affiliation not stated in X bio",
+   "category": "legislator",
+   "date": "2026-12-11",
+   "platform": "X",
+   "url": "https://x.com/RoKhanna/status/2131519264360206538",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "States support for SB 27 and AB 1",
+   "quote": "I support SB 27 and AB1 strongly. We need human control over AI, auditors at the frontier labs, and to stop recursive self-improvement.",
+   "text": "I support SB 27 and AB1 strongly. We need human control over AI, auditors at the frontier labs, and to stop recursive self-improvement.",
+   "quoted": {
+    "text": "We need to pressure California State lawmakers to pass SB 27 Keeping Human Control of AI Act from State Senator Becker @JoshBeckerSV. While we're at it, another great bill to support is AB 1 ASSURE Act proposed by Assemblymember @BauerKahan.",
+    "name": "Joseph Gordon-Levitt",
+    "handle": "hitRECordJoe",
+    "url": "https://x.com/hitRECordJoe/status/2131478666064589207"
+   },
+   "posted": "2026-12-11T22:39:28Z",
+   "metrics": {
+    "views": 3135,
+    "likes": 31,
+    "replies": 9,
+    "reposts": 6,
+    "followers": 492472,
+    "as_of": "2026-12-11T23:06Z"
+   }
   }
  ],
- "last_added": "Dec 11, 2026, 12:05PM PT",
+ "last_added": "Dec 11, 2026, 3:06PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
