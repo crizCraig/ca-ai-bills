@@ -1,5 +1,5 @@
 {
- "updated": "Dec 10, 2026, 7:32PM PT",
+ "updated": "Dec 10, 2026, 7:37PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6808,6 +6808,22 @@
    "bills": [
     "AB 1",
     "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
+  },
+  {
+   "who": "Sen. Jerry McNerney",
+   "affiliation": "CA State Senate (D-Pleasanton); author",
+   "category": "legislator",
+   "date": "2026-12-10",
+   "platform": "Pleasanton Weekly",
+   "url": "https://www.pleasantonweekly.com/blogs/what-a-week/2026/12/10/taking-aim-at-ai-tri-valley-legislators-push-to-help-california-set-the-standard-for-industry-oversight/",
+   "quote": "The pace of AI development in recent months has been accelerating rapidly and exposing humankind to serious and unnecessary risks.",
+   "text": "The pace of AI development in recent months has been accelerating rapidly and exposing humankind to serious and unnecessary risks. Even some major AI developers, including Anthropic, are calling for federal action to slow AI development and are delaying work on their own models because of safety concerns. We simply can't afford to wait to establish stronger safeguards to avoid a catastrophe. We must act swiftly.",
+   "title": "Accelerating AI development and the need for safeguards",
+   "bills": [
+    "SB 11"
    ],
    "stance": "support",
    "confidence": "verified"
