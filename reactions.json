@@ -1,5 +1,5 @@
 {
- "updated": "Dec 11, 2026, 8:32AM PT",
+ "updated": "Dec 11, 2026, 8:35AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6827,9 +6827,42 @@
    ],
    "stance": "support",
    "confidence": "verified"
+  },
+  {
+   "who": "Robert Sasu (@SasuRobert)",
+   "affiliation": "Core developer, MultiversX, per X bio",
+   "category": "commentator",
+   "date": "2026-12-11",
+   "platform": "X",
+   "url": "https://x.com/SasuRobert/status/2131417735359771122",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "title": "Weighs thresholds and open-source burden",
+   "quote": "a threshold written to spare small teams is not the same as a threshold that stays that way after amendments, definitions and enforcement.",
+   "text": "the AI safety bills are starting at state level. the line that matters is who they actually cover.\n\nDario Amodei wrote that several California bills were announced this week, including the ASSURE Act and the Keep Human Control of AI Act. Anthropic is glad to see them, and he says it's too early to take a position.\n\nwhat he lists as positive:\n- the compute threshold for frontier models drops from 10^26 to 10^25, so a model like Opus 5.5 wouldn't slip through\n- that is combined with a spending or revenue threshold ($1B/year in one bill), so most startups stay exempt\n- embedded evaluators, stronger whistleblower protections, no liability shield\n\nTim Sweeney replied: \"This is regulatory capture, plain and simple.\" his point is that compliance becomes a moat only incumbents can afford, and open models and startups pay first.\n\nboth can be partly right. a threshold written to spare small teams is not the same as a threshold that stays that way after amendments, definitions and enforcement.\n\nso the thing to read is not the announcement. it is the final text: who is covered, who checks, and what a small team has to file.\n\nthe PROBLEM with regulation is that small companies will be required to create paperwork nobody wants. and that paperwork will be read by people who do not understand AI. and if regulation starts in a slippery slope they will require things like water / prompt , or kw / prompt metrics, green deals and a lot of other stupidities. \n\nin case of open source, and people simply creating open weights, nobody will pay 10-50-100K$ for a company to make the \"regulation process\". That is where the problems will come in. Big labs will just pay whatever amount is needed for a 3rd party to make all the process, even if it is multiple year long. \n\nsmall labs, small teams, they will not have the money to pay to be conform of regulations, they just want to create REAL value. \n\nso make Open Source and Open Weight out of this equation.",
+   "quoted": {
+    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human Control of AI Act, and others. It’s too early for us to take a position on them, but I can offer some initial thoughts. Generally, our views will aim to be consistent with the five principles laid out in my essay ‘We Must Pace the Frontier, Part 2’. Some elements we see as positive in these bills on a first read: • Multiple bills reduce the compute threshold for frontier models from 10^26 to 10^25, closing an important loophole where, e.g., Opus 5.5 would not have been subject to regulation. Because this is combined with a spending or revenue threshold ($1B/year in one of the bills), most startups will continue to be exempt while Anthropic and other large players will be covered. • Some of the bills include embedded evaluators (principle 3 in my essay), an important measure. • One bill strengthens whistleblower protections, which we are supportive of. • The bills don’t shield AI companies from liability — we agree with this. • One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support. …",
+    "name": "Dario Amodei",
+    "handle": "DarioAmodei",
+    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "truncated": true
+   },
+   "posted": "2026-12-11T15:56:02Z",
+   "metrics": {
+    "views": 223,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 22508,
+    "as_of": "2026-12-11T16:35Z"
+   }
   }
  ],
- "last_added": "Dec 10, 2026, 3:17AM PT",
+ "last_added": "Dec 11, 2026, 8:35AM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
