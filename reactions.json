@@ -1,5 +1,5 @@
 {
- "updated": "Dec 12, 2026, 10:31AM PT",
+ "updated": "Dec 12, 2026, 10:43AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6934,6 +6934,23 @@
     "followers": 492475,
     "as_of": "2026-12-12T18:31Z"
    }
+  },
+  {
+   "who": "Pro-Human AI Coalition",
+   "affiliation": "Pro-Human AI Coalition (organization newsletter)",
+   "category": "safety org",
+   "date": "2026-12-08",
+   "platform": "Substack",
+   "url": "https://prohumanaicoalition.substack.com/p/can-ai-labs-slow-themselves-down",
+   "quote": "bills like RAISE 2.0 in New York (S 10731) and the Assure Act and Human Control Act in California, backed by Coalition members Encode AI and Secure AI Project, would put an independent examiner inside each large frontier developer",
+   "text": "Because leading policymakers are grappling with the urgency, we need ambitious legislation. So far, congress has neither passed a comprehensive AI safety statute nor a federal preemption law. Initial AI safety bills like New York’s RAISE Act and California’s SB 53 secured transparency provisions on AI progress, but over the last six months more ambitious legislative proposals have emerged. Illinois enacted transparency and child safety provisions simultaneously, and Connecticut established a regime for certification of independent auditors. Now, bills like RAISE 2.0 in New York (S 10731) and the Assure Act and Human Control Act in California, backed by Coalition members Encode AI and Secure AI Project, would put an independent examiner inside each large frontier developer, require reports every 90 days on catastrophic risk and AI R&D automation, and give the state the authority to cap the compute used for automated R&D.",
+   "title": "Coalition newsletter cites Assure and Human Control acts",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 11, 2026, 3:06PM PT",
