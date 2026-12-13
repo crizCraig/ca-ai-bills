@@ -1,5 +1,5 @@
 {
- "updated": "Dec 12, 2026, 4:32PM PT",
+ "updated": "Dec 12, 2026, 4:41PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6951,9 +6951,34 @@
    ],
    "stance": "neutral-informational",
    "confidence": "verified"
+  },
+  {
+   "who": "Vishal Maini (@v_maini)",
+   "affiliation": "Mythos Ventures; ex-Google DeepMind",
+   "category": "policy/industry",
+   "date": "2026-12-12",
+   "platform": "X",
+   "url": "https://x.com/v_maini/status/2131895880362127687",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Urges signing the SB 27 public petition",
+   "quote": "The CA SB 27 (Keeping Human Control of AI Act) public petition is live, signing takes 2 minutes.",
+   "text": "The CA SB 27 (Keeping Human Control of AI Act) public petition is live, signing takes 2 minutes.\n\nThere are only 17 company signatories and 81 individual signatories so far (!) vs meaningful latent demand for pacing from all sides -- looks like impact alpha to me\n\nThis the first piece of pacing legislation ever, designed by some of the best technical policy people in the world (@EncodeAction et al), can go into effect by q1 2027, is more likely to succeed with a legible coalition of support across parties and camps \n\nLink: https://humancontrolact.org",
+   "posted": "2026-12-12T23:36:01Z",
+   "metrics": {
+    "views": 392,
+    "likes": 10,
+    "replies": 2,
+    "reposts": 1,
+    "followers": 5431,
+    "as_of": "2026-12-13T00:41Z"
+   }
   }
  ],
- "last_added": "Dec 11, 2026, 3:06PM PT",
+ "last_added": "Dec 12, 2026, 4:41PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
