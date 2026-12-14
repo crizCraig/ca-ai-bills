@@ -1,5 +1,5 @@
 {
- "updated": "Dec 14, 2026, 9:04AM PT",
+ "updated": "Dec 14, 2026, 9:18AM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -6976,6 +6976,22 @@
     "followers": 5442,
     "as_of": "2026-12-14T17:03Z"
    }
+  },
+  {
+   "who": "Zach Stein-Perlman",
+   "affiliation": "AI Futures Project",
+   "category": "safety org",
+   "date": "2026-12-10",
+   "platform": "LessWrong",
+   "url": "https://www.lesswrong.com/posts/L9cGcEdfz5w9N5FzE/sb-27-some-narrow-suggestions",
+   "quote": "I'm excited about SB 27, but this post is just critiques.",
+   "text": "I'm excited about SB 27, but this post is just critiques.",
+   "title": "Narrow drafting suggestions for SB 27",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "confidence": "verified"
   }
  ],
  "last_added": "Dec 12, 2026, 4:41PM PT",
