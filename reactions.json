@@ -1,5 +1,5 @@
 {
- "updated": "Dec 15, 2026, 12:04PM PT",
+ "updated": "Dec 18, 2026, 12:15PM PT",
  "items": [
   {
    "who": "Jason Wolfe (@w01fe)",
@@ -7009,9 +7009,318 @@
    ],
    "stance": "support",
    "confidence": "verified"
+  },
+  {
+   "who": "Trevor Levin (@trevposts)",
+   "affiliation": "AI policy (X bio does not name an employer)",
+   "category": "safety org",
+   "date": "2026-12-14",
+   "platform": "X",
+   "url": "https://x.com/trevposts/status/2132582693854650510",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Supports required internal deployment delay",
+   "quote": "I agree that delaying broad public access while the frontier races ahead is very bad! That's why I support the required internal deployment delay in SB 27.",
+   "text": "@valkenburgh I agree that delaying broad public access while the frontier races ahead is very bad! That's why I support the required internal deployment delay in SB 27.",
+   "posted": "2026-12-14T21:05:10Z",
+   "metrics": {
+    "views": 814,
+    "likes": 5,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 5238,
+    "as_of": "2026-12-18T20:14Z"
+   }
+  },
+  {
+   "who": "Zhangir Azerbayev (@zhangir_azerbay)",
+   "affiliation": "OpenAI (research, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-14",
+   "platform": "X",
+   "url": "https://x.com/zhangir_azerbay/status/2132613024842437019",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Encouraged by bills on AI R&D risks, in personal capacity",
+   "quote": "In my personal capacity, I’m greatly encouraged to see legislation that takes catastrophic risks from AI R&D seriously.",
+   "text": "In my personal capacity, I’m greatly encouraged to see legislation that takes catastrophic risks from AI R&D seriously.\n\nIn my view, getting through the next few years without facing unacceptable risks from AI R&D requires the following three things:\n\n1. Transparency and verification: decisions around whether to train or deploy frontier models impose large (in the future, possibly existential) externalities on the public, and often hinge on open scientific questions. For these two reasons, such decisions need to be under strong external scrutiny.\n2. A shared bar for safety: right now, even safety-minded labs might race if they think they'll do a better job on safety than their competitors. Uniform safety standards across the industry would remove much of this incentive.\n3. Slowdown mechanisms: if the pace of capabilities progress is sufficiently fast that there is serious risk of creating uncontrollable AI, we need levers to slow down the rate of progress.\n\nBoth AB 1 and SB 27 take significant steps towards the above goals. Although some details are still unspecified and the exact form of some clauses will be hard to get right, I hope that frontier labs and independent researchers will engage their technical expertise to help pass the best possible version of these bills. Thank you to @BauerKahan and @SenJoshBecker for introducing them.",
+   "quoted": {
+    "text": "Today, two bills were introduced in California that are likely to be the most significant pieces of proposed AI policy for at least the next few months (a lifetime in AI policy!). Secure AI Project is supporting both, and you should too. The first bill is the ASSURE Act by Assemblymember Rebecca Bauer-Kahan. Under existing law, AI companies must be transparent about their safety policies, but there is no remedy if they write them to be weak, and there is no mechanism to assess whether their policies actually protect the public. Assemblymember Bauer-Kahan’s bill would be a large leap forward. It ensures that AI companies are held to baseline minimum requirements to protect the public from catastrophic risks, that they provide access to independent experts to alert authorities if dangers appear, and require substantially more transparency. And it empowers the government to take action in emergencies. The bill is co-authored by @CASpeakerRivas. The second bill is the Keeping Human Control of AI Act by Senator Josh Becker. This bill is aimed at “pacing the frontier” and preventing runaway recursive self-improvement, where AI is used to build more advanced AI systems in a manner that could outrun human control. It does so in two ways: by limiting the fraction of compute that the largest AI companies (spending $1B on AI R&D per year) can use for AI R&D rather than serving their customers, and by imposing a waiting period before AI companies can use new models for internal AI R&D. …",
+    "name": "Thomas Woodside 🫜",
+    "handle": "Thomas_Woodside",
+    "url": "https://x.com/Thomas_Woodside/status/2130017808431853857",
+    "truncated": true
+   },
+   "posted": "2026-12-14T23:05:41Z",
+   "metrics": {
+    "views": 4112,
+    "likes": 39,
+    "replies": 0,
+    "reposts": 7,
+    "followers": 3785,
+    "as_of": "2026-12-18T20:14Z"
+   }
+  },
+  {
+   "who": "Zach Parent (@hi_ZachParent)",
+   "affiliation": "OpenAI (FDE, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-15",
+   "platform": "X",
+   "url": "https://x.com/hi_ZachParent/status/2132864306228375724",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Reposted with support for the bills, urges OpenAI",
+   "quote": "Regardless of where you stand on the nuances of AI risk, regulation is an important part of the way forward, and we need it ASAP.",
+   "repost": true,
+   "text": "I had the chance to learn more about these bills from the sponsors last night and I feel so pumped about them!\n\nRegardless of where you stand on the nuances of AI risk, regulation is an important part of the way forward, and we need it ASAP.\n\nPass these @OpenAI and @BauerKahan!",
+   "quoted": {
+    "text": "Today, two bills were introduced in California that are likely to be the most significant pieces of proposed AI policy for at least the next few months (a lifetime in AI policy!). Secure AI Project is supporting both, and you should too. The first bill is the ASSURE Act by Assemblymember Rebecca Bauer-Kahan. Under existing law, AI companies must be transparent about their safety policies, but there is no remedy if they write them to be weak, and there is no mechanism to assess whether their policies actually protect the public. Assemblymember Bauer-Kahan’s bill would be a large leap forward. It ensures that AI companies are held to baseline minimum requirements to protect the public from catastrophic risks, that they provide access to independent experts to alert authorities if dangers appear, and require substantially more transparency. And it empowers the government to take action in emergencies. The bill is co-authored by @CASpeakerRivas. The second bill is the Keeping Human Control of AI Act by Senator Josh Becker. This bill is aimed at “pacing the frontier” and preventing runaway recursive self-improvement, where AI is used to build more advanced AI systems in a manner that could outrun human control. It does so in two ways: by limiting the fraction of compute that the largest AI companies (spending $1B on AI R&D per year) can use for AI R&D rather than serving their customers, and by imposing a waiting period before AI companies can use new models for internal AI R&D. …",
+    "name": "Thomas Woodside 🫜",
+    "handle": "Thomas_Woodside",
+    "url": "https://x.com/Thomas_Woodside/status/2130017808431853857",
+    "truncated": true
+   },
+   "repost_of": {
+    "name": "Zach Parent",
+    "handle": "hi_ZachParent"
+   }
+  },
+  {
+   "who": "Zach Parent (@hi_ZachParent)",
+   "affiliation": "OpenAI (FDE, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-15",
+   "platform": "X",
+   "url": "https://x.com/hi_ZachParent/status/2132866330764476614",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "AB 1 as framework, SB 27 as buying time",
+   "quote": "I see AB 1 as a long-term framework for AI oversight and SB 27 as a way to buy time for safety work in the near term.",
+   "text": "@w01fe I am so excited about these bills! I see AB 1 as a long-term framework for AI oversight and SB 27 as a way to buy time for safety work in the near term. I hope the @OpenAI policy team sends a letter of support for both bills by the Dec 20 deadline!",
+   "posted": "2026-12-15T15:52:14Z",
+   "metrics": {
+    "views": 12,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 1946,
+    "as_of": "2026-12-18T20:14Z"
+   }
+  },
+  {
+   "who": "Zach Parent (@hi_ZachParent)",
+   "affiliation": "OpenAI (FDE, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-18",
+   "platform": "X",
+   "url": "https://x.com/hi_ZachParent/status/2133984820657377743",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Reminds of Dec 20 comment deadline, urges OpenAI support",
+   "quote": "@BauerKahan and @SenJoshBecker have asked for comments and amendments on AB-1 and SB-27 by Dec 20. That’s this Sunday. I hope @OpenAI will submit a letter of support by then.",
+   "text": "For a speedy adoption, @BauerKahan and @SenJoshBecker have asked for comments and amendments on AB-1 and SB-27 by Dec 20. That’s this Sunday. I hope @OpenAI will submit a letter of support by then. Let’s not get in the way of regulation that’s overdue!",
+   "posted": "2026-12-18T17:56:43Z",
+   "metrics": {
+    "views": 63,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "followers": 1946,
+    "as_of": "2026-12-18T20:14Z"
+   }
+  },
+  {
+   "who": "Marc Joffe (@marcjoffe)",
+   "affiliation": "Contra Costa Taxpayers Association (President); California Policy Center (Visiting Fellow), per X bio",
+   "category": "policy/industry",
+   "date": "2026-12-14",
+   "platform": "X",
+   "url": "https://x.com/marcjoffe/status/2132487729732559112",
+   "confidence": "verified",
+   "bills": [
+    "SB 11"
+   ],
+   "stance": "oppose",
+   "title": "Criticizes SB 11 verification requirements as unworkable",
+   "quote": "SB 11 would stop AI companies from using RSI until GovOps certifies their controls based on an Independent Verification Organization's review. California has no registered IVOs",
+   "text": "SB 11 would stop AI companies from using RSI until GovOps certifies their controls based on an Independent Verification Organization's review. California has no registered IVOs, and GovOps doesn't have to publish IVO application rules until May 1, 2027. https://www.ocregister.com/2026/12/13/careless-ai-regulation-could-hurt-california-and-the-nation/",
+   "posted": "2026-12-14T14:47:49Z",
+   "metrics": {
+    "views": 338,
+    "likes": 5,
+    "replies": 1,
+    "reposts": 2,
+    "followers": 5558,
+    "as_of": "2026-12-18T20:14Z"
+   }
+  },
+  {
+   "who": "Gary Mindlin Miguel (@garymigu)",
+   "affiliation": "Anthropic (self-described in post; X bio does not name an employer)",
+   "category": "lab employee",
+   "date": "2026-12-17",
+   "platform": "X",
+   "url": "https://x.com/garymigu/status/2133614166078640248",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Reposted with support, calls bills improvements",
+   "quote": "While these bills are certainly imperfect they seem like massive improvements over the status quo.",
+   "repost": true,
+   "text": "While these bills are certainly imperfect they seem like massive improvements over the status quo. I work at Anthropic and I see real risks from AI that are not on track to be managed responsibly without some form of coordination.",
+   "quoted": {
+    "text": "Today, two bills were introduced in California that are likely to be the most significant pieces of proposed AI policy for at least the next few months (a lifetime in AI policy!). Secure AI Project is supporting both, and you should too. The first bill is the ASSURE Act by Assemblymember Rebecca Bauer-Kahan. Under existing law, AI companies must be transparent about their safety policies, but there is no remedy if they write them to be weak, and there is no mechanism to assess whether their policies actually protect the public. Assemblymember Bauer-Kahan’s bill would be a large leap forward. It ensures that AI companies are held to baseline minimum requirements to protect the public from catastrophic risks, that they provide access to independent experts to alert authorities if dangers appear, and require substantially more transparency. And it empowers the government to take action in emergencies. The bill is co-authored by @CASpeakerRivas. The second bill is the Keeping Human Control of AI Act by Senator Josh Becker. This bill is aimed at “pacing the frontier” and preventing runaway recursive self-improvement, where AI is used to build more advanced AI systems in a manner that could outrun human control. It does so in two ways: by limiting the fraction of compute that the largest AI companies (spending $1B on AI R&D per year) can use for AI R&D rather than serving their customers, and by imposing a waiting period before AI companies can use new models for internal AI R&D. …",
+    "name": "Thomas Woodside 🫜",
+    "handle": "Thomas_Woodside",
+    "url": "https://x.com/Thomas_Woodside/status/2130017808431853857",
+    "truncated": true
+   },
+   "repost_of": {
+    "name": "Gary Mindlin Miguel 🔸",
+    "handle": "garymigu"
+   }
+  },
+  {
+   "who": "Samuel Marks (@saprmarks)",
+   "affiliation": "Anthropic (scalable oversight lead, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-17",
+   "platform": "X",
+   "url": "https://x.com/saprmarks/status/2133660467176656985",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Excited legislators exploring input controls on AI R&D",
+   "quote": "While there are still many details to be worked out, I'm extremely excited that legislators are exploring these ideas. There isn't any time to waste.",
+   "text": "Input controls aren't just theoretical. California Senator @SenJoshBecker just introduced SB 27, a bill that establish input controls on AI R&D. While there are still many details to be worked out, I'm extremely excited that legislators are exploring these ideas. There isn't any time to waste.",
+   "quoted": {
+    "text": "California is cracking down on AI building AI without human control. SB27 would: 1. limit compute going to AI R&D 2. require delays before new models can self-improve 3. let both speed dials to be turned up + down Support is v broad including the state AG (unusual). LFG. To help: 1. If you work in or around an AI company and want to brief lawmakers on the threat and how it can be best addressed, reach out to Gavin Weinberg (ex-Anthropic, newly at Encode) or Jake Mendel: https://x.com/gavinlweinberg/status/2130096762077782163 https://x.com/JakeMendel99/status/2130025439028772906 2. If you're a Californian please reach out to your elected representatives by phone or in person, try to speak with them as directly as possible, impressing on them how essential these rules are and advocating for them to, if anything, be strengthened. 3. Otherwise, please do what you can to inform Californians, company staff, and people who can provide high-quality coverage, such as journalists. ——— What exactly does the bill do? For the few biggest labs it would: 1. require monthly public reports on how they use their compute and how much AI is speeding up their own R&D. 2. cap the share of their compute that goes to R&D. 3. make them wait before using a newly trained model to help build the next one. 4. give the Office of Emergency Services (OES) power to tighten all of this every three months. …",
+    "name": "Rob Wiblin",
+    "handle": "robertwiblin",
+    "url": "https://x.com/robertwiblin/status/2130334586580160748",
+    "truncated": true
+   },
+   "posted": "2026-12-17T20:27:51Z",
+   "metrics": {
+    "views": 1352,
+    "likes": 33,
+    "replies": 1,
+    "reposts": 2,
+    "followers": 12251,
+    "as_of": "2026-12-18T20:14Z"
+   }
+  },
+  {
+   "who": "Jason Wolfe (@w01fe)",
+   "affiliation": "OpenAI (alignment / model spec, per X bio)",
+   "category": "lab employee",
+   "date": "2026-12-18",
+   "platform": "X",
+   "url": "https://x.com/w01fe/status/2133726727754911869",
+   "confidence": "verified",
+   "bills": [
+    "AB 1",
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "title": "Analysis of legislative timing for pacing proposals",
+   "quote": "if you believe (like I do) that an intelligence explosion is possible in the next 6 months, and the most likely way to improve outcomes in those worlds is through California regulation like AB 1 and SB 27",
+   "text": "I’ve seen a lot of great analysis lately on the merits of various AI pacing proposals for making the world safer (e.g. https://x.com/saprmarks/status/2133660330526228907?a=hK4ASYI4ZYSaHm_cYMs&s=20), but a lot less on the political side and what constraints the legislative and regulatory process puts on what we can do on short timescales.\n\nIn particular, if you believe (like I do) that an intelligence explosion is possible in the next 6 months, and the most likely way to improve outcomes in those worlds is through California regulation like AB 1 and SB 27, how should that feed into which proposals seem best?\n\nI spent some time trying to learn about this over the past few days and thought I’d share in case it’s useful to others (but reader beware, not my area of expertise, corrections very welcome!).\n\nOne thing I think I was missing in the discussion of compute caps is how long it would take to get some of the alternatives working, even if we all agreed on what we wanted and CA passed a law tomorrow.\n\nSay you want a capability speed limit, i.e. a limit on model capabilities that increases over time. You need to specify how capabilities are measured, when, and by whom.\n\nThere are basically two options.\n\n1️⃣ Write the details into the bill. This allows things to take effect from day 1. It’s inflexible, there are a bunch of constraints on how you can draft it and now all the technical details are political, which seems pretty fraught. You also want to be really confident you’ve come up with something hard to game, since fixing a loophole might require passing another law.\n\n2️⃣ Leave them to the regulator. This allows for flexibility, but the rough guess I heard was 3 months after passage at the earliest and more likely 6 before the relevant team (e.g. at Cal OES, CA’s Office of Emergency Services) could staff up and really get going on rulemaking. Under the normal process they’d draft standards, put them out for public comment, revise and adopt them. And If you want third parties involved, you might also have to put out a call for orgs, select and potentially accredit them. A lot of this is serial, though there are ways to speed parts up.\n\nSB 27 currently takes the first approach for deployment lags and compute caps, which are relatively straightforward to specify so they could kick in on day 1.\n\nIn contrast, even with pretty unprecedented speed and political will, my understanding is it could take the better part of a year to get a full safety gating regime working, with a regulator setting safety standards and independent evaluators with enough access to check them.\n\nA few examples of things that seem harder to write directly into a bill 👇\n\n🔹 Perplexity. You can’t just say “0.7 bits per byte.” On what dataset? Measured how, by whom, with what protocol? A public dataset seems potentially very gameable, and even government procurement of a private dataset could be slow. I don’t know of an existing standard we could just point to, but this one seems potentially on the inside edge of doable.\n\n🔹 Capability evals seem much harder. You might hope you could just write something like “Epoch will measure ECI” into the bill. But the basket of evals needs to keep evolving, and if Epoch can effectively change the legal standard by changing which evals go into the Epoch Capabilities Index, you potentially run into private delegation issues.\n\n🔹 Security. Requiring labs to pass a pen test before training above X threshold would mean specifying which firms qualify, what access they get, how many people, how much time, what AI models they can use to help, etc. Unclear to me whether any existing standard works for this.\n\nI am excited about SB 27, and think even if you ultimately prefer other pacing mechanisms, you should also be excited about it as a potential short-term stopgap.\n\nIts provisions such as compute caps could take effect on day 1, and ultimately be dialed down by Cal OES (or even scoped as explicitly temporary in law) as we learn more about how paced development is proceeding and capacity builds for rulemaking and third party auditing over the course of 2027.",
+   "quoted": {
+    "text": "Based on my experience leading a safety team at Anthropic and speaking to safety researchers across the AI industry, AI is moving too fast for safety to keep up. I think governments should urgently act to slow AI development down.\n\nMany people find this unintuitive. Why slow down? Why not just be safer? In a new post, I explain my perspective.\n\nhttps://www.lesswrong.com/posts/hCgg7Zzwx2PHPNEax/why-i-like-input-controls-for-pacing-ai-development\n\n(This is all my personal opinion, not speaking for my employer.)",
+    "name": "Samuel Marks",
+    "handle": "saprmarks",
+    "url": "https://x.com/saprmarks/status/2133660330526228907"
+   },
+   "posted": "2026-12-18T00:51:09Z",
+   "metrics": {
+    "views": 6472,
+    "likes": 77,
+    "replies": 5,
+    "reposts": 11,
+    "followers": 7230,
+    "as_of": "2026-12-18T20:15Z"
+   }
+  },
+  {
+   "who": "Jake Mendel (@JakeMendel99)",
+   "affiliation": "Coefficient Giving (per X bio)",
+   "category": "safety org",
+   "date": "2026-12-18",
+   "platform": "X",
+   "url": "https://x.com/JakeMendel99/status/2133925564033438191",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "neutral-informational",
+   "title": "Proposes fixed benchmarks for capability cap",
+   "quote": "temporarily fix the current set of benchmarks in ECI, and then race to build the state capacity to update ECI in CalOES in time for the capability cap to rise beyond the range that current ECI can probe",
+   "text": "One option I haven't seen explored much: temporarily fix the current set of benchmarks in ECI, and then race to build the state capacity to update ECI in CalOES in time for the capability cap to rise beyond the range that current ECI can probe, so that decisionmaking is not left to ECI after the law is in effect.\n\nModel 7 (probably current frontier) has AECI of 186, which means estimated ECI of 180. Epoch follows the policy that models need at least 4 benchmarks to lie between 10%-90% in order to get an ECI, which means that ECI currently caps out at 186 until new harder benchmarks are added (according to claude).\n\nIf the ECI speed limit is set to +16/year (historical trend) then that's 4.5 months away. Oof pretty tight, that's around my median for when SB27 passes.\n\nBut maybe this is doable if we get a couple new benchmarks in time for the law to pass? The long-run trend is that measurable ECI grows by about 15 per year. If that trend holds true, then it suggests that the gap between highest measurable ECI and highest observed ECI will be basically the same at the time the law is passed as it is today (meaning that CalOES will have a little over 4 months to get set up and add new benchmarks). \n\nBut recent trends are more depressing. In the last 6 months, 13 benchmarks have been released, but none of them have been hard enough to move the ceiling — it's been 186 since June.\n\nSo I think that if we want to go for this option, we'll need a big concerted effort, maybe with the help of AI companies, to publish some new hard capability benchmarks ASAP and have Epoch add them to the ECI in time for the legislation to pass to give CalOES more wiggleroom. Kinda a long shot with lots of moving parts, but maybe not inconceivable?",
+   "posted": "2026-12-18T14:01:15Z",
+   "metrics": {
+    "views": 108,
+    "likes": 3,
+    "replies": 1,
+    "reposts": 0,
+    "followers": 2334,
+    "as_of": "2026-12-18T20:15Z"
+   }
+  },
+  {
+   "who": "Vishal Maini (@v_maini)",
+   "affiliation": "Mythos Ventures; ex-Google DeepMind",
+   "category": "policy/industry",
+   "date": "2026-12-18",
+   "platform": "X",
+   "url": "https://x.com/v_maini/status/2134003953134440836",
+   "confidence": "verified",
+   "bills": [
+    "SB 27"
+   ],
+   "stance": "support",
+   "title": "Reposted with call to read SB 27 summary",
+   "quote": "SB 27 may be the best way (or only way) to make pacing happen by early 2027, unless you're happy to rely on voluntary slowdowns from Anthropic and OpenAI and ignore the other labs.",
+   "repost": true,
+   "text": "to be clear: SB 27 may be the best way (or only way) to make pacing happen by early 2027, unless you're happy to rely on voluntary slowdowns from Anthropic and OpenAI and ignore the other labs.\n\nthis is now an issue that is central to the lives of every resident of California (and the world), not just people working in AI!\n\nbut very few people are aware of the bill's contents or importance. it's worth 5 minutes to read the summary.",
+   "quoted": {
+    "text": "The CA SB 27 (Keeping Human Control of AI Act) public petition is live, signing takes 2 minutes.\n\nThere are only 17 company signatories and 81 individual signatories so far (!) vs meaningful latent demand for pacing from all sides -- looks like impact alpha to me\n\nThis the first piece of pacing legislation ever, designed by some of the best technical policy people in the world (@EncodeAction et al), can go into effect by q1 2027, is more likely to succeed with a legible coalition of support across parties and camps \n\nLink: https://humancontrolact.org",
+    "name": "Vishal Maini",
+    "handle": "v_maini",
+    "url": "https://x.com/v_maini/status/2131895880362127687"
+   },
+   "repost_of": {
+    "name": "Vishal Maini",
+    "handle": "v_maini"
+   }
   }
  ],
- "last_added": "Dec 12, 2026, 4:41PM PT",
+ "last_added": "Dec 18, 2026, 12:15PM PT",
  "redactions": [
   {
    "pattern": "(?i)(\\bsignal\\b[^\\n().!?]{0,20}?)\\([^()\\n]*?@?\\b[A-Za-z][A-Za-z0-9_]{1,31}\\.\\d{2,}\\b[^()\\n]*\\)",
