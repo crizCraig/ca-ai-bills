@@ -12,7 +12,7 @@ window.AB1 = {
     preset: "Starting scenario", color: "Color dots by", lookup: "Jump to a member", district: "Select a district",
     seatTitle: "District and legislator", count: "Your count", ayes: "yes votes", short: "short",
     spare: "to spare", met: "Exactly enough", copyFallback: "Use your device’s Copy command.",
-    passage: "Vote impact", safety: "Safety gain", confidence: "Confidence", clear: "Clear",
+    passage: "Votes", safety: "Safety gain", confidence: "Confidence", clear: "Clear",
     openCounter: "Open the vote counter", edit: "Edit vote count",
     meets: "Enough votes across the whole range", possible: "Could reach enough votes", from: "From"
   },
@@ -27,8 +27,6 @@ window.AB1 = {
     title: "How to pass",
     lead: "AB 1 (the ASSURE Act) would place independent safety evaluators inside the largest AI labs and give California emergency power to stop unsafe AI work.",
     democrats: "Democrats",
-    projection: "If half of SB 53’s no votes switch to yes",
-    assumption: "Assumes this Legislature votes like the 2025 one did on SB 53, half the no votes switch, and non-voters still don’t vote.",
     rule: "AB 1’s urgency clause requires two-thirds of all seats, even with vacancies. The Assembly votes first.",
     citation: "[[iv|California Constitution, Article IV §8(d)]]",
     vacancy: "Senate District 11 becomes vacant on [[departure|Jan 3, 2027]]."
@@ -63,7 +61,7 @@ window.AB1 = {
       ["Committee chairs", "Not yet named", "The [[apro|Assembly]] and [[sapro|Senate]] Appropriations committees decide whether costly bills reach the floor."]
     ],
     summary: "Among current members, {notYes} didn’t vote yes on SB 53 and {new} weren’t in office for SB 53 or SB 1047.",
-    gapNote: "SB 53 yes voters are AB 1’s likely base. The projection uses 2025 vote shares. The vote counter uses current members’ records.",
+    base: "SB 53 yes voters are AB 1’s likely base.",
     tier: "Group", show: "Show all", less: "Show fewer",
     tiers: {
       notYes: ["Didn't vote yes on SB 53", "In the Assembly, AB 1 needs 54 of 80 seats, so not voting counts the same as a no. In the Senate, it needs 27 of 40."],
@@ -123,8 +121,9 @@ window.AB1 = {
   safety: ["Unchanged", "Small", "Medium", "High"],
   package: {
     groups: { safety: "Improve safety", passage: "Help it pass" },
-    now: "What AB 1 does now",
-    change: "The change",
+    now: "AB 1 today",
+    change: "With this change",
+    safety: "Safety",
     heading: "Your selected changes",
     caption: "Estimated yes votes from", counterLink: "your vote counter",
     meter: "Safety boost if added to the law",
@@ -134,7 +133,7 @@ window.AB1 = {
     method: [
       "We rate each proposed change against AB 1 as introduced. For passage, we weigh implementation costs and whether the change addresses a public objection. For safety, we ask what harm it could prevent and whether evaluators or the state could act in time.",
       "We treat a small vote shift as **0–2 Assembly votes and 0–1 Senate vote** (either a gain or a loss). A modest gain is **0–4 Assembly votes and 0–2 Senate votes**. A neutral change leaves your starting count unchanged. These are rough judgment calls—wider for the larger Assembly—not polling results.",
-      "The effect of pausing all large AI labs together is unclear. We leave both chambers’ vote counts unchanged and have low confidence in that estimate.",
+      "The effect of pausing all covered AI labs together is unclear. We leave both chambers’ vote counts unchanged and have low confidence in that estimate.",
       "For both the low and high ends of the estimate, we add only your single biggest gain and single biggest loss to your vote count, keeping the total between 0 and the number of filled seats. We never flip individual lawmakers. The safety meter shows your single strongest safety boost rather than stacking overlapping ones.",
       "Confidence describes our assessment of the change and its practical effects. The vote ranges are uncertain throughout. Source links document the starting provisions and public debate. The proposed edits and ratings are our judgments."
     ]
@@ -144,17 +143,18 @@ window.AB1 = {
       id: "evaluators", title: "Have evaluators ready from day one",
       now: "the state's evaluators (independent auditors placed inside the big labs) have to come from a new state auditor registry. That registry may not exist yet when AB 1 takes effect.",
       change: "qualified evaluators can start right away and keep working while the registry gets set up.",
-      whyVotes: ["Why it doesn't change votes", "it's a technical fix that no one is likely to fight over."],
-      whySafety: ["Why it helps safety a lot", "otherwise there could be months with no evaluators checking anything."],
+      whySafety: "otherwise there could be months with no evaluators checking anything.",
+      whyVotes: "it's a technical fix that no one is likely to fight over.",
       passage: "flat", safety: [2, 3], confidence: "High",
       basis: "[[bill|AB 1 §22757.12.7]] · [[registry|State auditor list]]"
     },
     {
-      id: "pause", title: "Pause all large AI labs in an emergency",
+      id: "pause", title: "Pause all covered AI labs in an emergency",
       now: "in an emergency, California can order a lab to stop work on a model. Its competitors can keep going.",
       change: "let California pause frontier AI training and internal AI research and development at all covered labs at once when they share an immediate danger.",
-      whyVotes: ["Effect on votes", "unclear. The debate has changed a lot since SB 1047."],
-      whySafety: ["Why it helps safety", "if every large lab pauses together, no lab can race ahead while the others stop. It takes away the reason to rush."],
+      whySafety: "if every large lab AB 1 covers pauses together (that includes the major US labs), none of them can race ahead while the others stop. It takes away the reason to rush.",
+      whyVotes: "unclear. The debate has changed a lot since SB 1047.",
+      safeguardTitle: "How the pause would work",
       safeguards: [
         "California’s Office of Emergency Services could issue one order covering every lab under AB 1’s evaluator rules—meaning companies (and their affiliates) that spent over $100 million on frontier AI research and development in the past 12 months, or expect to cross that line by the end of training.",
         "First, the Governor must declare a state of emergency. Then the emergency office must explain in writing that the danger is immediate, affects all covered labs, and cannot be handled with narrower orders.",
@@ -169,35 +169,42 @@ window.AB1 = {
       id: "drills", title: "Test the off switch",
       now: "before a lab uses or releases a frontier model in a way that could affect others, it must have a plan to stop the model quickly.",
       change: "large labs must run short, scheduled shutdown drills while an independent evaluator watches.",
-      whyVotes: ["Why it could cost votes", "even a short drill takes staff time and can interrupt the lab’s work."],
-      whySafety: ["Why it helps safety", "a drill gives the lab a chance to find and fix a problem with its shutdown plan before a real emergency."],
+      whySafety: "a drill gives the lab a chance to find and fix a problem with its shutdown plan before a real emergency.",
+      whyVotes: "even a short drill takes staff time and can interrupt the lab’s work.",
       passage: "cost", safety: [2, 3], confidence: "Medium",
       basis: "[[bill|AB 1 §22757.12.3]] · [[panel|Expert panel]]"
     },
     {
       id: "ratings", title: "Let labs publicly grade their competitors’ evaluators",
+      tag: "Our proposal",
       now: "the state assigns independent evaluators to each large AI developer. Only the state formally reviews how well the evaluators do their jobs.",
-      change: "each large developer in the program could send the state grades for its competitors’ evaluators. Labs must explain each score for rigor and qualifications using only the evaluators’ published reports and methods. Rivals’ confidential information stays private. The state publishes every rating, score and reason, redacting only genuine trade secrets or security-sensitive details. It weighs grades alongside other evidence when reviewing, retraining or replacing evaluators. The state alone decides, so a low grade can’t force out a strict evaluator.",
-      whyVotes: ["Why it might help passage", "giving industry a voice in the program could reassure lawmakers who worry that regulators won’t understand the technology."],
-      whySafety: ["Why it helps safety", "labs know the technical work and have a reason to flag an evaluator who goes easy on a rival. That makes it easier to spot weak evaluators or ones too close to the labs they oversee. Public grades let journalists, researchers and the public see which evaluators are tough and which go easy."],
+      change: "each large developer in the program could send the state grades for its competitors’ evaluators.",
+      whySafety: "labs know the technical work and have a reason to flag an evaluator who goes easy on a rival. That makes it easier to spot weak evaluators or ones too close to the labs they oversee. Public grades let journalists, researchers and the public see which evaluators are tough and which go easy.",
+      whyVotes: "giving industry a voice in the program could reassure lawmakers who worry that regulators won’t understand the technology.",
+      safeguardTitle: "How the ratings would work",
+      safeguards: [
+        "Labs must explain each score for rigor and qualifications using only the evaluators’ published reports and methods. Rivals’ confidential information stays private.",
+        "The state publishes every rating, score and reason, redacting only genuine trade secrets or security-sensitive details.",
+        "It weighs grades alongside other evidence when reviewing, retraining or replacing evaluators. The state alone decides, so a low grade can’t force out a strict evaluator."
+      ],
       passage: "small", safety: [1, 2], confidence: "Low",
-      basis: "**Our proposal** · [[bill|AB 1 §22757.12.7]]"
+      basis: "[[bill|AB 1 §22757.12.7]]"
     },
     {
       id: "logs", title: "Make activity records hard to alter in secret",
       now: "labs must keep records detailed enough to retrace what a model did, including which outside tools it used.",
       change: "labs must store their logs so anyone checking them can spot edits. They must compare the logs with independent records of computer use and keep sensitive information private.",
-      whyVotes: ["Why it could cost votes", "labs may worry that comparing records will expose confidential information."],
-      whySafety: ["Why it helps safety a little", "investigators could spot edits to a record. They could still miss activity the lab never recorded."],
+      whySafety: "investigators could spot edits to a record. They could still miss activity the lab never recorded.",
+      whyVotes: "labs may worry that comparing records will expose confidential information.",
       passage: "cost", safety: [1, 2], confidence: "Medium",
       basis: "[[bill|AB 1 §22757.12.3]] · [[control|Guidelight Control]]"
     },
     {
-      id: "dates", title: "Give labs a clear reporting calendar",
+      id: "dates", title: "Give labs an immediate reporting calendar",
       now: "the bill sets fixed dates for some reports. For example, the first deadline for large labs to report on safety spending is February 1, 2028.",
       change: "base the first deadlines on the day AB 1 takes effect. Give evaluators a full reporting period to review.",
-      whyVotes: ["Why it might help passage", "lawmakers may be more willing to back a deadline if labs have time to gather the records they need."],
-      whySafety: ["Why the safety effect is small", "a full period of records makes reports easier to compare. Changing a deadline does little on its own to prevent harm."],
+      whySafety: "a full period of records makes reports easier to compare. Changing a deadline does little on its own to prevent harm.",
+      whyVotes: "lawmakers may be more willing to back a deadline if labs have time to gather the records they need.",
       passage: "modest", safety: [0, 1], confidence: "High",
       basis: "[[bill|AB 1 §§22757.12 and 22757.12.7]]"
     },
@@ -205,8 +212,8 @@ window.AB1 = {
       id: "size", title: "Scale reporting costs to lab size",
       now: "only large labs have to publish a transparency report when they release a frontier model.",
       change: "smaller labs would publish a short, basic report. Large labs would give more detail.",
-      whyVotes: ["Why it might help passage", "a simpler report could reassure lawmakers who worry that only big labs can afford the paperwork."],
-      whySafety: ["Why safety stays the same", "the rules for checking risks and getting independent evaluations stay in place."],
+      whySafety: "the rules for checking risks and getting independent evaluations stay in place.",
+      whyVotes: "a simpler report could reassure lawmakers who worry that only big labs can afford the paperwork.",
       passage: "small", safety: [0, 0], confidence: "Low",
       basis: "[[bill|AB 1 §§22757.11 and 22757.12]] · [[cost|Concern about costs]]"
     }
@@ -251,9 +258,9 @@ window.AB1 = {
   method: {
     title: "How we built the vote count and outreach list",
     notes: [
-      "The headline uses the final [[sb53|SB 53 floor votes]] in 2025. On Sep 12, the Assembly recorded 59 yes, 7 no and 14 not voting. On Sep 13, the Senate recorded 29 yes, 8 no and 3 not voting.",
-      "We add half the no votes to the yes votes and divide by all seats in each chamber. Non-voters stay in the denominator. We round the projected share to the nearest half percentage point. For the approximate seat count and margin, we use the unrounded share and round down to whole votes.",
-      "The counter matches current members to the final roll calls, even if they changed chambers. The SB 53 preset keeps their yes and no votes and leaves everyone else undecided. The default preset also switches half of each chamber’s current no votes to yes, rounded down, starting with the lowest district number.",
+      "AB 1 needs **54 of 80** votes in the Assembly and **27 of 40** in the Senate.",
+      "We use the final [[sb53|SB 53 floor votes]] in 2025. On Sep 12, the Assembly recorded 59 yes, 7 no and 14 not voting. On Sep 13, the Senate recorded 29 yes, 8 no and 3 not voting.",
+      "The counter matches current members to the final roll calls, even if they changed chambers. The SB 53 preset keeps their yes and no votes and leaves everyone else undecided.",
       "[[sb1047|SB 1047]] received 48 Assembly ayes on Aug 28, 2024 and 30 Senate ayes on Aug 29. The strict count includes [[bill|AB 1’s author and coauthors]], [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills, plus other Democrats who backed SB 1047.",
       "We treat SB 53 yes voters as AB 1’s likely base. For outreach, we start with current members who didn’t vote or voted no on SB 53, then members who weren’t in office for either bill. We suggest confirming support from members who voted yes on SB 53 alone. We list the five authors and coauthors separately.",
       "The counter defaults to the expected [[departure|SD 11 vacancy]] from Jan 3, 2027. Vacant seats have no vote and still count toward full membership. The directory uses the [[assembly|Assembly]] and [[senate|Senate]] rosters as of Dec 18, 2026."

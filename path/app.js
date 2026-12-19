@@ -23,6 +23,8 @@
     menu: "M3 5h18M3 12h18M3 19h18",
     close: "M5 5l14 14M19 5 5 19",
     arrow: "M4 12h16m-6-6 6 6-6 6",
+    shield: "M12 2 4 5v6c0 5 3 8.5 8 11 5-2.5 8-6 8-11V5zM8.5 11.5 11 14l4.5-5",
+    ballot: "M6 14V3h12v11M9 8l2 2 4-4M4 11l-2 4v6h20v-6l-2-4M2 15h20",
     external: "M5 19 19 5M6 5h13v13",
     info: "M12 11v5m0-9v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
     link: "M9 15l6-6M10 6l2-2a5.7 5.7 0 0 1 8 8l-2 2M14 18l-2 2a5.7 5.7 0 0 1-8-8l2-2",
@@ -176,24 +178,14 @@
   };
   const active = m => !m.vacant && !(state.departed && m.id === "SD11");
 
-  // The projection uses the full 2025 roll call, independent of the editable roster.
   const percent = (n, total) => `${100 * n / total}%`;
+  const seatCount = ({ target, seats }) => `${target} ${ui.of} ${seats}`;
   for (const h of chambers) {
     const house = D.houses[h];
     const roster = inHouse(h);
     house.seats = roster.length;
     house.target = Math.ceil(2 * house.seats / 3);
     house.democrats = roster.filter(m => !m.vacant && m.p === "D").length;
-    const { aye, no, nv } = house.sb53;
-    const total = aye + no + nv;
-    const share = (aye + no / 2) / total;
-    house.projection = {
-      needed: percent(house.target, house.seats),
-      yes: percent(aye, total), no: percent(no, total),
-      // Round the share to half a percentage point and the seat count down independently.
-      share: `${Math.round(share * 200) / 2}%`,
-      votes: Math.floor(share * house.seats)
-    };
   }
 
   function person(m, linked = false) {
@@ -223,38 +215,26 @@
       `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rows.length === 3 ? 6.25 : 4.9}" fill="${i < target ? "currentColor" : "var(--empty)"}"/>`).join("")}</svg>`;
   }
 
-  function projectedVotes({ projection, seats }) {
-    return `<b>${projection.share} yes</b> <span>(about ${projection.votes} of ${seats})</span>`;
-  }
-  function projectedMargin({ projection, target }) {
-    return `<span class="status reached">${projection.votes - target} votes to spare</span>`;
-  }
   function hero() {
     const t = D.hero;
     $("#hero").insertAdjacentHTML("afterbegin", `<div class="hero-text"><div class="kicker">${D.session}</div>
       <h1>${t.title} <em>${D.name}</em></h1><p>${markup(t.lead)}</p></div>`);
     $("#hero").insertAdjacentHTML("afterend", `<div class="math">
       ${pairs(D.houses, (h, house) => {
-        const { name, seats, target, democrats, projection } = house;
+        const { name, seats, democrats, sb53 } = house;
+        const { aye, no, nv } = sb53;
+        const total = aye + no + nv;
         const split = `${t.democrats}: ${percent(democrats, seats)} (${democrats} of ${seats})`;
         return `<div class="threshold">
           ${chamberDiagram(house)}
           <div class="requirement"><div class="chamber-name">${name}</div>
-            <div class="numeric">Needed: <b>${projection.needed}</b> <span>(${target} of ${seats})</span></div>
+            <div class="numeric">Needed: <b>${seatCount(house)}</b></div>
             ${external(D.refs[house.roster][1], split, "split", `${name} roster, ${split}`)}
           </div>
           <div class="roll-call"><span>${ref("sb53", D.bills.sb53)} got</span>
-            <span><b>${projection.yes}</b> yes,</span> <span><b>${projection.no}</b> no</span>
+            <span><b>${percent(aye, total)}</b> yes,</span> <span><b>${percent(no, total)}</b> no</span>
           </div></div>`;
       })}
-      <div class="projection">
-        <h2>${t.projection}</h2>
-        <div id="projection-totals">${pairs(D.houses, (h, house) => `<div>
-          <strong>${house.name}</strong><span>${projectedVotes(house)}</span>${projectedMargin(house)}
-        </div>`)}</div>
-        <p>${t.assumption}</p>
-        <a href="#count">${ui.openCounter} ${icon("arrow")}</a>
-      </div>
       </div><div class="threshold-note">${icon("info")}<div>${t.rule} ${markup(t.citation)}</div></div>`);
   }
 
@@ -301,17 +281,14 @@
   function swingList() {
     const t = D.swing;
     html("swing", `<div class="section-top">${heading("swing")}<div class="tabs" id="chambers"></div></div>
-      <div class="method-line"><span id="swing-scenario">${D.hero.projection}</span>
+      <div class="method-line"><span>${t.base}</span>
         <button id="explain" aria-expanded="false" aria-controls="explanation">${t.explain}</button></div>
       <div id="explanation" class="explanation" hidden>${paragraphs(t.method)}</div>
       <div id="swing-summary">${pairs(D.houses, (h, house) => `<div class="swing-house">
-        <div><h3>${house.name}</h3>${projectedMargin(house)}</div>
-        <p><span>${projectedVotes(house)}</span>
-          <span>${house.projection.needed} ${ui.needed} (${house.target} of ${house.seats})</span></p>
+        <div><h3>${house.name}</h3><span><b>${seatCount(house)}</b> ${ui.needed}</span></div>
         <p class="fine">${t.summary.replace("{notYes}", inHouse(h, tiers.notYes).length)
           .replace("{new}", inHouse(h, tiers.new).length)}</p>
       </div>`)}</div>
-      <p class="gap-note">${t.gapNote}</p>
       <div id="chambers-panel"></div>
       <div class="list-links"><a href="#count" class="btn primary">${ui.openCounter} ${icon("arrow")}</a>
       <span>${ref("sb1047", ui.past.sb1047)} &nbsp; ${ref("sb53", ui.past.sb53)}</span></div>
@@ -463,7 +440,7 @@
       <div id="legend"></div>
       <div id="houses">${pairs(D.houses, (h, house) => `<div class="house" id="house-${h}">
         <div class="house-top">
-          <h3>${house.name} <span>· ${house.target} ${ui.of} ${house.seats} ${ui.needed}</span></h3>
+          <h3>${house.name} <span>· ${seatCount(house)} ${ui.needed}</span></h3>
           <span class="status" aria-live="polite"></span>
         </div>
         <div class="track" aria-hidden="true"><div></div><i style="left:${house.target / house.seats * 100}%"></i></div>
@@ -691,40 +668,46 @@
   }
 
   const range = (lo, hi) => lo === hi ? String(lo) : `${lo}–${hi}`;
-  const band = ([lo, hi]) => lo === hi ? D.safety[lo] : `${D.safety[lo]} to ${D.safety[hi].toLowerCase()}`;
+  const band = ([lo, hi], separator = " to ") => lo === hi ? D.safety[lo] : `${D.safety[lo]}${separator}${D.safety[hi].toLowerCase()}`;
   const selectedAmendments = () => D.amendments.filter(a => state.amendments.has(a.id));
   const helps = (a, group) => group === "safety" ? a.safety[1] > 0 : D.passage[a.passage].A[1] > 0;
 
-  function voteEstimate({ A, S }) {
-    if (A[0] === 0 && A[1] === 0) return "Estimated change of 0 votes in each chamber.";
-    const loss = A[0] < 0;
-    const votes = ([lo, hi]) => loss ? range(-hi, -lo) : range(lo, hi);
-    return `Could ${loss ? "cost" : "win"} ${votes(A)} Assembly votes and ${votes(S)} Senate votes.`;
+  function voteEstimate([lo, hi]) {
+    if (lo === hi) return String(lo);
+    return lo < 0 ? `−${-lo} to ${hi}` : `+${lo} to +${hi}`;
   }
 
   function safetyEstimate(safety) {
-    if (!safety[1]) return "No direct safety gain expected.";
-    if (!safety[0]) return "Little or no safety gain expected.";
-    return `${band(safety)} safety gain expected.`;
+    if (!safety[1]) return "No direct gain";
+    if (!safety[0]) return "Little or none";
+    return band(safety, "–");
   }
 
   function amendmentCard(a) {
-    const line = (label, text) => `<p><strong>${esc(label)}:</strong> ${esc(text)}</p>`;
+    const t = D.package;
+    const votes = chambers.map(h =>
+      `<span>${D.houses[h].name} ${voteEstimate(D.passage[a.passage][h])}</span>`).join(" · ");
     return `<article class="amend-card">
-      <label class="switch-row">
-        <input type="checkbox" role="switch" data-change="${a.id}" ${state.amendments.has(a.id) ? "checked" : ""}>
-        <span>${a.title}</span>
-      </label>
-      ${line(D.package.now, a.now)}
-      ${line(D.package.change, a.change)}
-      ${line(...a.whyVotes)}
-      ${line(...a.whySafety)}
-      ${a.safeguards ? `<aside class="safeguards"><strong>How the pause would work</strong>
-        <ul>${a.safeguards.map(s => `<li>${esc(s)}</li>`).join("")}</ul></aside>` : ""}
-      <div class="effects">
-        <strong>${voteEstimate(D.passage[a.passage])} ${a.confidence} confidence.</strong>
-        ${safetyEstimate(a.safety)}
+      <div class="switch-row">
+        <h3><label for="change-${a.id}">${esc(a.title)}</label>${a.tag ? ` <span class="proposal">${esc(a.tag)}</span>` : ""}</h3>
+        <input type="checkbox" role="switch" id="change-${a.id}" data-change="${a.id}" ${state.amendments.has(a.id) ? "checked" : ""}>
       </div>
+      <div class="comparison">
+        <div><h4>${t.now}</h4><p>${esc(a.now)}</p></div>
+        ${icon("arrow")}
+        <div><h4>${t.change}</h4><p>${esc(a.change)}</p></div>
+      </div>
+      <dl class="reasons">
+        <dt>${icon("shield")}${t.safety}</dt><dd>${esc(a.whySafety)}</dd>
+        <dt>${icon("ballot")}${ui.passage}</dt><dd>${esc(a.whyVotes)}</dd>
+      </dl>
+      <div class="effects">
+        <span class="gain">${ui.safety}: <b>${safetyEstimate(a.safety)}</b></span>
+        <span class="vote-change">${ui.passage}: <b>${votes}</b></span>
+        <span>${ui.confidence}: <b>${a.confidence}</b></span>
+      </div>
+      ${a.safeguards ? `<aside class="safeguards"><strong>${esc(a.safeguardTitle)}</strong>
+        <ul>${a.safeguards.map(s => `<li>${esc(s)}</li>`).join("")}</ul></aside>` : ""}
       <div class="basis">${markup(a.basis)}</div>
     </article>`;
   }
