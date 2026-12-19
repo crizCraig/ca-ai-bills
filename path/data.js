@@ -10,15 +10,15 @@ window.AB1 = {
     all: "All", legislator: "Legislator", why: "Why they matter", outreach: "Outreach", inspect: "View in vote counter",
     past: { sb1047: "2024 votes", sb53: "2025 votes" },
     preset: "Starting scenario", color: "Color dots by", lookup: "Find a legislator", district: "Select a district",
-    seatTitle: "District and legislator", count: "Your count", ayes: "yes votes", votes: "votes", short: "short",
-    spare: "to spare", met: "Enough votes", copyFallback: "Use your device’s Copy command.",
+    seatTitle: "District and legislator", count: "Your count", ayes: "yes votes", short: "short",
+    spare: "to spare", met: "Exactly enough", copyFallback: "Use your device’s Copy command.",
     passage: "Vote impact", safety: "Safety gain", confidence: "Confidence", clear: "Clear",
     edit: "Edit vote count", write: "Write a message", meets: "Enough votes across the whole range", possible: "Could reach enough votes",
     from: "From", recipient: "Recipient", choose: "Choose a legislator", role: "I’m writing as",
     position: "My position on AB 1", idea: "Requested change", draft: "Edit your message"
   },
   sections: [
-    ["swing", "Swing votes", "Who to contact first", "people"],
+    ["swing", "Swing votes", "Who to reach first", "people"],
     ["count", "Vote counter", "Count the votes", "dots"],
     ["amend", "Proposed changes", "Which changes would help?", "sliders"],
     ["route", "Path to law", "How AB 1 becomes law", "route"],
@@ -27,15 +27,20 @@ window.AB1 = {
   ],
   hero: {
     title: "How to pass",
-    lead: "AB 1 (the ASSURE Act) would place independent safety evaluators inside the largest AI labs and give California emergency power to stop unsafe AI work. Committee hearings can start Jan 7, 2027. On the fastest path, the **Assembly could vote by the end of January 2027** and the **Senate in spring 2027**.",
+    lead: "AB 1 (the ASSURE Act) would place independent safety evaluators inside the largest AI labs and give California emergency power to stop unsafe AI work.",
+    democrats: "Democrats", republicans: "Republicans", members: "Current members",
+    votedFor: "voted for", votedAgainst: "voted against",
+    projection: "If half of SB 53’s no votes switch to yes",
+    assumption: "Our assumption, given how much the debate has shifted since 2025. We round down in each chamber.",
     rule: "AB 1’s urgency clause requires two-thirds of all seats, even with vacancies. The Assembly votes first.",
-    departure: "Senate District 11 vacant starting Jan 3, 2027",
+    departure: "[[departure|Senate District 11]] becomes vacant Jan 3, 2027, leaving {after} of {before} SB 53 yes votes.",
+    filled: "With the seat filled, we project", vacant: "With the seat vacant, we project",
     citation: "[[iv|California Constitution, Article IV §8(d)]]",
     vacancy: "Senate District 11 becomes vacant on [[departure|Jan 3, 2027]]."
   },
   houses: {
-    A: { name: "Assembly", target: 54, seats: 80, rows: [10, 13, 16, 19, 22], roster: "assembly" },
-    S: { name: "Senate", target: 27, seats: 40, rows: [10, 13, 17], roster: "senate" }
+    A: { name: "Assembly", rows: [10, 13, 16, 19, 22], roster: "assembly" },
+    S: { name: "Senate", rows: [10, 13, 17], roster: "senate" }
   },
   party: { D: "Democrat", R: "Republican" },
   records: { aye: "Yes (Aye)", no: "No", nv: "Didn’t vote", absent: "Not in office then" },
@@ -54,17 +59,17 @@ window.AB1 = {
     { id: "SD05", label: "Senator Jerry McNerney", role: "Author of two related bills on advanced (frontier) AI" } // SB 11 and SB 13
   ],
   swing: {
-    decisionTitle: "Key leaders who control AB 1’s path",
+    decisionTitle: "Who decides whether it moves",
     decisions: [
       ["Governor-elect", "[[panel|Xavier Becerra]]", "He supports giving California power to shut down unsafe AI systems. Once he takes office on [[inauguration|Jan 4, 2027]], he decides whether to sign AB 1 into law or veto (reject) it."],
       ["Senate leader (President pro Tempore)", "[[limon|Monique Limón]]", "As Senate leader, she appoints committee chairs, and she chairs the [[rules|Rules Committee]], which decides which Senate committees hear AB 1. That lets her keep its path short. She voted for SB 1047 and SB 53."],
       ["Assembly Speaker", "[[author|Robert Rivas]]", "He coauthored AB 1 and can help bring it to an Assembly vote."],
       ["Committee chairs", "Not yet named", "The [[apro|Assembly]] and [[sapro|Senate]] Appropriations committees decide whether costly bills reach the floor."]
     ],
-    disclaimer: "The strict count includes the five authors and coauthors plus Democrats who backed SB 1047.",
-    vacancy: "Senate District 11 vacant",
-    gapNote: "In both the Assembly and the Senate, there are more undecided lawmakers on our outreach list than votes still needed to pass AB 1.",
-    likely: "likely yes votes", need: "need", outreachList: "Outreach list", undecided: "undecided", confirm: "to confirm",
+    disclaimer: "These totals follow the vote counter.",
+    vacancy: "SD 11 vacant",
+    gapNote: "“To confirm” counts lawmakers whose support this scenario assumes.",
+    need: "need", outreachList: "Outreach list", undecided: "undecided", confirm: "to confirm",
     tier: "Group", show: "Show all", less: "Show fewer",
     tiers: {
       first: ["Never voted on a bill like AB 1", "Democrats with no SB 1047 record, in district order by chamber."],
@@ -78,7 +83,7 @@ window.AB1 = {
     method: [
       "We look first at how lawmakers voted on [[sb1047Text|SB 1047 (2024)]], a major AI safety bill that would have required safety testing and a way to shut down dangerous models. It got [[sb1047|48 yes votes in the Assembly]]. AB 1 needs **54** and goes further by placing state-assigned evaluators inside large labs. [[sb53|SB 53 (2025)]] focused on public reporting, safety incidents, and whistleblower protections—so a yes vote on SB 53 alone doesn’t tell us whether a lawmaker supports emergency shutdowns.",
       "The bills also draw the line for catastrophic risk differently. [[sb53Text|SB 53]] set the threshold for deaths or serious injuries at more than 50 people in a single qualifying incident. [[bill|AB 1]] would cover a foreseeable, material risk that a frontier model materially contributes to even one death or serious injury in a critical safety incident.",
-      "We list Democrats who weren’t in office for SB 1047 first, then Republicans who voted for SB 53. In Group 3, Democrats who voted no on SB 1047 come before those who didn’t vote. At the end are Democrats who voted yes on SB 1047 but didn’t vote on SB 53—we count them as likely yes votes, but still want to confirm their support. Inside each group, we list the Assembly first and then the Senate, in district order.",
+      "We list Democrats who weren’t in office for SB 1047 first, then Republicans who voted for SB 53. In Group 3, Democrats who voted no on SB 1047 come before those who didn’t vote. Democrats who voted yes on SB 1047 but missed SB 53 come last. The default projection leaves them undecided. The strict count includes them as yes votes. Inside each group, we list the Assembly first and then the Senate, in district order.",
       "The records show final floor votes, even in a former chamber. “Not voting” gives no reason. “Not in office” means the member wasn’t in the Legislature then. We list the five authors and coauthors separately. Positions can change. [[becker|Josh Becker]] voted no on SB 1047 and now carries SB 27."
     ],
     why: {
@@ -89,14 +94,15 @@ window.AB1 = {
       no: "Voted no on SB 1047, so they may be harder to persuade.",
       both: "Didn’t vote on SB 1047 or SB 53. Ask where they stand on AB 1.",
       earlier: "Voted yes on SB 53 after not voting on SB 1047.",
-      confirm: "Probably supportive based on SB 1047. Confirm their vote."
+      confirm: "Voted yes on SB 1047 but missed SB 53. Ask where they stand on AB 1."
     },
-    try: "Try the strict count",
+    try: "Try the SB 53 projection",
     ring: "On the outreach list"
   },
   counter: {
     intro: "Test different ways AB 1 could reach the votes it needs. Each dot is one legislative seat. Every yes vote here is just an assumption—we don’t have a confirmed vote count yet.",
     presets: {
+      projected: ["SB 53 + half its no votes", "Keep SB 53’s yes votes. In each chamber, switch half the no votes to yes, rounding down and starting with the lowest district number. The other no votes stay no. Members who didn’t vote or weren’t in office stay undecided."],
       swing: ["Strict count", "Start with the five authors and coauthors listed above. Among other members, count only Democrats who voted aye on SB 1047, even if they missed SB 53. An SB 53 aye alone leaves a member undecided."],
       sb1047: ["SB 1047", "Reuse each current member’s final SB 1047 vote. Leave non-voters and members who weren’t in office undecided."],
       sb53: ["SB 53", "Reuse each current member’s final SB 53 vote. Leave non-voters and members who weren’t in office undecided."],
@@ -107,7 +113,7 @@ window.AB1 = {
     votes: { aye: "Yes (Aye)", und: "Undecided", no: "No" },
     custom: "Your custom count. Pick a starting scenario to reset both houses.",
     vacancy: "Count Senate District 11 as vacant starting [[departure|Jan 3, 2027]]",
-    help: "Drag a dot into a row—or tap it—to see that lawmaker’s past votes and change how you count them. Outlined dots are lawmakers on the outreach list, including likely yes votes we still want to confirm.",
+    help: "Drag a dot into a row—or tap it—to see that lawmaker’s past votes and change how you count them. Outlined dots are lawmakers on the outreach list.",
     keyboard: "Press Tab to reach the Assembly or Senate, then move with the arrow keys. Press **A** for yes (aye), **U** for undecided, or **N** for no. Press Enter to select a lawmaker.",
     past: "Aye and no are votes. “Not voting” is a roll-call entry. “Not in office” means the member wasn’t in the Legislature then. The counter leaves both groups undecided in the roll-call presets.",
     copy: "Copy link to your count",
@@ -127,8 +133,6 @@ window.AB1 = {
   },
   safety: ["Unchanged", "Small", "Medium", "High"],
   package: {
-    intro: "We recommend keeping AB 1’s two core protections: independent lab evaluators and emergency stop orders. Use the toggles below to test changes that strengthen safety or answer concerns about fairness and cost.",
-    instructions: "Turn changes on or off to see how they might shift votes in the Assembly and Senate. If a change appears in both groups, it’s only counted once.",
     groups: { safety: "Improve safety", passage: "Help it pass" },
     now: "What AB 1 does now",
     change: "The change",
@@ -147,16 +151,6 @@ window.AB1 = {
     ]
   },
   amendments: [
-    {
-      id: "review", title: "Set a deadline after an emergency order",
-      now: "in an emergency, the state can order an AI company to stop immediately. The company can ask for a hearing, but the bill sets no deadline for the state's final decision after that hearing. The company could be left in limbo.",
-      change: "the state must issue its final written decision within a set number of days. It can still act immediately, and the company can still go to court quickly.",
-      whyVotes: ["Why it might help passage", "it answers the \"this is unfair to companies\" objection. That's worth maybe a couple of votes."],
-      whySafety: ["Why it helps safety a little", "an order with a clear, fair process is harder for a company to get thrown out in court."],
-      passage: "small", safety: [1, 2], confidence: "Medium",
-      ask: "Set a clear deadline for a written decision after an emergency hearing, while keeping California’s power to act immediately and a company’s right to prompt court review.",
-      basis: "[[bill|AB 1 §22757.13.7]] · [[court|Court review]]"
-    },
     {
       id: "evaluators", title: "Have evaluators ready from day one",
       now: "the state's evaluators (independent auditors placed inside the big labs) have to come from a new state auditor registry. That registry may not exist yet when AB 1 takes effect.",
@@ -178,10 +172,10 @@ window.AB1 = {
         "First, the Governor must declare a state of emergency. Then the emergency office must explain in writing that the danger is immediate, affects all covered labs, and cannot be handled with narrower orders.",
         "Only frontier model training and internal AI research and development would pause. Customer services keep running unless the findings cover them. Safety monitoring, security and evaluation continue.",
         "The order expires after 14 days unless the office renews it with updated written findings. It ends earlier if the findings no longer hold, the emergency ends or a court orders it lifted.",
-        "Every company gets a hearing before an independent judge within 7 days and a written decision within 5 days after that hearing, and can ask a court to step in immediately."
+        "Every company gets a hearing before an independent judge within 7 days and a written decision. It can ask a court to step in immediately."
       ],
       passage: "major", safety: [3, 3], confidence: "Low",
-      ask: "A lab that reports a danger shouldn’t lose ground to its competitors. Let California pause frontier training and internal AI research and development at all labs under AB 1’s evaluator rules at once. Require the Governor to proclaim a state of emergency and the state to find in writing that every lab shares an immediate danger that narrower orders cannot address. Keep monitoring and evaluation running, and preserve customer services unless the findings cover them. Require updated findings to renew after 14 days, an independent judge to hear each lab within 7 days and a written decision within 5 days after the hearing.",
+      ask: "A lab that reports a danger shouldn’t lose ground to its competitors. Let California pause frontier training and internal AI research and development at all labs under AB 1’s evaluator rules at once. Require the Governor to proclaim a state of emergency and the state to find in writing that every lab shares an immediate danger that narrower orders cannot address. Keep monitoring and evaluation running, and preserve customer services unless the findings cover them. Require updated findings to renew after 14 days, an independent judge to hear each lab within 7 days and a written decision.",
       basis: "[[bill|AB 1 §§22757.11, 22757.12.7 and 22757.13.7]] · [[shutdown|SB 1047 debate]] · [[court|Court review]]"
     },
     {
@@ -246,11 +240,12 @@ window.AB1 = {
     }
   ],
   route: {
-    intro: "**The full Assembly could vote by the end of January 2027.** If AB 1 passes in the regular session with its urgency clause (fast-track rule), it takes effect as soon as the Governor signs it. Opponents couldn’t put it on hold with a ballot referendum. The June 2027 state budget could fund oversight.",
+    intro: "If AB 1 passes in the regular session with its urgency clause (fast-track rule), it takes effect as soon as the Governor signs it. Opponents couldn’t put it on hold with a ballot referendum. The June 2027 state budget could fund oversight.",
+    precedent: "On Aug 31, 2020, both houses passed [[ab3088|AB 3088]] as an urgency bill, three days after the Senate added COVID-19 housing relief.",
     steps: [
       ["Committee review", "Committees could consider amendments in January 2027. Hearings can begin on **Jan 7, 2027**, 31 days after AB 1 was introduced on Dec 7, 2026. [[bulk|Legislative records]]"],
-      ["Full Assembly vote", "The full Assembly could vote **by the end of January 2027**. The Assembly takes two separate votes—one on the urgency clause and one on the bill itself—and each needs **54 of 80 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
-      ["Full Senate vote", "If the Assembly passes AB 1, the full Senate could vote in **spring 2027**. Like the Assembly, the Senate votes separately on the urgency clause and the bill, and each needs **27 of 40 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
+      ["Full Assembly vote", "The full Assembly could vote by the end of January 2027. The Assembly takes two separate votes—one on the urgency clause and one on the bill itself—and each needs **54 of 80 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
+      ["Full Senate vote", "If the Assembly passes AB 1, the full Senate could vote in spring 2027. Like the Assembly, the Senate votes separately on the urgency clause and the bill, and each needs **27 of 40 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
       ["Governor’s decision", "The Governor decides whether to sign AB 1 into law or veto it. Because of the urgency clause, it takes effect the moment the Governor signs it. [[iv|California Constitution, Article IV §§8, 10]]"]
     ],
     options: [
@@ -314,7 +309,8 @@ window.AB1 = {
     title: "How we built the vote count and outreach list",
     notes: [
       "We match the current roster to the Legislature’s final floor roll calls. [[sb1047|SB 1047]] received 48 Assembly ayes on Aug 28, 2024 and 30 Senate ayes on Aug 29. [[sb53|SB 53]] received 59 Assembly ayes on Sep 12, 2025 and 29 Senate ayes on Sep 13. A member who changed chambers keeps the record from the chamber where they voted.",
-      "The strict count includes [[bill|AB 1’s author and coauthors]], [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills, plus other Democrats who backed SB 1047. We keep the authors off the outreach list. The list starts with Democrats without an SB 1047 record, followed by Republicans who backed SB 53 and Democrats with a no or non-vote on SB 1047. We include SB 1047 supporters who missed SB 53 for confirmation only.",
+      "The default projection keeps the SB 53 yes votes and switches half the no votes in each chamber, rounded down, in ascending district order. The strict count instead includes [[bill|AB 1’s author and coauthors]], [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills, plus other Democrats who backed SB 1047.",
+      "We keep the authors off the outreach list. The list starts with Democrats without an SB 1047 record, followed by Republicans who backed SB 53 and Democrats with a no or non-vote on SB 1047. SB 1047 supporters who missed SB 53 come last.",
       "The counter defaults to the expected [[departure|SD 11 vacancy]] from Jan 3, 2027. Vacant seats have no vote and still count toward full membership. The directory uses the [[assembly|Assembly]] and [[senate|Senate]] rosters as of Dec 18, 2026."
     ],
     caveatTitle: "Why we might be wrong",
@@ -331,7 +327,7 @@ window.AB1 = {
       ["AB 1 and its authors", ["bill", "author", "bulk"]],
       ["Legislative leaders and committee assignments", ["inauguration", "limon", "rulesMembers", "rules", "referrals"]],
       ["Current lawmakers and past AI bills", ["assembly", "senate", "departure", "sb1047", "sb53", "sb1047Text", "sb53Text", "shutdown"]],
-      ["How bills pass and key dates", ["iv", "ii", "sos", "calendar", "apro", "sapro"]],
+      ["How bills pass and key dates", ["iv", "ii", "sos", "calendar", "ab3088", "apro", "sapro"]],
       ["Safety rules and how they’d work", ["registry", "court", "panel", "control", "cost"]]
     ]
   },
@@ -358,6 +354,7 @@ window.AB1 = {
     ii: ["California Constitution, Article II", "https://ballotpedia.org/Article_II,_California_Constitution"],
     sos: ["Secretary of State’s guide to referendums", "https://www.sos.ca.gov/elections/ballot-measures/referendum"],
     calendar: ["Senate legislative deadlines", "https://www.senate.ca.gov/legislative-deadlines"],
+    ab3088: ["AB 3088 urgency votes (2020)", "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=201920200AB3088"],
     apro: ["Assembly Appropriations Committee", "https://apro.assembly.ca.gov/"],
     sapro: ["Senate Appropriations Committee", "https://sapro.senate.ca.gov/members"],
     registry: ["Executive Order N-9-26", "https://www.gov.ca.gov/wp-content/uploads/2026/09/1-ATTESTED_N-9-26-AI-EO-9.18.26.pdf"],

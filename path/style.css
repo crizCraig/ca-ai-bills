@@ -158,27 +158,38 @@ h1 { margin: 11px 0 11px; font-size: clamp(49px, 5.1vw, 77px); line-height: 1.07
 h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spacing: -.045em }
 .hero-text p { font-size: clamp(16px,1.34vw,19px); line-height: 1.53; letter-spacing: -.006em; max-width: 57ch }
 .capitol { width: 100%; color: var(--art); margin: 0 0 14px }
-.math { display: grid; grid-template-columns: 1fr 1fr; position: relative; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); box-shadow: var(--shadow); padding: 20px 0 }
-.threshold { display: flex; gap: clamp(20px,2.5vw,42px); justify-content: center; align-items: center }
+.math, #projection-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-variant-numeric: tabular-nums }
+.math { border: 1px solid var(--line); border-radius: 13px; background: var(--panel); box-shadow: var(--shadow) }
+.threshold { display: grid; grid-template-columns: 29% 1fr; align-items: center; gap: 14px 4%; padding: 20px 5% 14px }
 .threshold + .threshold { border-left: 1px solid var(--line) }
-.requirement { line-height: 1.35; min-width: 40% }
-.chamber-name { font-weight: 650; font-size: 16px; letter-spacing: -.015em; color: var(--ink) }
+.diagram { width: 100%; color: var(--accent) }
+.requirement { line-height: 1.35 }
+.chamber-name { font-weight: 650; font-size: 17px; letter-spacing: -.015em; color: var(--ink) }
 .numeric { display: flex; align-items: baseline; gap: .32em; color: var(--text); margin: 2px 0 4px }
 .numeric b { font: 600 37px/1.08 var(--serif); color: var(--accent); letter-spacing: -.05em; font-variant-numeric: lining-nums }
-.split, .departure { color: var(--muted); display: inline-block; font-size: 13px; text-decoration: none; font-variant-numeric: tabular-nums }
-.split:hover, .departure:hover { text-decoration: underline }
-.departure { display: block; font-size: 12px; margin-top: 1px; text-wrap: balance }
-.departure .icon { display: none }
-.mobile-departure { display: none }
-.diagram { width: 30%; max-width: 145px; color: var(--accent) }
-.next-house { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--muted); background: var(--panel); width: 29px; height: 29px }
+.split { color: var(--muted); display: block; font-size: 13px; text-decoration: none; text-wrap: balance }
+.split span { white-space: nowrap }
+.split span + span::before { content: " · " }
+.split:hover { text-decoration: underline }
+.roll-call { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; gap: 0 6px }
+.roll-call > div { color: var(--muted); font-size: 13px }
+.roll-call a, .roll-call span, .projection a, #other-senate span { white-space: nowrap }
+.roll-call b { font-size: 17px }
+.projection { grid-column: 1/-1; text-align: center; background: var(--wash); border-top: 1px solid var(--line); border-radius: 0 0 13px 13px; padding: 18px 0 15px }
+.projection h2 { font-size: 24px; margin: 0 14px 5px }
+.projection p { color: var(--muted); font-size: 14px; margin-inline: 14px; text-wrap: balance }
+.projection p:last-child { font-size: 13px }
+#projection-totals { margin: 15px 0 }
+#projection-totals > div { display: flex; align-items: baseline; justify-content: space-between; padding: 0 5%; font-size: 15px }
+#projection-totals > div + div { border-left: 1px solid var(--rule) }
+#projection-totals b { font-size: 18px }
 .threshold-note { font-size: 13px; line-height: 1.55; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; margin: 12px 0 0 }
 .threshold-note > .icon { margin-top: 2px }
 .threshold-note a { white-space: nowrap; margin-left: .2em }
 
 /* Decision makers and outreach */
 #swing { margin-top: 38px }
-.deciders { margin-bottom: 38px }
+.deciders { margin-top: 38px }
 .deciders ul { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; gap: 10px; padding: 0; margin: 16px 0 0 }
 .deciders li { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 15px; line-height: 1.45 }
 .deciders li > span { display: block; font-size: 12px; color: var(--muted); font-weight: 550 }
@@ -188,6 +199,7 @@ h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spac
 .deciders p { font-size: 13.5px }
 .deciders p a { white-space: nowrap }
 .method-line { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 14px; color: var(--muted); margin: 8px 0 15px }
+#swing-scenario { color: var(--text); font-weight: 600 }
 #explain { font-size: inherit; color: var(--accent); display: inline-flex; align-items: center; gap: 9px }
 #explain::after, summary::after, .tier-toggle::after { content: ""; width: .44em; height: .44em; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); display: inline-block; flex: none }
 #explain[aria-expanded="true"]::after, details[open] > summary::after, .tier-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg) }
@@ -200,14 +212,15 @@ h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spac
 .swing-house a { font-size: 12px; color: var(--muted) }
 .swing-house .status { margin-left: auto }
 .swing-house p { margin-top: 3px }
-.swing-house .custom-total { color: var(--accent); font-size: 13px; font-weight: 600 }
 .gap-note { margin-top: 9px; font-size: 14px }
 .tier { margin-top: 32px }
 .tier h3 { display: flex; align-items: center; gap: 11px; font-size: 23px }
 .tier .kicker { background: var(--tint); padding: 5px 9px; border-radius: 5px; white-space: nowrap }
 .tier h3 small { color: var(--muted); font: 550 13px var(--mono); background: var(--wash); border-radius: 6px; padding: 5px 8px }
 .tier > p { color: var(--muted); font-size: 14px; margin: 8px 0 13px }
-.tier-toggle { display: none }
+.tier-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); width: 100%; min-height: 45px; font-size: 14px; color: var(--accent) }
+.ranking:has(.tier-toggle[aria-expanded="false"]) li:nth-child(n+4),
+.tier-toggle[aria-expanded="false"] span:last-child, .tier-toggle[aria-expanded="true"] span:first-child { display: none }
 .ranking { background: var(--panel); border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow) }
 .rank-head, .rank-row { display: grid; grid-template-columns: 1.12fr repeat(2,minmax(124px,.5fr)) 1.22fr 83px; gap: 12px; align-items: center; padding: 14px 21px }
 .rank-head, .roster-head { background: var(--wash); color: var(--muted); font: 600 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .065em; padding-block: 12px; border-radius: 12px 12px 0 0 }
@@ -317,8 +330,6 @@ input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; f
 .roster-row b { font-size: 12px; font-family: var(--mono); margin-right: 5px }
 
 /* Comparing amendments */
-#amend .intro { margin-bottom: 6px }
-#amend > p:not(.intro) { color: var(--muted); font-size: 15px; margin-top: 0 }
 .amend-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(275px,34%); align-items: start; gap: 24px; margin-top: 27px }
 .changes { grid-area: 1 / 1 }
 #goals { width: 100% }
@@ -394,8 +405,13 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
 #toast { pointer-events: none; position: fixed; left: 50%; bottom: 25px; transform: translateX(-50%); padding: 12px 20px; border-radius: 10px; color: var(--paper); background: var(--ink); font-size: 14px; z-index: 5; width: max-content; max-width: calc(100% - 32px); opacity: 0 }
 #toast.visible { opacity: 1 }
 
-@media (min-width: 1031px) {
-  .requirement { width: 44% }
+@media (max-width: 1260px) {
+  .threshold { align-items: start }
+  .diagram { align-self: center }
+  .roll-call { align-self: end; flex-wrap: wrap; justify-content: space-evenly }
+  .roll-call > div { width: 100%; text-align: center }
+  .split span:first-child { display: block }
+  .split span:nth-child(2)::before { content: none }
 }
 @media (max-width: 1160px) {
   :root { --gutter: 3.5vw }
@@ -403,7 +419,9 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .swing-house { padding-inline: 14px; font-size: 14px }
   .rank-head, .rank-row { padding-inline: 14px; gap: 10px; grid-template-columns: 1.12fr 99px 99px 1fr 74px }
   .person small { font-size: 12px }
-  .diagram { width: 32% }
+  .split { font-size: 12px }
+  #projection-totals > div { font-size: 14px }
+  #projection-totals b, #projection-totals .status { font-size: 15px }
   .board { grid-template-columns: 1fr 248px; gap: 14px }
   .lane { grid-template-columns: 1fr; gap: 10px }
   .lane-name { justify-content: start; margin: 0 }
@@ -416,11 +434,10 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .routes h3 { font-size: 22px }
 }
 @media (max-width: 1030px) {
-  .departure { display: none }
-  .mobile-departure { display: inline-block; margin-left: 8px }
   .authors { grid-template-columns: 1fr; gap: 12px }
 }
 @media (min-width: 901px) and (max-width: 1030px), (max-width: 750px) {
+  #projection-totals > div { flex-direction: column; align-items: center }
   .rank-head, .roster-head { display: none }
   .rank-row { grid-template-columns: 1fr 1fr auto; gap: 11px 10px; padding: 17px 21px }
   .rank-row:first-child { border: 0; border-radius: 12px 12px 0 0 }
@@ -430,9 +447,6 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .rank-row .record + .record { grid-column: 2/4 }
   .bill-label { display: inline-block; margin-right: 5px; font-size: 12px; color: var(--muted) }
   .reason { grid-column: 1/-1 }
-  .tier-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); width: 100%; min-height: 45px; font-size: 14px; color: var(--accent) }
-  .ranking:has(.tier-toggle[aria-expanded="false"]) li:nth-child(n+4),
-  .tier-toggle[aria-expanded="false"] span:last-child, .tier-toggle[aria-expanded="true"] span:first-child { display: none }
   .roster-row { grid-template-columns: 1fr 1fr .85fr; padding: 12px 0; align-items: start }
   .roster-row > span:first-child { grid-column: 1/-1 }
   .roster-row .bill-label { display: block; margin-bottom: 5px }
@@ -489,18 +503,26 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .hero-text .kicker::before { width: 17px }
   h1 { grid-area: 2/1; font-size: clamp(32px,6.9vw,48px); white-space: nowrap; margin: 10px 0 12px }
   .hero-text p, .intro { font-size: 16px }
-  .threshold { flex-direction: column; gap: 6px; text-align: center; justify-content: flex-start }
+  .threshold { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding: 14px 3% 10px }
   .diagram { width: 102px }
   .requirement { font-size: 14px }
   .chamber-name { font-size: 15px }
   .numeric { justify-content: center; gap: 4px; margin: 0 0 2px }
   .numeric b { font-size: 30px }
-  .split { font-size: 12px }
+  .roll-call { margin-top: auto; width: 100%; flex-direction: column; align-items: center; font-size: 13px; padding-top: 7px }
+  .roll-call > div { font-size: 12px }
+  .roll-call b { font-size: 14px }
+  .projection { padding: 14px 0 }
+  .projection h2 { font-size: 21px }
+  .projection p { font-size: 13px }
+  .projection p:last-child { font-size: 12px }
+  #projection-totals { margin: 12px 0 }
+  #projection-totals > div { line-height: 1.5; font-size: 13px }
+  #projection-totals b, #projection-totals .status { font-size: 14px }
   .threshold-note { font-size: 12px }
-  .math { padding: 14px 0 }
   .section-top { flex-wrap: wrap; gap: 11px }
   #swing { margin-top: 27px }
-  .deciders { margin-bottom: 28px }
+  .deciders { margin-top: 28px }
   .deciders ul { gap: 8px; margin-top: 12px }
   .deciders li { padding: 12px }
   .deciders h3 { font-size: 16px }
@@ -566,6 +588,7 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .details-body { padding: 0 13px 15px }
   .explanation { padding: 16px; font-size: 14px }
   #presets { display: grid; width: 100%; grid-template-columns: 1fr 1fr }
+  #presets button:first-child { grid-column: 1/-1 }
   #presets button { padding: 9px 4px }
   .control-row { grid-template-columns: 1fr 1.2fr }
   .control-row select { padding: 7px }
@@ -584,6 +607,10 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .builder .btn { padding-inline: 12px }
   footer { font-size: 12px; gap: 6px; flex-wrap: wrap }
 }
+@media (max-width: 380px) {
+  .split .icon, .roll-call .icon { display: none }
+  .split { text-decoration: underline }
+}
 @media (max-width: 370px) {
   :root { --gutter: 14px }
   .deciders ul { grid-template-columns: 1fr }
@@ -592,7 +619,6 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   #open-menu { gap: 3px; font-size: 13px }
   .tabs button { font-size: 12px; padding-inline: 5px }
   .rank-row .record + .record { text-align: left }
-  .numeric span { display: none }
   .board .inspector { padding: 10px }
 }
 @media (prefers-reduced-motion: no-preference) {
