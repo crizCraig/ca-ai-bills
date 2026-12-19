@@ -17,7 +17,6 @@
     dots: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM15 17l2.5 2.5L22 14",
     sliders: "M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
     route: "M3 21h18M2 9h20L12 3zM4 18h16M6 12v6m6-6v6m6-6v6",
-    pen: "m4 16-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0ZM14 6l4 4M12 21h9",
     book: "M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14",
     sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
     moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
@@ -28,7 +27,6 @@
     info: "M12 11v5m0-9v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
     link: "M9 15l6-6M10 6l2-2a5.7 5.7 0 0 1 8 8l-2 2M14 18l-2 2a5.7 5.7 0 0 1-8-8l2-2",
     check: "M4 12l5 5L20 6",
-    copy: "M9 9h12v12H9zM5 15H3V3h12v2",
     minus: "M5 12h14"
   };
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
@@ -168,7 +166,7 @@
   };
   const seat = m => `${D.houses[m.h].name} ${m.d}`;
   const office = m => D.offices[m.h].replace("{district}", m.id.slice(2));
-  const contact = (m, label = ui.contact) => external(office(m), label, "contact", `${label} · ${m.name}`);
+  const contact = m => external(office(m), ui.contact, "contact", `${ui.contact} · ${m.name}`);
   const inspect = (id, label) => `<a href="#count" data-inspect="${id}" title="${ui.inspect}">${esc(label)}</a>`;
   const inHouse = h => members.filter(m => m.h === h);
   const defaultPreset = "projected";
@@ -176,24 +174,27 @@
     votes: new Map(), departed: true, color: "party", preset: defaultPreset,
     selected: {}, amendments: new Set()
   };
-  const seated = (m, departed) => !m.vacant && !(departed && m.id === "SD11");
-  const active = m => seated(m, state.departed);
+  const active = m => !m.vacant && !(state.departed && m.id === "SD11");
 
-  // Vacancies affect the voters available, never the two-thirds threshold.
+  // The projection uses the full 2025 roll call, independent of the editable roster.
+  const percent = (n, total) => `${100 * n / total}%`;
   for (const h of chambers) {
     const house = D.houses[h];
-    house.seats = inHouse(h).length;
+    const roster = inHouse(h);
+    house.seats = roster.length;
     house.target = Math.ceil(2 * house.seats / 3);
+    house.democrats = roster.filter(m => !m.vacant && m.p === "D").length;
+    const { aye, no, nv } = house.sb53;
+    const total = aye + no + nv;
+    const share = (aye + no / 2) / total;
+    house.projection = {
+      needed: percent(house.target, house.seats),
+      yes: percent(aye, total), no: percent(no, total),
+      // Round the share to half a percentage point and the seat count down independently.
+      share: `${Math.round(share * 200) / 2}%`,
+      votes: Math.floor(share * house.seats)
+    };
   }
-  function projectSB53(roster) {
-    const ayes = roster.filter(m => code(m.sb53) === "aye").length;
-    const noes = roster.filter(m => code(m.sb53) === "no").sort((a, b) => a.d - b.d);
-    const switched = new Set(noes.slice(0, Math.floor(noes.length / 2)));
-    return { ayes, noes: noes.length, switched, total: ayes + switched.size };
-  }
-  const currentSB53 = Object.fromEntries(chambers.map(h => [h, projectSB53(inHouse(h).filter(m => !m.vacant))]));
-  const afterDeparture = projectSB53(inHouse("S").filter(m => seated(m, true)));
-  const projection = h => h === "S" && state.departed ? afterDeparture : currentSB53[h];
 
   function person(m, linked = false) {
     const { path, point: [x, y], region } = geo.districts[m.id];
@@ -222,48 +223,39 @@
       `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rows.length === 3 ? 6.25 : 4.9}" fill="${i < target ? "currentColor" : "var(--empty)"}"/>`).join("")}</svg>`;
   }
 
+  function projectedVotes({ projection, seats }) {
+    return `<b>${projection.share} yes</b> <span>(about ${projection.votes} of ${seats})</span>`;
+  }
+  function projectedMargin({ projection, target }) {
+    return `<span class="status reached">${projection.votes - target} votes to spare</span>`;
+  }
   function hero() {
     const t = D.hero;
-    const departure = t.departure.replace("{before}", currentSB53.S.ayes).replace("{after}", afterDeparture.ayes);
     $("#hero").insertAdjacentHTML("afterbegin", `<div class="hero-text"><div class="kicker">${D.session}</div>
       <h1>${t.title} <em>${D.name}</em></h1><p>${markup(t.lead)}</p></div>`);
     $("#hero").insertAdjacentHTML("afterend", `<div class="math">
       ${pairs(D.houses, (h, house) => {
-        const ms = inHouse(h).filter(m => !m.vacant);
-        const counts = [`${ms.filter(m => m.p === "D").length} ${t.democrats}`,
-          `${ms.filter(m => m.p === "R").length} ${t.republicans}`];
-        const empty = house.seats - ms.length;
-        if (empty) counts.push(empty + " vacant");
-        const { ayes, noes } = currentSB53[h];
+        const { name, seats, target, democrats, projection } = house;
+        const split = `${t.democrats}: ${percent(democrats, seats)} (${democrats} of ${seats})`;
         return `<div class="threshold">
           ${chamberDiagram(house)}
-          <div class="requirement"><div class="chamber-name">${house.name}</div>
-            <div class="numeric"><b>${house.target}</b> ${ui.of} ${house.seats} ${ui.needed}</div>
-            <a class="split" href="${D.refs[house.roster][1]}" target="_blank" rel="noopener noreferrer" aria-label="${house.name} roster, ${counts.join(", ")}">
-              ${counts.map(s => `<span>${s}</span>`).join("")}${icon("external")}</a>
+          <div class="requirement"><div class="chamber-name">${name}</div>
+            <div class="numeric">Needed: <b>${projection.needed}</b> <span>(${target} of ${seats})</span></div>
+            ${external(D.refs[house.roster][1], split, "split", `${name} roster, ${split}`)}
           </div>
-          <div class="roll-call"><div>${t.members} · ${ref("sb53", D.bills.sb53)}</div>
-            <span><b>${ayes}</b> ${t.votedFor}</span><span><b>${noes}</b> ${t.votedAgainst}</span>
+          <div class="roll-call"><span>${ref("sb53", D.bills.sb53)} got</span>
+            <span><b>${projection.yes}</b> yes,</span> <span><b>${projection.no}</b> no</span>
           </div></div>`;
       })}
       <div class="projection">
         <h2>${t.projection}</h2>
+        <div id="projection-totals">${pairs(D.houses, (h, house) => `<div>
+          <strong>${house.name}</strong><span>${projectedVotes(house)}</span>${projectedMargin(house)}
+        </div>`)}</div>
         <p>${t.assumption}</p>
-        <div id="projection-totals"></div>
-        <p>${markup(departure)} <span id="other-senate"></span></p>
+        <a href="#count">${ui.openCounter} ${icon("arrow")}</a>
       </div>
       </div><div class="threshold-note">${icon("info")}<div>${t.rule} ${markup(t.citation)}</div></div>`);
-  }
-  function projectionTotals() {
-    html("projection-totals", pairs(D.houses, (h, house) => {
-      const { ayes, switched, total } = projection(h);
-      return `<div><strong>${house.name}</strong>
-        <span>${ayes} + ${switched.size} = <b>${total} ${ui.ayes}</b></span>
-        <span class="status${total >= house.target ? " reached" : ""}">${gap(house.target - total)}</span></div>`;
-    }));
-    const { ayes, switched, total } = state.departed ? currentSB53.S : afterDeparture;
-    const margin = gap(D.houses.S.target - total).toLowerCase();
-    html("other-senate", `${state.departed ? D.hero.filled : D.hero.vacant} <span>${ayes} + ${switched.size} = ${total} (${margin}).</span>`);
   }
 
   // Within each group, list the Assembly first and use district order in each chamber.
@@ -314,32 +306,20 @@
       ${list.length > 3 ? `<button class="tier-toggle" aria-controls="rows-${key}" aria-expanded="false">
         <span>${t.show} ${list.length}</span><span>${t.less}</span></button>` : ""}</div>`;
   }
-  function swingSummary() {
-    const t = D.swing;
-    $("#swing-scenario").textContent = state.preset ? D.counter.presets[state.preset][0] : ui.count;
-    html("swing-summary", pairs(D.houses, (h, house) => {
-      const yes = tally(h);
-      const listed = swings.filter(m => active(m) && m.h === h);
-      const count = vote => listed.filter(m => state.votes.get(m.id) === vote).length;
-      const no = count("no");
-      return `<div class="swing-house">
-        <div><h3>${house.name}</h3>${h === "S" && state.departed ? ref("departure", t.vacancy) : ""}
-          <strong class="status${yes >= house.target ? " reached" : ""}">${gap(house.target - yes)}</strong></div>
-        <p><b>${yes}</b> ${yesLabel(yes)} · ${t.need} ${house.target}</p>
-        <p class="fine">${t.outreachList} · ${count("und")} ${t.undecided} · ${count("aye")} ${t.confirm}${no ? ` · ${no} no` : ""}</p>
-      </div>`;
-    }));
-  }
   function swingList() {
     const t = D.swing;
     html("swing", `<div class="section-top">${heading("swing")}<div class="tabs" id="chambers"></div></div>
-      <div class="method-line"><span id="swing-scenario"></span><span>${t.disclaimer}</span>
+      <div class="method-line"><span id="swing-scenario">${D.hero.projection}</span>
         <button id="explain" aria-expanded="false" aria-controls="explanation">${t.explain}</button></div>
       <div id="explanation" class="explanation" hidden>${paragraphs(t.method)}</div>
-      <div id="swing-summary"></div>
+      <div id="swing-summary">${pairs(D.houses, (h, house) => `<div class="swing-house">
+        <div><h3>${house.name}</h3>${projectedMargin(house)}</div>
+        <p><span>${projectedVotes(house)}</span>
+          <span>${house.projection.needed} ${ui.needed} (${house.target} of ${house.seats})</span></p>
+      </div>`)}</div>
       <p class="gap-note">${t.gapNote}</p>
       <div id="chambers-panel"></div>
-      <div class="list-links"><a href="#count" class="btn primary">${t.try} ${icon("arrow")}</a>
+      <div class="list-links"><a href="#count" class="btn primary">${ui.openCounter} ${icon("arrow")}</a>
       <span>${ref("sb1047", ui.past.sb1047)} &nbsp; ${ref("sb53", ui.past.sb53)}</span></div>
       <aside class="authors" aria-labelledby="authors-h">
         <h3 id="authors-h">${t.authorsTitle}</h3>
@@ -382,7 +362,6 @@
       e.preventDefault();
       jumpToSeat(byId.get(a.dataset.inspect));
     });
-    $(".list-links a").onclick = () => applyPreset(defaultPreset);
   }
 
   let toastTimer;
@@ -393,14 +372,16 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => box.classList.remove("visible"), 3200);
   }
-  async function copy(text, message, fallback) {
+  async function copyCountLink() {
+    const url = syncHash("count");
     try {
-      await navigator.clipboard.writeText(text);
-      notify(message);
+      await navigator.clipboard.writeText(url);
+      notify(D.counter.copied);
     } catch {
+      const fallback = $("#link-fallback");
       fallback.hidden = false;
-      const field = fallback.matches("textarea") ? fallback : $("input", fallback);
-      field.value = text;
+      const field = $("input", fallback);
+      field.value = url;
       field.focus();
       field.select();
       notify(ui.copyFallback);
@@ -442,10 +423,6 @@
   }
   const presetVote = (m, id) => {
     if (m.vacant || id === "blank") return "und";
-    if (id === defaultPreset) {
-      if (projection(m.h).switched.has(m)) return "aye";
-      id = "sb53";
-    }
     if (id === "swing") return authorIds.has(m.id) || (m.p === "D" && code(m.sb1047) === "aye") ? "aye" : "und";
     if (id === "dems" || id === "party") return m.p === "D" ? "aye" : id === "party" ? "no" : "und";
     const v = code(m[id]);
@@ -453,7 +430,14 @@
   };
   function applyPreset(id, initial = false) {
     state.preset = id;
-    members.forEach(m => state.votes.set(m.id, presetVote(m, id)));
+    const base = id === "projected" ? "sb53" : id;
+    members.forEach(m => state.votes.set(m.id, presetVote(m, base)));
+    if (id === "projected") {
+      for (const h of chambers) {
+        const noes = inHouse(h).filter(m => active(m) && state.votes.get(m.id) === "no").sort((a, b) => a.d - b.d);
+        for (const m of noes.slice(0, Math.floor(noes.length / 2))) state.votes.set(m.id, "aye");
+      }
+    }
     if (!initial) refresh();
   }
   const dots = new Map();
@@ -497,6 +481,7 @@
           </div>
           <div class="inspector"></div>
         </div>
+        <p class="fine outreach-count"></p>
       </div>`)}</div>
       ${details(t.roster, `<p>${t.past}</p><div id="member-table"></div>`, "full-roster")}`);
     for (const m of members) {
@@ -523,7 +508,7 @@
     $$("[data-preset]").forEach(b => b.onclick = () => applyPreset(b.dataset.preset));
     $("#after-jan3").onchange = e => {
       state.departed = e.target.checked;
-      if (state.preset === defaultPreset) applyPreset(defaultPreset);
+      if (state.preset === "projected") applyPreset(state.preset);
       else refresh();
     };
     $("#colorby").onchange = e => { state.color = e.target.value; refresh(); };
@@ -533,7 +518,7 @@
       e.target.value = "";
     };
     $(".full-roster").ontoggle = renderRoster;
-    $("#copylink").onclick = () => copy(syncHash("count"), t.copied, $("#link-fallback"));
+    $("#copylink").onclick = copyCountLink;
   }
 
   function dotStyle(m) {
@@ -581,6 +566,9 @@
     status.classList.toggle("reached", n >= house.target);
     status.textContent = voteStatus(n, house.target);
     $(".track div", box).style.width = (n / house.seats * 100) + "%";
+    const listed = swings.filter(m => active(m) && m.h === h);
+    const count = vote => listed.filter(m => state.votes.get(m.id) === vote).length;
+    $(".outreach-count", box).textContent = `Outreach list in your count · ${count("und")} undecided · ${count("aye")} yes · ${count("no")} no`;
     selectMember(state.selected[h]);
   }
   function selectMember(m) {
@@ -701,8 +689,6 @@
     $("#preset-note").textContent = state.preset ? t.presets[state.preset][1] : t.custom;
     $("#colorby").value = state.color;
     $("#after-jan3").checked = state.departed;
-    projectionTotals();
-    swingSummary();
     legend();
     chambers.forEach(renderHouse);
     renderRoster();
@@ -716,7 +702,7 @@
   const helps = (a, group) => group === "safety" ? a.safety[1] > 0 : D.passage[a.passage].A[1] > 0;
 
   function voteEstimate({ A, S }) {
-    if (A[0] === 0 && A[1] === 0) return "We expect no change in Assembly or Senate votes.";
+    if (A[0] === 0 && A[1] === 0) return "Estimated change of 0 votes in each chamber.";
     const loss = A[0] < 0;
     const votes = ([lo, hi]) => loss ? range(-hi, -lo) : range(lo, hi);
     return `Could ${loss ? "cost" : "win"} ${votes(A)} Assembly votes and ${votes(S)} Senate votes.`;
@@ -755,12 +741,11 @@
         <aside class="package">
           <div class="package-header"><h3>${t.heading} <span id="num-selected"></span></h3>
             <button id="reset-changes">${ui.clear}</button></div>
-          <div class="fine">${t.caption}</div>
+          <div class="fine">${t.caption} <a href="#count" title="${ui.edit}">${t.counterLink}</a></div>
           <div id="estimate" aria-live="polite" aria-atomic="true"></div>
           <div class="package-detail">
             <div id="chosen"></div>
             <p>${t.note}</p>
-            <a href="#count">${ui.edit}</a> · <a href="#act">${ui.write}</a>
           </div>
         </aside>
         <div class="changes">
@@ -816,14 +801,6 @@
         `<i class="${n <= safety[0] ? "solid" : n <= safety[1] ? "possible" : ""}"></i>`).join("")}</div></div>
       ${lowConfidence ? `<p class="confidence">${D.package.low}</p>` : ""}`);
     html("chosen", chosen.length ? `<ul>${chosen.map(a => `<li>${a.title}</li>`).join("")}</ul>` : "");
-    const packageOption = $("#idea option[value=package]");
-    const wasSelected = packageOption.selected;
-    packageOption.disabled = !chosen.length;
-    packageOption.textContent = `${D.action.selected} (${chosen.length})`;
-    if (wasSelected) {
-      if (!chosen.length) $("#idea").value = D.amendments[0].id;
-      compose();
-    }
   }
 
   function routes() {
@@ -837,54 +814,6 @@
         <p class="when">${route.when}</p><div class="basis">${markup(route.sources)}</div></article>`).join("")}</div>
       <p class="basis">${markup(t.limit)}</p>
       <div class="callout"><h3>${t.title}</h3><p>${t.referendum}</p><div class="basis">${markup(t.sources)}</div></div>`);
-  }
-
-  let edited = false;
-  function compose(replace = false) {
-    const t = D.action;
-    const m = byId.get($("#recipient").value);
-    const idea = $("#idea").value;
-    const requests = idea === "package" ? selectedAmendments() : D.amendments.filter(a => a.id === idea);
-    const ask = requests.map(a => a.ask).join("\n\n");
-    const salutation = m ? t.salutation[m.h].replace("{name}", m.last) : t.salutation.unknown;
-    const text = [salutation, t.roles[$("#role").value][1], t.positions[$("#position").value][1],
-      ask, t.prompt, t.signature].join("\n\n");
-    html("recipient-link", m ? contact(m, t.open) : ref("find", t.findLink));
-    const draft = $("#draft");
-    if (edited && !replace) {
-      $("#regenerate").hidden = draft.value === text;
-      return;
-    }
-    edited = false;
-    $("#regenerate").hidden = true;
-    draft.value = text;
-  }
-  function action() {
-    const t = D.action;
-    html("act", `${heading("act")}<p class="intro">${t.intro}</p>
-      <div class="find"><div>${ref("find", t.findLink, "btn primary")}</div><p>${t.find}</p></div>
-      <div class="builder">
-        <h3>${t.title}</h3>
-        <div class="fields">
-          <label>${ui.recipient}<select id="recipient">${option("", ui.choose) + memberOptions()}</select></label>
-          <label>${ui.role}<select id="role">${pairs(t.roles, (k, [label]) => option(k, label))}</select></label>
-          <label>${ui.position}<select id="position">${pairs(t.positions, (k, [label]) => option(k, label))}</select></label>
-          <label>${ui.idea}<select id="idea">${option("package", t.selected) + D.amendments.map(a => option(a.id, a.title)).join("")}</select></label>
-        </div>
-        <label for="draft">${ui.draft}</label>
-        <p class="fine" id="draft-note">${t.note}</p>
-        <button class="btn" id="regenerate" hidden>${t.replace}</button>
-        <textarea id="draft" rows="11" aria-describedby="draft-note"></textarea>
-        <div class="buttons"><button id="copy-message" class="btn primary">${icon("copy")}${t.copy}</button>
-          <span id="recipient-link"></span></div>
-      </div>
-      <div class="letter"><h3>${t.letter}</h3><p>${t.portal}</p>${ref("portal", t.portalLink, "btn")}</div>`);
-    $("#idea").value = D.amendments[0].id;
-    $$(".fields select").forEach(s => s.onchange = () => compose());
-    $("#draft").oninput = () => { edited = true; };
-    $("#regenerate").onclick = () => compose(true);
-    $("#copy-message").onclick = () => copy($("#draft").value, t.copied, $("#draft"));
-    compose();
   }
 
   function sources() {
@@ -913,16 +842,18 @@
   if (!initialSection) applyPreset(defaultPreset, true);
   hero();
   swingList();
-  setupCount();
   setupAmendments();
   routes();
-  action();
+  setupCount();
   sources();
   refresh(false);
   navigation();
   const scrollToSection = id => document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-  if (initialSection) scrollToSection(initialSection);
-  else if (location.hash) scrollToSection(location.hash.slice(1));
+  // On reload the browser can restore a scroll offset from a different amendment tab.
+  const initialTarget = initialSection || location.hash.slice(1);
+  if (initialTarget) {
+    addEventListener("pageshow", () => requestAnimationFrame(() => scrollToSection(initialTarget)), { once: true });
+  }
   addEventListener("hashchange", () => {
     const id = restore();
     if (id) { refresh(false); scrollToSection(id); }
