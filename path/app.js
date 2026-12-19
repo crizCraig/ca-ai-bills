@@ -43,10 +43,9 @@
   const details = (label, content, cls = "") =>
     `<details class="${cls}"><summary>${label}</summary><div class="details-body">${content}</div></details>`;
 
-  // The root page shares the same theme preference. Storage can be disabled on file URLs.
-  const mark = `<svg class="mark" viewBox="0 0 44 53" aria-hidden="true">
-    <path fill="currentColor" d="M5 1h19v15l18 20-2 3 .5 3-3 2 .7 3-2 4-13-1-.7-5-3-2-2-3-5-1-.6-2-4-1-1-5-3-6 1-3 2 2-1-5-2 2-2-4 1-4L1 10l3-6z"/>
-    <path fill="var(--rail)" d="m25 27 1.8 4.9 5.2.3-4.1 3.2 1.4 5-4.3-2.9-4.3 2.9 1.4-5-4.1-3.2 5.2-.3Z"/>
+  // Omit the locator maps’ 75-unit padding to keep the state at full logo size.
+  const mark = `<svg class="mark" viewBox="0 0 870 1000" aria-hidden="true">
+    <path fill="currentColor" fill-rule="evenodd" d="${geo.state}"/>
   </svg>`;
   const drawer = $("#drawer");
   function navigation() {
@@ -69,6 +68,7 @@
     html("drawer", panel(true));
     html("mobile-bar", `<button id="open-menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="drawer">${icon("menu")}${ui.menu}</button>
       <a class="mobile-brand" href="#main">${D.name} <span>·</span> ${D.shortTitle}</a><button id="mobile-theme" class="square"></button>`);
+    // The root page shares the same theme preference. Storage can be disabled on file URLs.
     const root = document.documentElement;
     const theme = () => root.dataset.theme || "dark";
     function setTheme(name) {
@@ -285,8 +285,8 @@
       return `<div class="swing-house">
         <div><h3>${house.name}</h3>${h === "S" && state.departed ? ref("departure", t.vacancy) : ""}
           <strong class="status">${gap(house.target - likely)}</strong></div>
-        <p><b>${likely}</b> ${t.likely} · ${t.need} ${house.target} · <b>${listed.length}</b> ${t.onList}</p>
-        <p class="fine">${undecided} ${t.undecided} · ${listed.length - undecided} ${t.confirm}</p>
+        <p><b>${likely}</b> ${t.likely} · ${t.need} ${house.target}</p>
+        <p class="fine">${t.outreachList} · ${undecided} ${t.undecided} · ${listed.length - undecided} ${t.confirm}</p>
         ${current === likely ? "" : `<p class="custom-total">${ui.count} · ${voteStatus(current, house.target)}</p>`}
       </div>`;
     }));
@@ -663,27 +663,39 @@
 
   const range = (lo, hi) => lo === hi ? String(lo) : `${lo}–${hi}`;
   const band = ([lo, hi]) => lo === hi ? D.safety[lo] : `${D.safety[lo]} to ${D.safety[hi].toLowerCase()}`;
-  const signed = n => n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0";
-  const delta = ([lo, hi]) => lo === hi ? signed(lo) : `${signed(lo)} to ${signed(hi)}`;
   const selectedAmendments = () => D.amendments.filter(a => state.amendments.has(a.id));
   const helps = (a, group) => group === "safety" ? a.safety[1] > 0 : D.passage[a.passage].A[1] > 0;
 
+  function voteEstimate({ A, S }) {
+    if (A[0] === 0 && A[1] === 0) return "We expect no change in Assembly or Senate votes.";
+    const loss = A[0] < 0;
+    const votes = ([lo, hi]) => loss ? range(-hi, -lo) : range(lo, hi);
+    return `Could ${loss ? "cost" : "win"} ${votes(A)} Assembly votes and ${votes(S)} Senate votes.`;
+  }
+
+  function safetyEstimate(safety) {
+    if (!safety[1]) return "No direct safety gain expected.";
+    if (!safety[0]) return "Little or no safety gain expected.";
+    return `${band(safety)} safety gain expected.`;
+  }
+
   function amendmentCard(a) {
-    const effect = D.passage[a.passage];
+    const line = (label, text) => `<p><strong>${esc(label)}:</strong> ${esc(text)}</p>`;
     return `<article class="amend-card">
       <label class="switch-row">
         <input type="checkbox" role="switch" data-change="${a.id}" ${state.amendments.has(a.id) ? "checked" : ""}>
         <span>${a.title}</span>
       </label>
-      <p>${a.change}</p>
-      ${a.safeguards ? `<ul class="safeguards">${a.safeguards.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
-      <dl class="effects">
-        <div><dt>${ui.passage}</dt><dd>${effect.label}</dd></div>
-        <div><dt>${ui.safety}</dt><dd>${band(a.safety)}</dd></div>
-        <div><dt>${ui.confidence}</dt><dd>${a.confidence}</dd></div>
-      </dl>
-      ${a.passage === "flat" ? "" : `<p class="vote-shift">${D.houses.A.name} ${delta(effect.A)} · ${D.houses.S.name} ${delta(effect.S)} ${ui.votes}</p>`}
-      <p class="why">${a.why}</p>
+      ${line(D.package.now, a.now)}
+      ${line(D.package.change, a.change)}
+      ${line(...a.whyVotes)}
+      ${line(...a.whySafety)}
+      ${a.safeguards ? `<aside class="safeguards"><strong>How the pause would work</strong>
+        <ul>${a.safeguards.map(s => `<li>${esc(s)}</li>`).join("")}</ul></aside>` : ""}
+      <div class="effects">
+        <strong>${voteEstimate(D.passage[a.passage])} ${a.confidence} confidence.</strong>
+        ${safetyEstimate(a.safety)}
+      </div>
       <div class="basis">${markup(a.basis)}</div>
     </article>`;
   }
