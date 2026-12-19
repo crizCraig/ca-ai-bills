@@ -168,7 +168,7 @@
   const office = m => D.offices[m.h].replace("{district}", m.id.slice(2));
   const contact = m => external(office(m), ui.contact, "contact", `${ui.contact} · ${m.name}`);
   const inspect = (id, label) => `<a href="#count" data-inspect="${id}" title="${ui.inspect}">${esc(label)}</a>`;
-  const inHouse = h => members.filter(m => m.h === h);
+  const inHouse = (h, list = members) => list.filter(m => m.h === h);
   const defaultPreset = "projected";
   const state = {
     votes: new Map(), departed: true, color: "party", preset: defaultPreset,
@@ -258,30 +258,22 @@
       </div><div class="threshold-note">${icon("info")}<div>${t.rule} ${markup(t.citation)}</div></div>`);
   }
 
-  // Within each group, list the Assembly first and use district order in each chamber.
   const authorIds = new Set(D.authors.map(a => a.id));
   const eligible = members.filter(m => !m.vacant && !authorIds.has(m.id))
     .sort((a, b) => a.h.localeCompare(b.h) || a.d - b.d);
-  const democrats = eligible.filter(m => m.p === "D");
+  const sb53Order = [["D", "nv"], ["D", "no"], ["R", "nv"], ["R", "no"]];
   const tiers = {
-    first: democrats.filter(m => !m.sb1047),
-    republicans: eligible.filter(m => m.p === "R" && code(m.sb53) === "aye"),
-    hesitation: [
-      ...democrats.filter(m => code(m.sb1047) === "no"),
-      ...democrats.filter(m => code(m.sb1047) === "nv"),
-      ...democrats.filter(m => code(m.sb1047) === "aye" && code(m.sb53) === "nv")
-    ]
+    notYes: sb53Order.flatMap(([party, vote]) => eligible
+      .filter(m => m.p === party && code(m.sb53) === vote)
+      .sort((a, b) => a.d - b.d)),
+    new: eligible.filter(m => !m.sb53 && !m.sb1047),
+    confirm: eligible.filter(m => code(m.sb53) === "aye" && code(m.sb1047) !== "aye")
   };
   const swings = Object.values(tiers).flat();
   function reason(m) {
     const why = D.swing.why;
-    const prior = code(m.sb1047);
-    const later = code(m.sb53);
-    if (m.p === "R") return prior === "no" ? why.split : why.republican;
-    if (prior === "absent") return later === "aye" ? why.transparency : why.new;
-    if (prior === "no") return why.no;
-    if (prior === "nv") return later === "nv" ? why.both : why.earlier;
-    return why.confirm;
+    return ["sb53", "sb1047"].filter(key => m[key])
+      .map(key => `${why[code(m[key])]} ${D.bills[key]}.`).join(" ") || why.new;
   }
   const badge = (m, key) => {
     const v = code(m[key]);
@@ -316,6 +308,8 @@
         <div><h3>${house.name}</h3>${projectedMargin(house)}</div>
         <p><span>${projectedVotes(house)}</span>
           <span>${house.projection.needed} ${ui.needed} (${house.target} of ${house.seats})</span></p>
+        <p class="fine">${t.summary.replace("{notYes}", inHouse(h, tiers.notYes).length)
+          .replace("{new}", inHouse(h, tiers.new).length)}</p>
       </div>`)}</div>
       <p class="gap-note">${t.gapNote}</p>
       <div id="chambers-panel"></div>
@@ -336,14 +330,14 @@
       e.currentTarget.setAttribute("aria-expanded", !block.hidden);
     };
     const labels = { all: `${ui.all} <span>${swings.length}</span>` };
-    chambers.forEach(h => labels[h] = `${D.houses[h].name} <span>${swings.filter(m => m.h === h).length}</span>`);
+    chambers.forEach(h => labels[h] = `${D.houses[h].name} <span>${inHouse(h, swings).length}</span>`);
     tabs("chambers", "Filter outreach by chamber", labels, (filter, panel) => {
       panel.innerHTML = Object.entries(tiers).map(([key, group], i) => {
-        const list = group.filter(m => filter === "all" || m.h === filter);
+        const list = filter === "all" ? group : inHouse(filter, group);
         const [title, intro] = t.tiers[key];
         return `<section class="tier" aria-labelledby="tier-${key}">
           <h3 id="tier-${key}"><span class="kicker">${t.tier} ${i + 1}</span>${title} <small>${list.length}</small></h3>
-          <p>${list.length ? intro : t.empty} ${key === "first" ? t.work : ""}</p>
+          <p>${list.length ? intro : t.empty}</p>
           ${list.length ? ranking(key, list) : ""}
         </section>`;
       }).join("");

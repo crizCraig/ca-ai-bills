@@ -62,32 +62,30 @@ window.AB1 = {
       ["Assembly Speaker", "[[author|Robert Rivas]]", "He coauthored AB 1 and can help bring it to an Assembly vote."],
       ["Committee chairs", "Not yet named", "The [[apro|Assembly]] and [[sapro|Senate]] Appropriations committees decide whether costly bills reach the floor."]
     ],
-    gapNote: "The headline projects from 2025’s vote shares. The vote counter lets you count current members one by one.",
+    summary: "Among current members, {notYes} didn’t vote yes on SB 53 and {new} weren’t in office for SB 53 or SB 1047.",
+    gapNote: "SB 53 yes voters are AB 1’s likely base. The projection uses 2025 vote shares. The vote counter uses current members’ records.",
     tier: "Group", show: "Show all", less: "Show fewer",
     tiers: {
-      first: ["Never voted on a bill like AB 1", "Democrats with no SB 1047 record, in district order by chamber."],
-      republicans: ["Republicans who voted for SB 53", "They backed transparency rules. Ask if they would also support independent evaluators and emergency orders."],
-      hesitation: ["Mixed or hesitant records", "Start with Democrats who voted no or didn’t vote on SB 1047, then confirm support from those who backed it but missed SB 53."]
+      notYes: ["Didn't vote yes on SB 53", "In the Assembly, AB 1 needs 54 of 80 seats, so not voting counts the same as a no. In the Senate, it needs 27 of 40."],
+      new: ["Never voted on a bill like AB 1", "These members weren’t in office for either SB 1047 or SB 53. Ask where they stand on AB 1."],
+      confirm: ["Likely yes: confirm", "These members voted yes on SB 53, but none voted yes on SB 1047. Ask whether they also support AB 1’s emergency powers."]
     },
-    work: "We’re working on identifying receptive members.",
-    empty: "No Republicans now in the Senate voted for SB 53.",
+    empty: "No members in this chamber match this group.",
     authorsTitle: "Already carrying the bills",
     explain: "How we ranked them",
     method: [
-      "We look first at how lawmakers voted on [[sb1047Text|SB 1047 (2024)]], a major AI safety bill that would have required safety testing and a way to shut down dangerous models. It got [[sb1047|48 yes votes in the Assembly]]. AB 1 needs **54** and goes further by placing state-assigned evaluators inside large labs. [[sb53|SB 53 (2025)]] focused on public reporting, safety incidents, and whistleblower protections—so a yes vote on SB 53 alone doesn’t tell us whether a lawmaker supports emergency shutdowns.",
+      "We start with the [[sb53|final vote on SB 53 (2025)]]. We assume its yes voters are the most likely to back AB 1. Since AB 1 needs **two-thirds of all seats** in each chamber, a non-vote has the same effect on passage as a no. The roll call doesn’t tell us why someone didn’t vote.",
+      "**Group 1** starts with Democrats who didn’t vote on SB 53, then Democrats who voted no. Republicans follow in the same order. We sort each set by district number.",
+      "**Group 2** includes only members who weren’t in office for [[sb1047|SB 1047 (2024)]] or SB 53. **Group 3** includes members who voted yes on SB 53 but didn’t vote yes on SB 1047. Both groups list the Assembly first, then the Senate, in district order.",
+      "Why confirm support? SB 53 focused on public reporting, safety incidents and whistleblower protections. [[sb1047Text|SB 1047]] would have required safety testing and a way to shut down dangerous models. AB 1 would give the state emergency powers and put independent evaluators inside large labs.",
       "The bills also draw the line for catastrophic risk differently. [[sb53Text|SB 53]] set the threshold for deaths or serious injuries at more than 50 people in a single qualifying incident. [[bill|AB 1]] would cover a foreseeable, material risk that a frontier model materially contributes to even one death or serious injury in a critical safety incident.",
-      "We list Democrats who weren’t in office for SB 1047 first, then Republicans who voted for SB 53. In Group 3, Democrats who voted no on SB 1047 come before those who didn’t vote. Democrats who voted yes on SB 1047 but missed SB 53 come last. The counter’s SB 53 presets leave them undecided. The strict count includes them as yes votes. Inside each group, we list the Assembly first and then the Senate, in district order.",
-      "The records show final floor votes, even in a former chamber. “Not voting” gives no reason. “Not in office” means the member wasn’t in the Legislature then. We list the five authors and coauthors separately. Positions can change. [[becker|Josh Becker]] voted no on SB 1047 and now carries SB 27."
+      "We include votes cast in a former chamber. We list the five authors and coauthors separately and leave members who voted yes on both bills off the outreach list."
     ],
     why: {
-      transparency: "Backed SB 53’s transparency rules. Wasn’t in office for SB 1047.",
-      new: "New lawmaker. Wasn’t in office for SB 1047 or SB 53.",
-      republican: "Voted for SB 53’s transparency rules. Ask if they support emergency shutdown powers.",
-      split: "Backed SB 53 after voting no on SB 1047. Ask what changed.",
-      no: "Voted no on SB 1047, so they may be harder to persuade.",
-      both: "Didn’t vote on SB 1047 or SB 53. Ask where they stand on AB 1.",
-      earlier: "Voted yes on SB 53 after not voting on SB 1047.",
-      confirm: "Voted yes on SB 1047 but missed SB 53. Ask where they stand on AB 1."
+      new: "Wasn’t in office for SB 53 or SB 1047.",
+      nv: "Didn’t vote on",
+      no: "Voted no on",
+      aye: "Voted yes on"
     },
     ring: "On the outreach list"
   },
@@ -255,9 +253,9 @@ window.AB1 = {
     notes: [
       "The headline uses the final [[sb53|SB 53 floor votes]] in 2025. On Sep 12, the Assembly recorded 59 yes, 7 no and 14 not voting. On Sep 13, the Senate recorded 29 yes, 8 no and 3 not voting.",
       "We add half the no votes to the yes votes and divide by all seats in each chamber. Non-voters stay in the denominator. We round the projected share to the nearest half percentage point. For the approximate seat count and margin, we use the unrounded share and round down to whole votes.",
-      "The counter matches current members to the final roll calls, even if they changed chambers. By default, it keeps their SB 53 yes votes and switches half of their no votes in each chamber, rounded down, starting with the lowest district number.",
+      "The counter matches current members to the final roll calls, even if they changed chambers. The SB 53 preset keeps their yes and no votes and leaves everyone else undecided. The default preset also switches half of each chamber’s current no votes to yes, rounded down, starting with the lowest district number.",
       "[[sb1047|SB 1047]] received 48 Assembly ayes on Aug 28, 2024 and 30 Senate ayes on Aug 29. The strict count includes [[bill|AB 1’s author and coauthors]], [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills, plus other Democrats who backed SB 1047.",
-      "We keep the authors off the outreach list. The list starts with Democrats without an SB 1047 record, followed by Republicans who backed SB 53 and Democrats with a no or non-vote on SB 1047. SB 1047 supporters who missed SB 53 come last.",
+      "We treat SB 53 yes voters as AB 1’s likely base. For outreach, we start with current members who didn’t vote or voted no on SB 53, then members who weren’t in office for either bill. We suggest confirming support from members who voted yes on SB 53 alone. We list the five authors and coauthors separately.",
       "The counter defaults to the expected [[departure|SD 11 vacancy]] from Jan 3, 2027. Vacant seats have no vote and still count toward full membership. The directory uses the [[assembly|Assembly]] and [[senate|Senate]] rosters as of Dec 18, 2026."
     ],
     caveatTitle: "Why we might be wrong",
