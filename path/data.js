@@ -27,7 +27,7 @@ window.AB1 = {
   ],
   hero: {
     title: "How to pass",
-    lead: "AB 1 (the ASSURE Act) would place independent safety evaluators inside the largest AI labs and give California emergency power to stop unsafe AI work. We want to pass AB 1 with both protections intact—starting with a full **Assembly vote by the end of January 2027** and a **Senate vote in spring 2027**.",
+    lead: "AB 1 (the ASSURE Act) would place independent safety evaluators inside the largest AI labs and give California emergency power to stop unsafe AI work. Committee hearings can start Jan 7, 2027. On the fastest path, the **Assembly could vote by the end of January 2027** and the **Senate in spring 2027**.",
     rule: "AB 1’s urgency clause requires two-thirds of all seats, even with vacancies. The Assembly votes first.",
     departure: "Senate District 11 vacant starting Jan 3, 2027",
     citation: "[[iv|California Constitution, Article IV §8(d)]]",
@@ -57,7 +57,7 @@ window.AB1 = {
     decisionTitle: "Key leaders who control AB 1’s path",
     decisions: [
       ["Governor-elect", "[[panel|Xavier Becerra]]", "He supports giving California power to shut down unsafe AI systems. Once he takes office on [[inauguration|Jan 4, 2027]], he decides whether to sign AB 1 into law or veto (reject) it."],
-      ["Senate leader (President pro Tempore)", "[[limon|Monique Limón]]", "She chairs the [[rules|Rules Committee]], which handles referrals. She backed SB 1047 and SB 53."],
+      ["Senate leader (President pro Tempore)", "[[limon|Monique Limón]]", "As Senate leader, she appoints committee chairs, and she chairs the [[rules|Rules Committee]], which decides which Senate committees hear AB 1. That lets her keep its path short. She voted for SB 1047 and SB 53."],
       ["Assembly Speaker", "[[author|Robert Rivas]]", "He coauthored AB 1 and can help bring it to an Assembly vote."],
       ["Committee chairs", "Not yet named", "The [[apro|Assembly]] and [[sapro|Senate]] Appropriations committees decide whether costly bills reach the floor."]
     ],
@@ -246,18 +246,18 @@ window.AB1 = {
     }
   ],
   route: {
-    intro: "**Our target is a full Assembly vote by the end of January 2027.** We recommend passing AB 1 during the regular legislative session with its urgency clause (fast-track rule) so it takes effect immediately and opponents cannot pause it with a ballot referendum. We’d also fund state oversight in the June 2027 state budget.",
+    intro: "**The full Assembly could vote by the end of January 2027.** If AB 1 passes in the regular session with its urgency clause (fast-track rule), it takes effect as soon as the Governor signs it. Opponents couldn’t put it on hold with a ballot referendum. The June 2027 state budget could fund oversight.",
     steps: [
-      ["Committee review", "We want committees to hear amendments in January 2027. Hearings can begin on **Jan 7, 2027**, 31 days after AB 1 was introduced on Dec 7, 2026. [[bulk|Legislative records]]"],
-      ["Full Assembly vote", "We’re aiming for a full Assembly vote **by the end of January 2027**. The Assembly takes two separate votes—one on the urgency clause and one on the bill itself—and each needs **54 of 80 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
-      ["Full Senate vote", "Next, we’re aiming for a full Senate vote in **spring 2027**. Like the Assembly, the Senate votes separately on the urgency clause and the bill, and each needs **27 of 40 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
+      ["Committee review", "Committees could consider amendments in January 2027. Hearings can begin on **Jan 7, 2027**, 31 days after AB 1 was introduced on Dec 7, 2026. [[bulk|Legislative records]]"],
+      ["Full Assembly vote", "The full Assembly could vote **by the end of January 2027**. The Assembly takes two separate votes—one on the urgency clause and one on the bill itself—and each needs **54 of 80 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
+      ["Full Senate vote", "If the Assembly passes AB 1, the full Senate could vote in **spring 2027**. Like the Assembly, the Senate votes separately on the urgency clause and the bill, and each needs **27 of 40 votes**. [[iv|California Constitution, Article IV §8(d)]]"],
       ["Governor’s decision", "The Governor decides whether to sign AB 1 into law or veto it. Because of the urgency clause, it takes effect the moment the Governor signs it. [[iv|California Constitution, Article IV §§8, 10]]"]
     ],
     options: [
       {
         title: "Regular session with urgency (fast-track)", label: "Recommended",
         votes: "Assembly 54 of 80 · Senate 27 of 40",
-        detail: "We’re aiming for a full Assembly vote by the end of January 2027 and a Senate vote in spring 2027. That leaves only a few weeks for committees to review changes.",
+        detail: "The full Assembly could vote by the end of January 2027 and the Senate in spring 2027. That would give Assembly committees only a few weeks to review changes.",
         when: "AB 1 takes effect as soon as the Governor signs it. No referendum.",
         sources: "[[iv|California Constitution, Article IV §8]] · [[ii|Article II §9]]"
       },
@@ -276,7 +276,7 @@ window.AB1 = {
         sources: "[[iv|California Constitution, Article IV §8]] · [[calendar|Legislative calendar]]"
       }
     ],
-    limit: "Under the Legislature’s rules, Jan 31, 2028 is the absolute latest the Assembly could pass AB 1—but we’re aiming much sooner than that. [[iv|California Constitution, Article IV §10(c)]]",
+    limit: "Jan 31, 2028 is the latest the Assembly could act under the Legislature’s rules. [[iv|California Constitution, Article IV §10(c)]]",
     title: "Why avoiding a ballot referendum matters",
     referendum: "Without urgency, opponents could ask voters to reject AB 1. Once officials report enough signatures in the initial count, the law goes on hold. If verification falls short, the hold ends. If the petition qualifies, the law stays on hold until voters decide. For a 2027 law, that could mean waiting until November 2028.",
     sources: "[[ii|California Constitution, Article II §9]] · [[sos|Secretary of State’s guide to referendums]]"
@@ -329,7 +329,7 @@ window.AB1 = {
     mapMethod: "We generated these maps on {date}. If one county makes up at least 80% of a district’s area (including water), we name only that county. Otherwise, we list the two largest counties in the district—and add more if needed to cover over half its area.",
     groups: [
       ["AB 1 and its authors", ["bill", "author", "bulk"]],
-      ["Legislative leaders and committee assignments", ["inauguration", "limon", "rules", "referrals"]],
+      ["Legislative leaders and committee assignments", ["inauguration", "limon", "rulesMembers", "rules", "referrals"]],
       ["Current lawmakers and past AI bills", ["assembly", "senate", "departure", "sb1047", "sb53", "sb1047Text", "sb53Text", "shutdown"]],
       ["How bills pass and key dates", ["iv", "ii", "sos", "calendar", "apro", "sapro"]],
       ["Safety rules and how they’d work", ["registry", "court", "panel", "control", "cost"]]
@@ -345,7 +345,8 @@ window.AB1 = {
     senate: ["California Senate member list", "https://www.senate.ca.gov/senators"],
     inauguration: ["Becerra takes office", "https://www.kalw.org/bay-area-news/2026-12-02/newsom-raises-possibility-of-calling-special-legislative-session-for-wildfire-liability-and-ai"],
     limon: ["Senate President pro Tempore", "https://sd21.senate.ca.gov/news/2025/november/senate-president-pro-tempore-monique-limon-has-taken-oath-office-leader"],
-    rules: ["Senate Rules Committee", "https://www.senate.ca.gov/senators/senate-leadership"],
+    rulesMembers: ["Senate Rules Committee members", "https://www.senate.ca.gov/senators/senate-leadership"],
+    rules: ["Senate Rules Committee duties", "https://soir.senate.ca.gov/faq"],
     referrals: ["How bills are assigned to committees (glossary)", "https://www.senate.ca.gov/citizens-guide/glossary-terms"],
     departure: ["Senate District 11 vacancy", "https://sfstandard.com/2026/12/09/power-play-2027-elections-explained/"],
     sb1047: ["SB 1047 roll calls", "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202320240SB1047"],
