@@ -215,6 +215,16 @@
       `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rows.length === 3 ? 6.25 : 4.9}" fill="${i < target ? "currentColor" : "var(--empty)"}"/>`).join("")}</svg>`;
   }
 
+  function sb53Result({ aye, no, nv }) {
+    const total = aye + no + nv;
+    const share = count => {
+      const pct = 100 * count / total;
+      // Keep exact tenths, otherwise round to a whole percent.
+      return `${Number.isInteger(pct * 10) ? pct : Math.round(pct)}%`;
+    };
+    return `<span><b>${aye}</b> yes (${share(aye)})</span> <span>and <b>${no}</b> no (${share(no)}) of ${total}</span>`;
+  }
+
   function hero() {
     const t = D.hero;
     $("#hero").insertAdjacentHTML("afterbegin", `<div class="hero-text"><div class="kicker">${D.session}</div>
@@ -222,8 +232,6 @@
     $("#hero").insertAdjacentHTML("afterend", `<div class="math">
       ${pairs(D.houses, (h, house) => {
         const { name, seats, democrats, sb53 } = house;
-        const { aye, no, nv } = sb53;
-        const total = aye + no + nv;
         const split = `${t.democrats}: ${percent(democrats, seats)} (${democrats} of ${seats})`;
         return `<div class="threshold">
           ${chamberDiagram(house)}
@@ -231,9 +239,7 @@
             <div class="numeric">Needed: <b>${seatCount(house)}</b></div>
             ${external(D.refs[house.roster][1], split, "split", `${name} roster, ${split}`)}
           </div>
-          <div class="roll-call"><span>${ref("sb53", D.bills.sb53)} got</span>
-            <span><b>${percent(aye, total)}</b> yes,</span> <span><b>${percent(no, total)}</b> no</span>
-          </div></div>`;
+          <div class="roll-call"><span>${ref("sb53", D.bills.sb53)} got</span> ${sb53Result(sb53)}</div></div>`;
       })}
       </div><div class="threshold-note">${icon("info")}<div>${t.rule} ${markup(t.citation)}</div></div>`);
   }
@@ -795,10 +801,14 @@
 
   function sources() {
     const t = D.method;
+    const notes = paragraphs(t.notes).replace(/\{sb53([AS])\}/g, (_, h) => {
+      const { sb53 } = D.houses[h];
+      return `${sb53Result(sb53)}, with ${sb53.nv} not voting`;
+    });
     const { source, url, generated } = geo.meta;
     const date = new Date(generated + "T00:00:00").toLocaleDateString("en-US", { dateStyle: "medium" });
     html("sources", `${heading("sources")}<p class="intro">${t.disclosure}</p>
-      <div class="notes"><div><h3>${t.title}</h3>${paragraphs(t.notes)}
+      <div class="notes"><div><h3>${t.title}</h3>${notes}
         <a href="#amend" id="assumptions">${D.package.detail}</a></div>
         <div><h3>${t.caveatTitle}</h3>${paragraphs(t.caveats)}</div></div>
       <h3>${t.sourceTitle}</h3>

@@ -259,7 +259,7 @@ window.AB1 = {
     title: "How we built the vote count and outreach list",
     notes: [
       "AB 1 needs **54 of 80** votes in the Assembly and **27 of 40** in the Senate.",
-      "We use the final [[sb53|SB 53 floor votes]] in 2025. On Sep 12, the Assembly recorded 59 yes, 7 no and 14 not voting. On Sep 13, the Senate recorded 29 yes, 8 no and 3 not voting.",
+      "We use the final [[sb53|SB 53 floor votes]] in 2025. On Sep 12, the Assembly recorded {sb53A}. On Sep 13, the Senate recorded {sb53S}.",
       "The counter matches current members to the final roll calls, even if they changed chambers. The SB 53 preset keeps their yes and no votes and leaves everyone else undecided.",
       "[[sb1047|SB 1047]] received 48 Assembly ayes on Aug 28, 2024 and 30 Senate ayes on Aug 29. The strict count includes [[bill|AB 1’s author and coauthors]], [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills, plus other Democrats who backed SB 1047.",
       "We treat SB 53 yes voters as AB 1’s likely base. For outreach, we start with current members who didn’t vote or voted no on SB 53, then members who weren’t in office for either bill. We suggest confirming support from members who voted yes on SB 53 alone. We list the five authors and coauthors separately.",

@@ -169,7 +169,7 @@ h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spac
 .numeric b { font: 600 34px/1.08 var(--serif); color: var(--accent); letter-spacing: -.04em; font-variant-numeric: lining-nums; white-space: nowrap }
 .split { color: var(--muted); display: block; font-size: 14px; text-decoration: none }
 .split:hover { text-decoration: underline }
-.roll-call { grid-column: 1/-1; display: flex; justify-content: center; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; gap: 0 .4em }
+.roll-call { grid-column: 1/-1; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; gap: 0 .4em }
 .roll-call span { white-space: nowrap }
 .roll-call b { font-size: 17px }
 .threshold-note { font-size: 13px; line-height: 1.55; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; margin: 12px 0 0 }
@@ -515,7 +515,7 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .numeric { justify-content: center; margin: 0 0 4px }
   .numeric b { width: 100% }
   .split { text-wrap: balance }
-  .roll-call { margin-top: auto; width: 100%; flex-wrap: wrap; font-size: 13px; padding-top: 7px }
+  .roll-call { margin-top: auto; width: 100%; font-size: 13px; padding-top: 7px }
   .roll-call span:first-child { width: 100% }
   .roll-call b { font-size: 14px }
   .threshold-note { font-size: 12px }
