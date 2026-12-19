@@ -709,7 +709,7 @@
       </dl>
       <div class="effects">
         <span class="gain">${ui.safety}: <b>${safetyEstimate(a.safety)}</b></span>
-        <span class="vote-change">${ui.passage}: <b>${votes}</b></span>
+        <span class="vote-change">${ui.passage}: <b>${a.voteLabel ? esc(a.voteLabel) + " · " : ""}${votes}</b></span>
         <span>${ui.confidence}: <b>${a.confidence}</b></span>
       </div>
       ${a.safeguards ? `<aside class="safeguards"><strong>${esc(a.safeguardTitle)}</strong>

@@ -133,7 +133,7 @@ window.AB1 = {
     method: [
       "We rate each proposed change against AB 1 as introduced. For passage, we weigh implementation costs and whether the change addresses a public objection. For safety, we ask what harm it could prevent and whether evaluators or the state could act in time.",
       "We treat a small vote shift as **0–2 Assembly votes and 0–1 Senate vote** (either a gain or a loss). A modest gain is **0–4 Assembly votes and 0–2 Senate votes**. A neutral change leaves your starting count unchanged. These are rough judgment calls—wider for the larger Assembly—not polling results.",
-      "The effect of pausing all covered AI labs together is unclear. We leave both chambers’ vote counts unchanged and have low confidence in that estimate.",
+      "It’s unclear how lawmakers would respond to a pause across all covered labs or a public release requirement. For each proposal, we leave both chambers’ vote counts unchanged and have low confidence in that estimate.",
       "For both the low and high ends of the estimate, we add only your single biggest gain and single biggest loss to your vote count, keeping the total between 0 and the number of filled seats. We never flip individual lawmakers. The safety meter shows your single strongest safety boost rather than stacking overlapping ones.",
       "Confidence describes our assessment of the change and its practical effects. The vote ranges are uncertain throughout. Source links document the starting provisions and public debate. The proposed edits and ratings are our judgments."
     ]
@@ -164,6 +164,16 @@ window.AB1 = {
       ],
       passage: "flat", safety: [3, 3], confidence: "Low",
       basis: "[[bill|AB 1 §§22757.11, 22757.12.7 and 22757.13.7]] · [[shutdown|SB 1047 debate]] · [[court|Court review]]"
+    },
+    {
+      id: "publicfirst", title: "Public first: release a model before it builds the next one",
+      tag: "Idea from Dwarkesh Patel",
+      now: "AB 1 doesn’t require a lab to release a model publicly before using it to build the next, more capable model.",
+      change: "a large AI developer must make a frontier model available to the public for a set period before using it to build its successor. Dwarkesh Patel proposed at least 90 days.",
+      whySafety: "if a model is too dangerous to release, it’s even more dangerous to let it build its own successor. Releasing it first helps the public, governments and other labs keep up with what’s happening inside the leading labs. A public release date sets a bright line anyone can check, so the requirement could take effect as soon as AB 1 does, without waiting for new rules.",
+      whyVotes: "the effect is unclear. Some critics prefer a voluntary commitment. Others say a law can’t cleanly separate building the next model from safety work.",
+      passage: "flat", voteLabel: "Unclear", safety: [2, 3], confidence: "Low",
+      basis: "[[bill|AB 1 §22757.12(a)(13)]] · [[publicFirst|Dwarkesh Patel’s essay]] · [[releaseDebate|Debate in Many Futures]]"
     },
     {
       id: "drills", title: "Test the off switch",
@@ -280,7 +290,7 @@ window.AB1 = {
       ["Legislative leaders and committee assignments", ["inauguration", "limon", "rulesMembers", "rules", "referrals"]],
       ["Current lawmakers and past AI bills", ["assembly", "senate", "departure", "sb1047", "sb53", "sb1047Text", "sb53Text", "shutdown"]],
       ["How bills pass and key dates", ["iv", "ii", "sos", "calendar", "ab3088", "apro", "sapro"]],
-      ["Safety rules and how they’d work", ["registry", "court", "panel", "control", "cost"]]
+      ["Safety rules and how they’d work", ["registry", "court", "panel", "publicFirst", "releaseDebate", "control", "cost"]]
     ]
   },
   refs: {
@@ -312,6 +322,8 @@ window.AB1 = {
     registry: ["Executive Order N-9-26", "https://www.gov.ca.gov/wp-content/uploads/2026/09/1-ATTESTED_N-9-26-AI-EO-9.18.26.pdf"],
     court: ["California Government Code §11460.80 (court review)", "https://codes.findlaw.com/ca/government-code/gov-sect-11460-80/"],
     panel: ["KQED / CalMatters on shutdowns", "https://www.kqed.org/news/12110744/newsom-touts-an-ai-kill-switch-to-halt-dangerous-openai-anthropic-releases"],
+    publicFirst: ["Dwarkesh Patel, “Anthropic & OpenAI should release their secret internal models”", "https://www.dwarkesh.com/p/no-internal-external-gap"],
+    releaseDebate: ["Many Futures on the public release debate", "https://manyfutures.substack.com/p/weekly-notes-on-ai-policy-and-safety"],
     control: ["Guidelight Control", "https://guidelight.ai/control"],
     cost: ["Tim Sweeney on costs", "https://x.com/TimSweeneyEpic/status/2130652361605427430"]
   }
