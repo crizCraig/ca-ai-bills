@@ -195,9 +195,14 @@ h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spac
 .rank-row:last-child { border-radius: 0 0 12px 12px }
 .rank-row:hover { background: var(--hover) }
 .rank { font: 500 14px var(--mono); color: var(--muted) }
+.person { display: flex; align-items: center; gap: 10px }
+.locator { flex: none; width: 48px; height: 54px; fill: var(--accent); fill-rule: evenodd }
+.locator .california { fill: var(--muted); fill-opacity: .12; stroke: var(--muted); stroke-opacity: .85; stroke-width: 22; stroke-linejoin: round }
+.locator circle { stroke: var(--panel); stroke-width: 24 }
 .person a { font-weight: 640; color: var(--ink); text-decoration: none; letter-spacing: -.018em; font-size: 16px }
 .person a:hover { text-decoration: underline; color: var(--accent) }
 .person small { color: var(--muted); display: block; font-size: 13px; margin-top: 3px }
+.person small span { display: block; text-wrap: balance }
 .reason { font-size: 14px; color: var(--text) }
 .badge { display: inline-flex; align-items: center; gap: 4px; width: fit-content; padding: 4px 9px; border-radius: 6px; font-weight: 570; font-size: 12.5px; line-height: 1.4; white-space: nowrap }
 .badge .icon { width: 13px; height: 13px; stroke-width: 2.4 }
@@ -278,7 +283,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; f
 .dot.dragging { opacity: .4 }
 .dot.ghost { position: fixed; z-index: 10; pointer-events: none; transform: translate(-50%,-50%) scale(1.18) }
 .inspector { border-radius: 9px; background: var(--wash); padding: 17px; font-size: 14px; align-self: start; position: sticky; top: calc(16px + var(--nav-height)) }
-.inspector .fine { margin: 3px 0 12px }
+.inspector .person { margin-bottom: 12px }
 .record-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start }
 .record-pair .bill-label { display: block; font: 500 12px var(--mono); margin-bottom: 5px }
 .set-vote { width: 100%; gap: 0; margin-top: 15px; padding: 2px; background: var(--panel) }
@@ -393,7 +398,7 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .rank-head, .extra .rank-head, .roster-head { display: none }
   .rank-row, .extra .rank-row { grid-template-columns: 28px 1fr 1fr auto; gap: 11px 10px; padding: 17px 21px }
   .rank-row:first-child { border: 0; border-radius: 12px 12px 0 0 }
-  .person { grid-column: 2/4 }
+  .rank-row .person { grid-column: 2/4 }
   .rank-row .contact { grid-column: 4; grid-row: 1 }
   .rank-row .record { grid-column: 2; align-self: start }
   .rank-row .record + .record { grid-column: 3/5 }
@@ -488,8 +493,8 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .control-row { gap: 12px }
   .board, .fields, .notes, .sources-row { grid-template-columns: minmax(0,1fr) }
   .inspector { position: static; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 3px 10px }
-  .inspector .fine { grid-column: 1; margin: 0 }
-  .inspector .contact { grid-area: 1/2/3/3; align-self: center; margin: 0 }
+  .inspector .person { margin: 0 }
+  .inspector .contact { grid-area: 1/2; align-self: center; margin: 0 }
   .record-pair, .set-vote, .inspector p { grid-column: 1/-1 }
   .record-pair { margin-top: 8px }
   .record-pair .bill-label { display: inline-block; font: 12px var(--sans) }
@@ -509,12 +514,14 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .hero-text .kicker { grid-column: 1/-1 }
   .hero-text p { margin-top: 0; font-size: 15px; line-height: 1.48 }
   .capitol { grid-area: 2/2 }
-  .rank-row { grid-template-columns: 20px 1fr 1fr auto; gap: 10px 7px; padding: 15px 13px }
+  .rank-row { grid-template-columns: 20px 1.5fr 1fr auto; gap: 10px 7px; padding: 15px 13px }
   .rank-row .record { grid-column: 1/3 }
   .rank-row .reason { grid-column: 1/-1; font-size: 13px }
   .badge { font-size: 12px; padding: 4px 6px; gap: 3px }
   .badge .icon { width: 11px; height: 11px }
   .bill-label { font-size: 11.5px; margin-right: 2px }
+  .person { gap: 7px }
+  .locator { width: 44px; height: 50px }
   .person a { font-size: 15px }
   .person small { font-size: 12px; margin-top: 2px }
   .rank { align-self: start; font-size: 13px; padding-top: 3px }

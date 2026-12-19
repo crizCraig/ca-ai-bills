@@ -275,6 +275,8 @@ window.AB1 = {
     ],
     disclosure: "We used AI to help draft this guide. The rankings, proposed amendments, vote ranges and safety judgments are our own analysis.",
     sourceTitle: "Check the records",
+    mapTitle: "District maps",
+    mapMethod: "We generated these maps on {date}. We name one county if it covers at least 80% of the district’s area, including water. Otherwise we list the top two counties by area and add more as needed to cover a majority.",
     groups: [
       ["AB 1 and its authors", ["bill", "author", "bulk"]],
       ["Seats and roll calls", ["assembly", "senate", "departure", "sb1047", "sb53"]],

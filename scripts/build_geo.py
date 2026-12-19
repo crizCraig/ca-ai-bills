@@ -1,0 +1,121 @@
+"""Build the district locators from the extracted Census TIGER/Line 2024 files.
+
+Usage: python scripts/build_geo.py <geo directory>
+Dependencies: python -m pip install pyshp numpy "shapely>=2"
+The directory should contain tl_2024_06_sldl, tl_2024_06_sldu, tl_2024_us_state
+and tl_2024_us_county, each with its same-named .shp, .shx and .dbf files.
+"""
+
+import argparse
+import datetime
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import shapefile
+import shapely
+from shapely.geometry import Point, shape
+from shapely.ops import polylabel
+
+
+def project(coords):
+    # Lambert cylindrical equal-area, with a standard parallel in central California.
+    # Scale to about 1,000 SVG units north to south, with north at the top.
+    lon, lat = np.radians(coords.T)
+    scale = math.cos(math.radians(37.25))
+    x = (lon - math.radians(-124.5)) * scale
+    y = (math.sin(math.radians(42.02)) - np.sin(lat)) / scale
+    return np.column_stack((x, y)) * 6000
+
+
+def features(directory, layer, key):
+    name = f"tl_2024_{layer}"
+    with shapefile.Reader(str(directory / name / f"{name}.shp")) as reader:
+        for record in reader.iterRecords():
+            if record.STATEFP == "06":
+                geometry = shape(reader.shape(record.oid).__geo_interface__)
+                yield record[key], shapely.transform(geometry, project)
+
+
+def region_label(district, counties):
+    # Measure the original polygons, including TIGER water areas, before simplifying.
+    area = district.area
+    shares = sorted(((district.intersection(c).area / area, name) for name, c in counties),
+                    reverse=True)
+    if not math.isclose(sum(share for share, _ in shares), 1, abs_tol=1e-5):
+        raise ValueError("County intersections do not cover the district")
+    if shares[0][0] >= .8:
+        return shares[0][1] + " County"
+    # Show the two largest counties, adding more only for a geographic majority.
+    count = 2
+    while sum(share for share, _ in shares[:count]) <= .5:
+        count += 1
+    names = [name for _, name in shares[:count]]
+    return ", ".join(names[:-1]) + " & " + names[-1] + " counties"
+
+
+def simplify(geometry):
+    # Cap simplification at a tenth of a pixel on the map, or 5% of the side
+    # of an equal-area square to keep more detail in small urban districts.
+    tolerance = min(2, math.sqrt(geometry.area) / 20)
+    return shapely.set_precision(geometry.simplify(tolerance, preserve_topology=False), 1)
+
+
+def svg_path(geometry):
+    # The renderer uses evenodd fill for holes. Z closes each ring.
+    rings = (ring for p in shapely.get_parts(geometry) for ring in (p.exterior, *p.interiors))
+    return "".join("M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in r.coords[:-1]) + "Z"
+                   for r in rings)
+
+
+def label_point(district, outline, mainland):
+    # Some coastal districts also include distant islands and their surrounding water.
+    parts = [p for p in shapely.get_parts(outline) if mainland.contains(p.representative_point())]
+    center = polylabel(max(parts, key=lambda p: p.area), tolerance=.25)
+    point = Point(round(center.x), round(center.y))
+    if not (district.contains(point) and outline.contains(point) and mainland.contains(point)):
+        raise ValueError(f"Label point outside district at {point}")
+    return [int(point.x), int(point.y)]
+
+
+def build(directory):
+    _, state = next(features(directory, "us_state", "STATEFP"))
+    california = simplify(state)
+    mainland = max(shapely.get_parts(california), key=lambda p: p.area)
+    counties = list(features(directory, "us_county", "NAME"))
+    districts = {}
+    for prefix, layer, key, seats in (("AD", "06_sldl", "SLDLST", 80), ("SD", "06_sldu", "SLDUST", 40)):
+        shapes = {int(n): g for n, g in features(directory, layer, key)}
+        if set(shapes) != set(range(1, seats + 1)):
+            raise ValueError(f"Expected {seats} {prefix} districts")
+        for number, district in sorted(shapes.items()):
+            outline = simplify(district)
+            districts[f"{prefix}{number:02}"] = {
+                "path": svg_path(outline),
+                "point": label_point(district, outline, mainland),
+                "region": region_label(district, counties),
+            }
+    return {
+        "meta": {
+            "source": "U.S. Census Bureau, TIGER/Line 2024",
+            "url": "https://www2.census.gov/geo/tiger/TIGER2024/",
+            "generated": datetime.date.today().isoformat(),
+        },
+        "viewBox": "-75 -75 1020 1150",
+        "state": svg_path(california),
+        "districts": districts,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    data = build(parser.parse_args().directory)
+    output = Path(__file__).resolve().parents[1] / "path" / "geo.js"
+    output.write_text(
+        "/* Generated by scripts/build_geo.py. Do not edit by hand. */\n"
+        "window.AB1_GEO = " + json.dumps(data, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {len(data['districts'])} districts to {output} ({output.stat().st_size} bytes)")

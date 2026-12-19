@@ -3,6 +3,7 @@
   const D = window.AB1;
   const ui = D.ui;
   const members = window.PATH_MEMBERS.members;
+  const geo = window.AB1_GEO;
   const byId = new Map(members.map(m => [m.id, m]));
   const chambers = Object.keys(D.houses);
   const bills = Object.keys(D.bills);
@@ -176,6 +177,22 @@
     selected: {}, amendments: new Set()
   };
 
+  function person(m, linked = false) {
+    const { path, point: [x, y], region } = geo.districts[m.id];
+    const label = `Map: ${D.houses[m.h].name} District ${m.d}, ${region}, California`;
+    const title = active(m) ? m.name : `${seat(m)} · ${ui.vacant}`;
+    return `<div class="person">
+      <svg class="locator" viewBox="${geo.viewBox}" role="img" aria-label="${esc(label)}">
+        <path class="california" d="${geo.state}"/>
+        <path d="${path}"/>
+        <circle cx="${x}" cy="${y}" r="75"/>
+      </svg>
+      <div>${linked ? inspect(m.id, title) : `<h4>${esc(title)}</h4>`}
+        <small>${active(m) ? `${seat(m)} · ${D.party[m.p]}` : ""}
+          <span>${esc(region)}</span></small>
+      </div></div>`;
+  }
+
   // Display actual seat counts, highlighted only to illustrate the constitutional thresholds.
   function chamberDiagram({ rows, target }) {
     const points = rows.flatMap(n => Array.from({ length: n }, (_, j) => {
@@ -241,8 +258,7 @@
         <span>${ui.why}</span><span>${ui.outreach}</span></div>
       <ol>${list.map((m, i) => `<li class="rank-row">
           <span class="rank">${extra ? "" : String(i + 1).padStart(2, "0")}</span>
-          <div class="person">${inspect(m.id, m.name)}
-          <small>${seat(m)} · ${D.party[m.p]}</small></div>
+          ${person(m, true)}
           ${bills.map(k => badge(m, k)).join("")}
           <span class="reason">${reason[m.id] || reason[category(m)]}</span>
           ${contact(m)}</li>`).join("")}</ol></div>`;
@@ -490,11 +506,10 @@
     }
     const card = $(".inspector", box);
     if (!active(m)) {
-      card.innerHTML = `<h4>${seat(m)} · ${ui.vacant}</h4><p>${m.id === "SD11" ? markup(D.hero.vacancy) : D.hero.rule}</p>`;
+      card.innerHTML = `${person(m)}<p>${m.id === "SD11" ? markup(D.hero.vacancy) : D.hero.rule}</p>`;
       return;
     }
-    card.innerHTML = `<h4>${esc(m.name)}</h4>
-      <div class="fine">${seat(m)} · ${D.party[m.p]}</div>
+    card.innerHTML = `${person(m)}
       <div class="record-pair">${bills.map(key => badge(m, key)).join("")}</div>
       <div class="set-vote" role="group" aria-label="Your count for ${esc(m.name)}">
         ${pairs(D.counter.votes, (v, label) => `<button data-set="${v}" aria-pressed="${state.votes.get(m.id) === v}">${label}</button>`)}
@@ -765,12 +780,16 @@
 
   function sources() {
     const t = D.method;
+    const { source, url, generated } = geo.meta;
+    const date = new Date(generated + "T00:00:00").toLocaleDateString("en-US", { dateStyle: "medium" });
     html("sources", `${heading("sources")}<p class="intro">${t.disclosure}</p>
       <div class="notes"><div><h3>${t.title}</h3>${paragraphs(t.notes)}
         <a href="#amend" id="assumptions">${D.package.detail}</a></div>
         <div><h3>${t.caveatTitle}</h3>${paragraphs(t.caveats)}</div></div>
       <h3>${t.sourceTitle}</h3>
-      ${t.groups.map(([name, keys]) => `<div class="sources-row"><strong>${name}</strong><div>${keys.map(key => ref(key)).join("")}</div></div>`).join("")}`);
+      ${t.groups.map(([name, keys]) => `<div class="sources-row"><strong>${name}</strong><div>${keys.map(key => ref(key)).join("")}</div></div>`).join("")}
+      <div class="sources-row"><strong>${t.mapTitle}</strong>
+        <div>${external(url, source)}<p>${t.mapMethod.replace("{date}", date)}</p></div></div>`);
     $("#assumptions").onclick = e => {
       e.preventDefault();
       const method = $(".est-method");
