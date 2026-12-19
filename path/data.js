@@ -11,10 +11,10 @@ window.AB1 = {
     past: { sb1047: "2024 votes", sb53: "2025 votes" },
     preset: "Starting scenario", color: "Color dots by", lookup: "Jump to a member", district: "Select a district",
     seatTitle: "District and legislator", count: "Your count", ayes: "yes votes", short: "short",
-    spare: "to spare", met: "Exactly enough", copyFallback: "Use your device’s Copy command.",
+    spare: "to spare", copyFallback: "Use your device’s Copy command.",
     passage: "Votes", safety: "Safety gain", confidence: "Confidence", clear: "Clear",
     openCounter: "Open the vote counter", edit: "Edit vote count",
-    meets: "Enough votes across the whole range", possible: "Could reach enough votes", from: "From"
+    notEnough: "Not enough", possible: "Could go either way", enough: "Enough", from: "From"
   },
   sections: [
     ["swing", "Swing votes", "Who to reach first", "people"],

@@ -419,9 +419,17 @@
   }
   const dots = new Map();
   const tally = h => inHouse(h).filter(m => active(m) && state.votes.get(m.id) === "aye").length;
-  const gap = need => need <= 0 ? (need ? `${-need} ${ui.spare}` : ui.met) : `${need} ${ui.short}`;
+  const range = (lo, hi) => lo === hi ? String(lo) : `${lo}–${hi}`;
   const yesLabel = n => n === 1 ? "yes vote" : ui.ayes;
-  const voteStatus = (n, target) => `${n} ${yesLabel(n)} · ${gap(target - n)}`;
+  function voteStatus(min, max, target) {
+    if (max < target) {
+      const margin = `${range(target - max, target - min)} ${ui.short}`;
+      return { cls: "vote-short", label: ui.notEnough, margin };
+    }
+    if (min < target) return { cls: "vote-possible", label: ui.possible };
+    const margin = min > target ? `${range(min - target, max - target)} ${ui.spare}` : "";
+    return { cls: "vote-enough", label: ui.enough, margin };
+  }
   const memberOptions = () => chambers.map(h =>
     `<optgroup label="${D.houses[h].name}">${inHouse(h).filter(m => !m.vacant).map(m =>
       option(m.id, `${m.id} · ${m.name} (${m.p})`)).join("")}</optgroup>`).join("");
@@ -540,8 +548,9 @@
     }
     const n = grouped.aye.length;
     const status = $(".status", box);
-    status.classList.toggle("reached", n >= house.target);
-    status.textContent = voteStatus(n, house.target);
+    const { cls, label, margin } = voteStatus(n, n, house.target);
+    status.className = `status ${cls}`;
+    status.textContent = `${n} ${yesLabel(n)} · ${label}${margin ? ` (${margin})` : ""}`;
     $(".track div", box).style.width = (n / house.seats * 100) + "%";
     const listed = swings.filter(m => active(m) && m.h === h);
     const count = vote => listed.filter(m => state.votes.get(m.id) === vote).length;
@@ -673,7 +682,6 @@
     if (updateLink) syncHash("count");
   }
 
-  const range = (lo, hi) => lo === hi ? String(lo) : `${lo}–${hi}`;
   const band = ([lo, hi], separator = " to ") => lo === hi ? D.safety[lo] : `${D.safety[lo]}${separator}${D.safety[hi].toLowerCase()}`;
   const selectedAmendments = () => D.amendments.filter(a => state.amendments.has(a.id));
   const helps = (a, group) => group === "safety" ? a.safety[1] > 0 : D.passage[a.passage].A[1] > 0;
@@ -771,12 +779,11 @@
         const adjusted = base + Math.min(0, ...effects) + Math.max(0, ...effects);
         return Math.max(0, Math.min(occupied, adjusted));
       });
-      const need = house.target;
-      const summary = min >= need ? ui.meets : max < need
-        ? `${range(need - max, need - min)} ${ui.short}` : ui.possible;
-      return `<div class="house-estimate"><span>${house.name}</span>
-        <div><strong>${range(min, max)}</strong> / ${need}</div>
-        <small>${ui.from} ${base} · ${summary}</small></div>`;
+      const { cls, label, margin } = voteStatus(min, max, house.target);
+      return `<div class="house-estimate ${cls}"><span>${house.name}</span>
+        <div><strong>${range(min, max)}</strong> / ${house.target}</div>
+        <small>${label}${margin ? ` <span>(${margin})</span>` : ""}
+          <span class="baseline">${ui.from} ${base}</span></small></div>`;
     });
     const lowConfidence = chosen.some(a => a.confidence === "Low");
     html("estimate", houses + `<div class="safe-estimate"><span>${D.package.meter}</span><strong>${band(safety)}</strong>

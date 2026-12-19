@@ -23,6 +23,9 @@
   --no-bg: #482d29;
   --nv: #eaca8e;
   --nv-bg: #3b3426;
+  --vote-short: #ff9191;
+  --vote-possible: #ffca69;
+  --vote-enough: #82dfa7;
   --dem: #99c9ff;
   --rep: #f1a18c;
   --dot-text: #101c21;
@@ -62,6 +65,9 @@
   --no-bg: #fbe8df;
   --nv: #795009;
   --nv-bg: #f8efd8;
+  --vote-short: #b12632;
+  --vote-possible: #875200;
+  --vote-enough: #14663c;
   --dem: #336a99;
   --rep: #b04f37;
   --dot-text: #fff;
@@ -273,8 +279,10 @@ input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; f
 #houses { display: grid; gap: 20px }
 .house-top, .lane-name, .package-header, .house-estimate, .safe-estimate { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
 .house-top h3 span, .lane-name { font: 550 14px/1.3 var(--sans); color: var(--muted); letter-spacing: 0 }
-.status { color: var(--nv); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums }
-.status.reached { color: var(--accent) }
+.vote-short { color: var(--vote-short) }
+.vote-possible { color: var(--vote-possible) }
+.vote-enough { color: var(--vote-enough) }
+.status { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums }
 .track { height: 8px; margin: 16px 0 22px; position: relative; border-radius: 8px; background: var(--empty) }
 .track div { height: 100%; background: var(--accent); border-radius: inherit }
 .track i { height: 16px; width: 2px; background: var(--ink); position: absolute; top: -4px }
@@ -377,11 +385,15 @@ input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; f
 #num-selected { color: var(--accent); font: 550 16px var(--mono) }
 #reset-changes { font-size: 13px; color: var(--accent); padding: 4px }
 .package .fine { margin: 9px 0 12px }
-.house-estimate, .safe-estimate { flex-wrap: wrap; gap: 2px 7px; font-size: 14px; font-weight: 570; border-top: 1px solid var(--rule); padding: 11px 0 }
-.house-estimate div { font-weight: 480; font-variant-numeric: tabular-nums }
-.house-estimate strong { color: var(--accent); font-weight: 620; font-size: 22px; letter-spacing: -.025em }
-.house-estimate small { font-size: 13px; color: var(--muted); font-weight: 450; flex-basis: 100% }
-.safe-estimate { padding-top: 16px }
+.house-estimate, .safe-estimate { flex-wrap: wrap; gap: 2px 7px; font-size: 14px; font-weight: 570 }
+.house-estimate { border-left: 3px solid currentColor; padding-left: 12px; margin: 16px 0 }
+.house-estimate > span { color: var(--text) }
+.house-estimate div { font-weight: 480; font-variant-numeric: tabular-nums; white-space: nowrap }
+.house-estimate strong { color: inherit; font-weight: 620; font-size: 22px; letter-spacing: -.025em }
+.house-estimate small { display: flex; gap: 4px; font-size: 13px; flex-basis: 100% }
+.house-estimate small span { white-space: nowrap; font-weight: 500 }
+.house-estimate .baseline { color: var(--muted); font-weight: 450; margin-left: auto }
+.safe-estimate { border-top: 1px solid var(--rule); padding: 16px 0 11px }
 .safety-meter { flex-basis: 100%; display: flex; gap: 3px; margin: 10px 0 5px }
 .safety-meter i { border-radius: 2px; background: var(--empty); height: 9px; flex: 1 }
 .safety-meter .solid { background: var(--accent) }
@@ -462,15 +474,18 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .amend-layout { grid-template-columns: 1fr; gap: 17px }
   .package { grid-area: auto; z-index: 2; top: calc(var(--nav-height) + 3px); padding: 9px 15px; overflow: visible; max-height: none; background: var(--panel); box-shadow: 0 3px 12px #0001; border-color: var(--rule) }
   .changes { grid-area: auto }
-  .package-detail, .house-estimate small { display: none }
+  .package-detail, .house-estimate .baseline { display: none }
   .package .fine { margin: 0 0 6px; font-size: 12px }
   .package-header { align-items: center }
   .package-header h3 { font: 600 14px var(--sans); letter-spacing: 0 }
   #num-selected { font-size: 13px }
-  #estimate { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 9px }
-  .house-estimate, .safe-estimate { display: block; padding: 6px 0 0; font-size: 12px; color: var(--muted) }
+  #estimate { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px }
+  .house-estimate, .safe-estimate { display: block; font-size: 12px }
+  .safe-estimate { border: 0; padding: 0; color: var(--muted) }
   .safe-estimate strong { display: block; font-size: 13px; color: var(--accent) }
+  .house-estimate { margin: 0; padding-left: 6px }
   .house-estimate strong { font-size: 17px }
+  .house-estimate small { flex-direction: column; gap: 0; font-size: 12px; line-height: 1.3; text-wrap: balance }
   .safety-meter { margin: 4px 0 1px }
   .safety-meter i { height: 6px }
   /* Keep the focused panel and its controls below the sticky estimate. */
@@ -555,7 +570,8 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .record-pair .bill-label { font: 12px var(--sans) }
   .set-vote { margin-top: 7px }
   .set-vote button { min-height: 38px; font-size: 14px }
-  .house-top h3 span { display: block; font-size: 13px; margin-top: 4px }
+  .house-top { flex-wrap: wrap; gap: 4px }
+  .house-top h3 span { font-size: 13px }
   .steps li { gap: 12px }
   .notes { margin-bottom: 28px }
   .sources-row { gap: 8px }
@@ -603,6 +619,9 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
 @media (max-width: 380px) {
   .split .icon, .roll-call .icon { display: none }
   .split { text-decoration: underline }
+  .package { padding-inline: 9px }
+  #estimate { gap: 6px }
+  .house-estimate { padding-left: 4px }
   .amend-card { padding: 12px }
   .effects { letter-spacing: -.01em }
   .effects > span { padding-inline: 6px }
