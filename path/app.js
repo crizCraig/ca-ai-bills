@@ -98,7 +98,7 @@
     const mobile = matchMedia("(max-width: 900px)");
     mobile.onchange = () => { if (!mobile.matches && drawer.open) drawer.close(); };
     $$('a[href^="#"]', document).forEach(a => a.addEventListener("click", e => {
-      const target = $(a.hash + "-h") || $(a.hash);
+      const target = $("section" + a.hash + " h2") || $(a.hash);
       requestAnimationFrame(() => {
         if (!e.defaultPrevented) target?.focus({ preventScroll: true });
       });
@@ -226,21 +226,31 @@
         ${ref("departure", t.departure, "mobile-departure")}</div></div>`);
   }
 
-  // Rank the two chambers separately. A missing record is different from an official non-vote.
-  function category(m) {
-    const votes = bills.map(k => code(m[k]));
-    if (votes.includes("no")) return "no";
-    if (votes.every(v => v === "nv")) return "both";
-    if (votes[1] === "nv") return "recent";
-    if (votes[0] === "nv") return "earlier";
-    return votes.includes("aye") ? "base" : "new";
-  }
+  // Within each group, list the Assembly first and use district order in each chamber.
   const authorIds = new Set(D.authors.map(a => a.id));
-  const eligible = m => m.p === "D" && !authorIds.has(m.id);
-  const priorities = ["no", "both", "recent", "earlier"];
-  const swings = chambers.flatMap(h => priorities.flatMap(group =>
-    inHouse(h).filter(m => eligible(m) && category(m) === group).sort((a, b) => a.d - b.d)));
-  const otherDems = members.filter(m => eligible(m) && category(m) === "new");
+  const eligible = members.filter(m => !m.vacant && !authorIds.has(m.id))
+    .sort((a, b) => a.h.localeCompare(b.h) || a.d - b.d);
+  const democrats = eligible.filter(m => m.p === "D");
+  const tiers = {
+    first: democrats.filter(m => !m.sb1047),
+    republicans: eligible.filter(m => m.p === "R" && code(m.sb53) === "aye"),
+    hesitation: [
+      ...democrats.filter(m => code(m.sb1047) === "no"),
+      ...democrats.filter(m => code(m.sb1047) === "nv"),
+      ...democrats.filter(m => code(m.sb1047) === "aye" && code(m.sb53) === "nv")
+    ]
+  };
+  const swings = Object.values(tiers).flat();
+  function reason(m) {
+    const why = D.swing.why;
+    const prior = code(m.sb1047);
+    const later = code(m.sb53);
+    if (m.p === "R") return prior === "no" ? why.split : why.republican;
+    if (prior === "absent") return later === "aye" ? why.transparency : why.new;
+    if (prior === "no") return why.no;
+    if (prior === "nv") return later === "nv" ? why.both : why.earlier;
+    return why.confirm;
+  }
   const badge = (m, key) => {
     const v = code(m[key]);
     const symbol = { no: "close", aye: "check", nv: "minus" }[v];
@@ -250,34 +260,57 @@
       <span class="badge ${v}">${symbol ? icon(symbol) : ""}${label}</span>
       ${old ? `<small>in ${D.houses[old].name}</small>` : ""}</span>`;
   };
-  function ranking(list, extra = false) {
-    const reason = D.swing.why;
-    return `<div class="ranking ${extra ? "extra" : ""}">
-      <div class="rank-head"><span>${extra ? "" : "#"}</span><span>${ui.legislator}</span>
+  function ranking(key, list) {
+    const t = D.swing;
+    return `<div class="ranking">
+      <div class="rank-head"><span>${ui.legislator}</span>
         <span>${ref("sb1047", D.bills.sb1047)}</span><span>${ref("sb53", D.bills.sb53)}</span>
         <span>${ui.why}</span><span>${ui.outreach}</span></div>
-      <ol>${list.map((m, i) => `<li class="rank-row">
-          <span class="rank">${extra ? "" : String(i + 1).padStart(2, "0")}</span>
+      <ol id="rows-${key}">${list.map(m => `<li class="rank-row">
           ${person(m, true)}
           ${bills.map(k => badge(m, k)).join("")}
-          <span class="reason">${reason[m.id] || reason[category(m)]}</span>
-          ${contact(m)}</li>`).join("")}</ol></div>`;
+          <span class="reason">${reason(m)}</span>
+          ${contact(m)}</li>`).join("")}</ol>
+      ${list.length > 3 ? `<button class="tier-toggle" aria-controls="rows-${key}" aria-expanded="false">
+        <span>${t.show} ${list.length}</span><span>${t.less}</span></button>` : ""}</div>`;
+  }
+  function swingSummary() {
+    const t = D.swing;
+    const strict = m => presetVote(m, "swing");
+    html("swing-summary", pairs(D.houses, (h, house) => {
+      const likely = tally(h, strict);
+      const listed = swings.filter(m => active(m) && m.h === h);
+      const undecided = listed.filter(m => strict(m) === "und").length;
+      const current = tally(h);
+      return `<div class="swing-house">
+        <div><h3>${house.name}</h3>${h === "S" && state.departed ? ref("departure", t.vacancy) : ""}
+          <strong class="status">${gap(house.target - likely)}</strong></div>
+        <p><b>${likely}</b> ${t.likely} · ${t.need} ${house.target} · <b>${listed.length}</b> ${t.onList}</p>
+        <p class="fine">${undecided} ${t.undecided} · ${listed.length - undecided} ${t.confirm}</p>
+        ${current === likely ? "" : `<p class="custom-total">${ui.count} · ${voteStatus(current, house.target)}</p>`}
+      </div>`;
+    }));
   }
   function swingList() {
     const t = D.swing;
-    html("swing", `<div class="section-top">${heading("swing")}<div class="tabs" id="chambers"></div></div>
+    html("swing", `<aside class="deciders" aria-labelledby="deciders-h">
+        <h2 id="deciders-h" tabindex="-1">${t.decisionTitle}</h2>
+        <ul>${t.decisions.map(([role, name, line]) => `<li>
+          <span>${role}</span><h3>${markup(name)}</h3><p>${markup(line)}</p></li>`).join("")}</ul>
+      </aside>
+      <div class="section-top">${heading("swing")}<div class="tabs" id="chambers"></div></div>
       <div class="method-line"><span>${t.disclaimer}</span>
-      <button id="explain" aria-expanded="false" aria-controls="explanation">${t.explain}</button></div>
-      <div id="explanation" class="explanation" hidden>${paragraphs(t.method)}<p>${markup(t.math)}</p></div>
+        <button id="explain" aria-expanded="false" aria-controls="explanation">${t.explain}</button></div>
+      <div id="explanation" class="explanation" hidden>${paragraphs(t.method)}</div>
+      <div id="swing-summary"></div>
+      <p class="gap-note">${t.gapNote}</p>
       <div id="chambers-panel"></div>
       <div class="list-links"><a href="#count" class="btn primary">${t.try} ${icon("arrow")}</a>
       <span>${ref("sb1047", ui.past.sb1047)} &nbsp; ${ref("sb53", ui.past.sb53)}</span></div>
       <aside class="authors" aria-labelledby="authors-h">
         <h3 id="authors-h">${t.authorsTitle}</h3>
         <ul>${D.authors.map(a => `<li>${inspect(a.id, a.label)} <span>${esc(a.role)}</span></li>`).join("")}</ul>
-      </aside>
-      <div id="additional"></div>
-      <p class="committee">${markup(t.committee)}</p>`);
+      </aside>`);
     $("#explain").onclick = e => {
       const block = $("#explanation");
       block.hidden = !block.hidden;
@@ -286,15 +319,25 @@
     const labels = { all: `${ui.all} <span>${swings.length}</span>` };
     chambers.forEach(h => labels[h] = `${D.houses[h].name} <span>${swings.filter(m => m.h === h).length}</span>`);
     tabs("chambers", "Filter outreach by chamber", labels, (filter, panel) => {
-      panel.innerHTML = ranking(swings.filter(m => filter === "all" || m.h === filter));
+      panel.innerHTML = Object.entries(tiers).map(([key, group], i) => {
+        const list = group.filter(m => filter === "all" || m.h === filter);
+        const [title, intro] = t.tiers[key];
+        return `<section class="tier" aria-labelledby="tier-${key}">
+          <h3 id="tier-${key}"><span class="kicker">${t.tier} ${i + 1}</span>${title} <small>${list.length}</small></h3>
+          <p>${list.length ? intro : t.empty} ${key === "first" ? t.work : ""}</p>
+          ${list.length ? ranking(key, list) : ""}
+        </section>`;
+      }).join("");
     });
-    html("additional", details(t.extraTitle, `<p>${markup(t.math)}</p><p>${t.additional}</p>${chambers.map(h => {
-      const group = otherDems.filter(m => m.h === h);
-      const withRecord = inHouse(h).filter(m => m.p === "D" && !group.includes(m) && m.id !== "SD11");
-      const title = t.extraCounts[h].replace("{needed}", D.houses[h].target - withRecord.length).replace("{seats}", group.length);
-      return `<h3>${title}</h3>${ranking(group, true)}`;
-    }).join("")}`));
     $("#swing").addEventListener("click", e => {
+      const toggle = e.target.closest(".tier-toggle");
+      if (toggle) {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", !open);
+        if (open) toggle.closest(".tier").scrollIntoView();
+        else if (!e.detail) $("li:nth-child(4) a", toggle.closest(".ranking")).focus();
+        return;
+      }
       const a = e.target.closest("[data-inspect]");
       if (!a) return;
       e.preventDefault();
@@ -360,10 +403,7 @@
   }
   const presetVote = (m, id) => {
     if (m.vacant || id === "blank") return "und";
-    if (id === "swing") {
-      const base = m.p === "D" && category(m) === "base";
-      return authorIds.has(m.id) || base ? "aye" : "und";
-    }
+    if (id === "swing") return authorIds.has(m.id) || (m.p === "D" && code(m.sb1047) === "aye") ? "aye" : "und";
     if (id === "dems" || id === "party") return m.p === "D" ? "aye" : id === "party" ? "no" : "und";
     const v = code(m[id]);
     return voteKeys.includes(v) ? v : "und";
@@ -374,7 +414,9 @@
     if (!initial) refresh();
   }
   const dots = new Map();
-  const tally = h => inHouse(h).filter(m => active(m) && state.votes.get(m.id) === "aye").length;
+  const tally = (h, vote = m => state.votes.get(m.id)) => inHouse(h).filter(m => active(m) && vote(m) === "aye").length;
+  const gap = need => need <= 0 ? (need ? `${-need} ${ui.spare}` : ui.met) : `${need} ${ui.short}`;
+  const voteStatus = (n, target) => `${n} ${n === 1 ? D.counter.votes.aye.toLowerCase() : ui.ayes} · ${gap(target - n)}`;
   const memberOptions = () => chambers.map(h =>
     `<optgroup label="${D.houses[h].name}">${inHouse(h).filter(m => !m.vacant).map(m =>
       option(m.id, `${m.id} · ${m.name} (${m.p})`)).join("")}</optgroup>`).join("");
@@ -458,7 +500,7 @@
     entries.vacant = ["×", ui.vacant];
     html("legend", pairs(entries, (cls, [symbol, label]) =>
       `<span><i class="dot ${cls}" aria-hidden="true">${symbol}</i>${label}</span>`) +
-      `<span><i class="dot ring" aria-hidden="true"></i>${D.counter.presets.swing[0]}</span>`);
+      `<span><i class="dot ring" aria-hidden="true"></i>${D.swing.ring}</span>`);
   }
   function renderHouse(h) {
     const box = $("#house-" + h);
@@ -487,11 +529,9 @@
       }
     }
     const n = grouped.aye.length;
-    const need = house.target - n;
-    const msg = need <= 0 ? (need ? `${-need} ${ui.spare}` : ui.met) : `${need} ${ui.short}`;
     const status = $(".status", box);
-    status.classList.toggle("reached", need <= 0);
-    status.textContent = `${n} ${n === 1 ? D.counter.votes.aye.toLowerCase() : ui.ayes} · ${msg}`;
+    status.classList.toggle("reached", n >= house.target);
+    status.textContent = voteStatus(n, house.target);
     $(".track div", box).style.width = (n / house.seats * 100) + "%";
     selectMember(state.selected[h]);
   }
@@ -613,6 +653,7 @@
     $("#preset-note").textContent = state.preset ? t.presets[state.preset][1] : t.custom;
     $("#colorby").value = state.color;
     $("#after-jan3").checked = state.departed;
+    swingSummary();
     legend();
     chambers.forEach(renderHouse);
     renderRoster();
@@ -635,6 +676,7 @@
         <span>${a.title}</span>
       </label>
       <p>${a.change}</p>
+      ${a.safeguards ? `<ul class="safeguards">${a.safeguards.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
       <dl class="effects">
         <div><dt>${ui.passage}</dt><dd>${effect.label}</dd></div>
         <div><dt>${ui.safety}</dt><dd>${band(a.safety)}</dd></div>
@@ -695,8 +737,12 @@
     const houses = pairs(D.houses, (h, house) => {
       const base = tally(h);
       const limits = chosen.map(a => D.passage[a.passage][h]);
-      const min = Math.max(0, base + Math.min(0, ...limits.map(v => v[0])));
-      const max = Math.min(inHouse(h).filter(active).length, base + Math.max(0, ...limits.map(v => v[1])));
+      const occupied = inHouse(h).filter(active).length;
+      const [min, max] = [0, 1].map(i => {
+        const effects = limits.map(v => v[i]);
+        const adjusted = base + Math.min(0, ...effects) + Math.max(0, ...effects);
+        return Math.max(0, Math.min(occupied, adjusted));
+      });
       const need = house.target;
       const summary = min >= need ? ui.meets : max < need
         ? `${range(need - max, need - min)} ${ui.short}` : ui.possible;
@@ -704,9 +750,11 @@
         <div><strong>${range(min, max)}</strong> / ${need}</div>
         <small>${ui.from} ${base} · ${summary}</small></div>`;
     });
+    const lowConfidence = chosen.some(a => a.confidence === "Low");
     html("estimate", houses + `<div class="safe-estimate"><span>${D.package.meter}</span><strong>${band(safety)}</strong>
       <div class="safety-meter" aria-hidden="true">${[1, 2, 3].map(n =>
-        `<i class="${n <= safety[0] ? "solid" : n <= safety[1] ? "possible" : ""}"></i>`).join("")}</div></div>`);
+        `<i class="${n <= safety[0] ? "solid" : n <= safety[1] ? "possible" : ""}"></i>`).join("")}</div></div>
+      ${lowConfidence ? `<p class="confidence">${D.package.low}</p>` : ""}`);
     html("chosen", chosen.length ? `<ul>${chosen.map(a => `<li>${a.title}</li>`).join("")}</ul>` : "");
     const packageOption = $("#idea option[value=package]");
     const wasSelected = packageOption.selected;

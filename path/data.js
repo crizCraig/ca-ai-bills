@@ -54,38 +54,50 @@ window.AB1 = {
     { id: "SD05", label: "Sen. Jerry McNerney", role: "Author of two related frontier-AI bills" } // SB 11 and SB 13
   ],
   swing: {
-    disclaimer: "We rank by past votes and list authors separately.",
+    decisionTitle: "Who decides whether it moves",
+    decisions: [
+      ["Governor-elect", "[[panel|Xavier Becerra]]", "He backs shutdown powers and can sign or veto AB 1 once he takes office on [[inauguration|Jan 4, 2027]]."],
+      ["Senate President pro Tempore", "[[limon|Monique Limón]]", "She chairs the [[rules|Rules Committee]], which handles referrals. She backed SB 1047 and SB 53."],
+      ["Assembly Speaker", "[[author|Robert Rivas]]", "He coauthored AB 1 and can help bring it to an Assembly vote."],
+      ["Committee chairs", "Not yet named", "The [[apro|Assembly]] and [[sapro|Senate]] Appropriations committees decide whether costly bills reach the floor."]
+    ],
+    disclaimer: "The strict count includes the five authors and coauthors plus Democrats who backed SB 1047.",
+    vacancy: "SD 11 vacant",
+    gapNote: "In both chambers, the undecided members on this list outnumber the votes needed to close the gap.",
+    likely: "likely ayes", need: "need", onList: "on this list", undecided: "undecided", confirm: "to confirm",
+    tier: "Tier", show: "Show all", less: "Show fewer",
+    tiers: {
+      first: ["Never voted on a bill like AB 1", "Democrats with no SB 1047 record, in district order by chamber."],
+      republicans: ["Republicans who voted for SB 53", "They backed transparency rules. Ask if they would also support independent evaluators and emergency orders."],
+      hesitation: ["Recorded hesitation", "Start with Democrats who voted no or didn’t vote on SB 1047, then confirm support from those who backed it but missed SB 53."]
+    },
+    work: "We’re working on identifying the members most open to persuasion.",
+    empty: "No Republicans now in the Senate voted for SB 53.",
     authorsTitle: "Already carrying the bills",
     explain: "How we ranked them",
     method: [
-      "Start in the **Assembly**, where AB 1 gets its first floor vote. Then look to the **Senate**. Democrats hold enough seats to pass AB 1 in each chamber. We set aside the authors and coauthors listed below, then rank Democrats who voted no or were recorded as not voting on either of two earlier AI measures.",
-      "Within each chamber we put a recorded no first, then two non-votes, then a non-vote on the more recent measure, then one on the earlier measure. Ties go in district order. The two columns show **final floor votes**, including votes in a member’s former chamber.",
-      "[[sb1047|SB 1047 (2024)]] covered safety testing and shutdown duties. [[sb53|SB 53 (2025)]] covered transparency, incident reporting and whistleblowers. A non-vote gives no reason. We keep people who weren’t in office for either vote in a separate list below."
+      "We give the most weight to [[sb1047Text|SB 1047 (2024)]] because it would have required safety testing and the ability to shut down a model. It won [[sb1047|48 Assembly ayes]]. AB 1 needs **54** and goes further by putting state-assigned evaluators inside large labs. [[sb53|SB 53 (2025)]] focused on transparency, incident reporting and whistleblowers. An aye on that bill alone tells us little about support for a shutdown.",
+      "The bills also draw the line for catastrophic risk differently. [[sb53Text|SB 53]] set the threshold for deaths or serious injuries at more than 50 people in a single qualifying incident. [[bill|AB 1]] would cover a foreseeable, material risk that a frontier model materially contributes to even one death or serious injury in a critical safety incident.",
+      "We list Democrats without an SB 1047 record first, then Republicans who backed SB 53. In Tier 3, a recorded no comes before a non-vote. Last come Democrats who backed SB 1047 but missed SB 53. We count them as likely ayes and want to confirm their support. Within each group we start with the Assembly, then the Senate, in district order.",
+      "The records show final floor votes, even in a former chamber. “Not voting” gives no reason. “Not in office” means the member wasn’t in the Legislature then. We list the five authors and coauthors separately. Positions can change. [[becker|Josh Becker]] voted no on SB 1047 and now carries SB 27."
     ],
     why: {
-      AD73: "Only Assembly Democrat here with a recorded no.",
-      AD60: "Only Democrat on the list with two non-votes.",
-      SD34: "Cast both votes while in the Assembly.",
-      SD31: "A Senate aye after an Assembly non-vote.",
-      SD33: "Only Senate Democrat listed as not voting on SB 53.",
-      recent: "Backed testing in 2024. Didn’t vote on reporting in 2025.",
-      earlier: "Backed reporting in 2025 after a 2024 non-vote.",
-      new: "Neither roll call covers this member."
+      transparency: "Backed SB 53’s transparency rules. Wasn’t in office for SB 1047.",
+      new: "New member. No vote on either bill.",
+      republican: "Voted for transparency. Ask about shutdown powers.",
+      split: "Backed SB 53 after voting no on SB 1047. Ask what changed.",
+      no: "A recorded no on SB 1047 makes this a harder conversation.",
+      both: "Recorded as not voting on both bills. Ask where they stand.",
+      earlier: "Backed SB 53 after a non-vote on SB 1047.",
+      confirm: "Probably supportive based on SB 1047. Confirm their vote."
     },
-    extraTitle: "Who else would it take?",
-    math: "With no Republican ayes, Democrats can spare **14 votes in the Assembly** and **five in the Senate**, falling to **four** when [[departure|SD 11 becomes vacant on Jan 3, 2027]]. No single named vote is mathematically required.",
-    additional: "Even if every Democrat with a record on either measure voted aye, the coalition would still need the votes below from Democrats who weren’t in office for either vote, or equivalent support across party lines.",
-    committee: "**Committee leadership pending.** The [[apro|Assembly]] and [[sapro|Senate]] Appropriations committees decide whether costly measures reach a floor vote. Their 2027–28 assignments aren’t set yet.",
-    try: "Try the swing list in the counter",
-    extraCounts: {
-      A: "Assembly · {needed} of {seats} needed",
-      S: "Senate · {needed} of {seats} needed while SD 11 is vacant"
-    }
+    try: "Try the strict count",
+    ring: "On the outreach list"
   },
   counter: {
     intro: "Build a possible coalition for AB 1. Each dot is one seat. Ayes in this exercise are assumptions. We have no confirmed count.",
     presets: {
-      swing: ["Swing list", "Assume all five authors and coauthors listed above vote aye on AB 1, including the two who wrote related bills. Also count Democrats with at least one prior aye unless either roll call shows “No” or “Not voting”. Leave everyone else undecided."],
+      swing: ["Strict count", "Start with the five authors and coauthors listed above. Among other members, count only Democrats who voted aye on SB 1047, even if they missed SB 53. An SB 53 aye alone leaves a member undecided."],
       sb1047: ["SB 1047", "Reuse each current member’s final SB 1047 vote. Leave non-voters and members who weren’t in office undecided."],
       sb53: ["SB 53", "Reuse each current member’s final SB 53 vote. Leave non-voters and members who weren’t in office undecided."],
       dems: ["Democrats aye", "Count every Democrat as an aye and leave Republicans undecided."],
@@ -95,7 +107,7 @@ window.AB1 = {
     votes: { aye: "Aye", und: "Undecided", no: "No" },
     custom: "Your custom count. Choose a preset to replace the votes in both chambers.",
     vacancy: "Count SD 11 as vacant from [[departure|Jan 3, 2027]]",
-    help: "Drag a dot to a row or tap to see both votes and set your own. A ring marks the swing list.",
+    help: "Drag a dot to a row or tap to see both votes and set your own. Rings mark everyone on the outreach list, including likely ayes to confirm.",
     keyboard: "Tab to a chamber. Move with the arrow keys. Press **A** for aye, **U** for undecided or **N** for no. Enter selects a member.",
     past: "Aye and no are votes. “Not voting” is a roll-call entry. “Not in office” means the member wasn’t in the Legislature then. The counter leaves both groups undecided in the roll-call presets.",
     copy: "Copy link to count",
@@ -110,7 +122,8 @@ window.AB1 = {
     modest: { label: "Modest gain", A: [0, 4], S: [0, 2] },
     small:  { label: "Small gain", A: [0, 2], S: [0, 1] },
     flat:   { label: "No clear change", A: [0, 0], S: [0, 0] },
-    cost:   { label: "Small loss", A: [-2, 0], S: [-1, 0] }
+    cost:   { label: "Small loss", A: [-2, 0], S: [-1, 0] },
+    major:  { label: "Moderate to large loss", A: [-8, -4], S: [-4, -2] }
   },
   safety: ["Unchanged", "Small", "Medium", "High"],
   package: {
@@ -120,12 +133,14 @@ window.AB1 = {
     heading: "Your amendments",
     caption: "Estimated ayes against the urgency thresholds",
     meter: "Safety gain if enacted",
-    note: "Our estimates assume the same people may respond to several changes. We use the strongest effect in each direction, without adding votes.",
+    low: "Low confidence in the vote effect",
+    note: "The same people may respond to several changes. We use the strongest gain and loss at each end of the range to avoid counting votes twice.",
     detail: "How these estimates work",
     method: [
       "We rate each proposed change against AB 1 as introduced. For passage, we weigh implementation costs and whether the change addresses a public objection. For safety, we ask what harm it could prevent and whether evaluators or the state could act in time.",
       "We translate a small effect into **0–2 Assembly votes and 0–1 Senate vote**, in either the indicated positive or negative direction. A modest gain is **0–4 and 0–2**. A neutral change leaves the starting count alone. These are illustrative ranges we chose, with a wider range for the larger chamber. There is no polling behind them.",
-      "For a combination, take the largest possible gain and largest possible loss separately, bounded by zero and occupied seats. Apply that range to the ayes in the counter. We never move named members. Safety shows the strongest selected benefit band, without adding overlapping benefits.",
+      "For the emergency pause across large labs we model a **moderate to large loss of 4–8 Assembly votes and 2–4 Senate votes**. We have low confidence in the size of that loss.",
+      "At each end of the range, apply the strongest gain and the strongest loss to the ayes in the counter. Keep the result between zero and the number of occupied seats. We never move named members. Safety shows the strongest selected benefit, without adding overlapping benefits.",
       "Confidence describes our assessment of the change and its practical effects. The vote ranges are uncertain throughout. Source links document the starting provisions and public debate. The proposed edits and ratings are our judgments."
     ]
   },
@@ -145,6 +160,21 @@ window.AB1 = {
       why: "A staffed program can examine high-risk models before release. We see little reason for this staffing change alone to shift votes.",
       ask: "Make sure qualified independent evaluators can begin work on day one and continue without interruption.",
       basis: "[[bill|AB 1 §22757.12.7]] · [[registry|Auditor registry]]"
+    },
+    {
+      id: "pause", title: "Pause all large AI labs in an emergency",
+      change: "If the state can stop only one lab at a time, the lab that reports a problem is the easiest to stop. Its competitors can keep going. Pausing every covered lab together removes that penalty for honesty and stops a race to the bottom.",
+      safeguards: [
+        "California’s Office of Emergency Services could issue a single order to every lab covered by AB 1’s evaluator rules. A developer qualifies if it and its affiliates spent over $100 million on frontier AI research and development in the past 12 months or expect to cross that threshold by the end of training.",
+        "The Governor must first proclaim a state of emergency. The office must find in writing that the danger is immediate, all covered companies share it and narrower orders would fall short.",
+        "Only frontier model training and internal AI research and development would pause. Customer services keep running unless the findings cover them. Safety monitoring, security and evaluation continue.",
+        "The order expires after 14 days unless the office renews it with updated written findings. It ends earlier if the findings no longer hold, the emergency ends or a court orders it lifted.",
+        "Each company gets a hearing before an independent judge within 7 days and a written decision within 5 days after the hearing. Companies can seek immediate court review."
+      ],
+      passage: "major", safety: [3, 3], confidence: "Low",
+      why: "Shutdown requirements for individual labs were a central fight over SB 1047. We expect an order covering all large labs to cost more votes.",
+      ask: "A lab that reports a danger shouldn’t lose ground to its competitors. Let California pause frontier training and internal AI research and development at all labs under AB 1’s evaluator rules at once. Require the Governor to proclaim a state of emergency and the state to find in writing that every lab shares an immediate danger that narrower orders cannot address. Keep monitoring and evaluation running, and preserve customer services unless the findings cover them. Require updated findings to renew after 14 days, an independent judge to hear each lab within 7 days and a written decision within 5 days after the hearing.",
+      basis: "[[bill|AB 1 §§22757.11, 22757.12.7 and 22757.13.7]] · [[shutdown|SB 1047 debate]] · [[court|Court review]]"
     },
     {
       id: "drills", title: "Test the off switch",
@@ -264,7 +294,7 @@ window.AB1 = {
     title: "What went into the list",
     notes: [
       "We match the current roster to the Legislature’s final floor roll calls. [[sb1047|SB 1047]] received 48 Assembly ayes on Aug 28, 2024 and 30 Senate ayes on Aug 29. [[sb53|SB 53]] received 59 Assembly ayes on Sep 12, 2025 and 29 Senate ayes on Sep 13. A member who changed chambers keeps the record from the chamber where they voted.",
-      "We exclude [[bill|AB 1’s author and coauthors]] from the swing list. We also exclude [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills on Dec 7, 2026. We rank the remaining Democrats with a no or non-vote by chamber, voting record and district. Members without either record appear separately.",
+      "The strict count includes [[bill|AB 1’s author and coauthors]], [[becker|Josh Becker]] and [[mcnerney|Jerry McNerney]], who introduced related frontier-AI bills, plus other Democrats who backed SB 1047. We keep the authors off the outreach list. The list starts with Democrats without an SB 1047 record, followed by Republicans who backed SB 53 and Democrats with a no or non-vote on SB 1047. We include SB 1047 supporters who missed SB 53 for confirmation only.",
       "The counter defaults to the expected [[departure|SD 11 vacancy]] from Jan 3, 2027. Vacant seats have no vote and still count toward full membership. The directory uses the [[assembly|Assembly]] and [[senate|Senate]] rosters as of Dec 18, 2026."
     ],
     caveatTitle: "Why we might be wrong",
@@ -279,7 +309,8 @@ window.AB1 = {
     mapMethod: "We generated these maps on {date}. We name one county if it covers at least 80% of the district’s area, including water. Otherwise we list the top two counties by area and add more as needed to cover a majority.",
     groups: [
       ["AB 1 and its authors", ["bill", "author", "bulk"]],
-      ["Seats and roll calls", ["assembly", "senate", "departure", "sb1047", "sb53"]],
+      ["Leadership and referrals", ["inauguration", "limon", "rules", "referrals"]],
+      ["Seats and prior bills", ["assembly", "senate", "departure", "sb1047", "sb53", "sb1047Text", "sb53Text", "shutdown"]],
       ["Procedure and timing", ["iv", "ii", "sos", "calendar", "apro", "sapro"]],
       ["Safety and implementation", ["registry", "court", "panel", "control", "cost"]]
     ]
@@ -292,9 +323,16 @@ window.AB1 = {
     bulk: ["Legislature bulk data", "https://downloads.leginfo.legislature.ca.gov/"],
     assembly: ["Assembly roster", "https://www.assembly.ca.gov/assemblymembers"],
     senate: ["Senate roster", "https://www.senate.ca.gov/senators"],
+    inauguration: ["Becerra takes office", "https://www.kalw.org/bay-area-news/2026-12-02/newsom-raises-possibility-of-calling-special-legislative-session-for-wildfire-liability-and-ai"],
+    limon: ["Senate President pro Tempore", "https://sd21.senate.ca.gov/news/2025/november/senate-president-pro-tempore-monique-limon-has-taken-oath-office-leader"],
+    rules: ["Senate Rules Committee", "https://www.senate.ca.gov/senators/senate-leadership"],
+    referrals: ["Bill referrals", "https://www.senate.ca.gov/citizens-guide/glossary-terms"],
     departure: ["SD 11 vacancy", "https://sfstandard.com/2026/12/09/power-play-2027-elections-explained/"],
     sb1047: ["SB 1047 roll calls", "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202320240SB1047"],
     sb53: ["SB 53 roll calls", "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB53"],
+    sb1047Text: ["SB 1047 text", "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1047"],
+    sb53Text: ["SB 53 text", "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53"],
+    shutdown: ["Assembly analysis of SB 1047", "https://apcp.assembly.ca.gov/system/files/2024-06/sb-1047-wiener-apcp-analysis_0.pdf#page=17"],
     iv: ["California Constitution, art. IV", "https://ballotpedia.org/Article_IV,_California_Constitution"],
     ii: ["California Constitution, art. II", "https://ballotpedia.org/Article_II,_California_Constitution"],
     sos: ["Referendums", "https://www.sos.ca.gov/elections/ballot-measures/referendum"],

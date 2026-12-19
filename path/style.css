@@ -176,15 +176,40 @@ h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spac
 .threshold-note > .icon { margin-top: 2px }
 .threshold-note a { white-space: nowrap; margin-left: .2em }
 
-/* Ranked list */
+/* Decision makers and outreach */
 #swing { margin-top: 38px }
-.method-line { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 14px; color: var(--muted); margin: 8px 0 19px }
+.deciders { margin-bottom: 38px }
+.deciders ul { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; gap: 10px; padding: 0; margin: 16px 0 0 }
+.deciders li { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 15px; line-height: 1.45 }
+.deciders li > span { display: block; font-size: 12px; color: var(--muted); font-weight: 550 }
+.deciders h3 { margin: 4px 0 7px; font: 640 17px/1.27 var(--sans); letter-spacing: -.02em }
+.deciders h3 a { color: var(--accent); text-decoration: none }
+.deciders h3 a:hover { text-decoration: underline }
+.deciders p { font-size: 13.5px }
+.deciders p a { white-space: nowrap }
+.method-line { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 14px; color: var(--muted); margin: 8px 0 15px }
 #explain { font-size: inherit; color: var(--accent); display: inline-flex; align-items: center; gap: 9px }
-#explain::after, summary::after { content: ""; width: .44em; height: .44em; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); display: inline-block; flex: none }
-#explain[aria-expanded="true"]::after, details[open] > summary::after { transform: translateY(2px) rotate(225deg) }
+#explain::after, summary::after, .tier-toggle::after { content: ""; width: .44em; height: .44em; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); display: inline-block; flex: none }
+#explain[aria-expanded="true"]::after, details[open] > summary::after, .tier-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg) }
 .explanation { background: var(--wash); padding: 21px 24px; font-size: 15px; margin-bottom: 18px; border-radius: 10px }
+#swing-summary { display: grid; grid-template-columns: 1fr 1fr; background: var(--wash); border-radius: 11px; padding: 14px 0; font-size: 15px; font-variant-numeric: tabular-nums }
+.swing-house { padding: 0 21px }
+.swing-house + .swing-house { border-left: 1px solid var(--rule) }
+.swing-house > div { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.swing-house h3 { font: 650 17px/1.35 var(--sans); letter-spacing: -.02em }
+.swing-house a { font-size: 12px; color: var(--muted) }
+.swing-house .status { margin-left: auto }
+.swing-house p { margin-top: 3px }
+.swing-house .custom-total { color: var(--accent); font-size: 13px; font-weight: 600 }
+.gap-note { margin-top: 9px; font-size: 14px }
+.tier { margin-top: 32px }
+.tier h3 { display: flex; align-items: center; gap: 11px; font-size: 23px }
+.tier .kicker { background: var(--tint); padding: 5px 9px; border-radius: 5px; white-space: nowrap }
+.tier h3 small { color: var(--muted); font: 550 13px var(--mono); background: var(--wash); border-radius: 6px; padding: 5px 8px }
+.tier > p { color: var(--muted); font-size: 14px; margin: 8px 0 13px }
+.tier-toggle { display: none }
 .ranking { background: var(--panel); border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow) }
-.rank-head, .rank-row { display: grid; grid-template-columns: 30px minmax(157px,1.07fr) minmax(89px,.54fr) minmax(89px,.54fr) minmax(138px,1.22fr) 83px; gap: 12px; align-items: center; padding: 14px 21px }
+.rank-head, .rank-row { display: grid; grid-template-columns: 1.12fr minmax(105px,.5fr) minmax(105px,.5fr) 1.22fr 83px; gap: 12px; align-items: center; padding: 14px 21px }
 .rank-head, .roster-head { background: var(--wash); color: var(--muted); font: 600 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .065em; padding-block: 12px; border-radius: 12px 12px 0 0 }
 .rank-head a { color: inherit; text-decoration: none }
 .rank-head a:hover { color: var(--accent); text-decoration: underline }
@@ -194,7 +219,6 @@ h1 em { color: var(--accent); white-space: nowrap; font-weight: 550; letter-spac
 .rank-row { border-top: 1px solid var(--line); line-height: 1.42 }
 .rank-row:last-child { border-radius: 0 0 12px 12px }
 .rank-row:hover { background: var(--hover) }
-.rank { font: 500 14px var(--mono); color: var(--muted) }
 .person { display: flex; align-items: center; gap: 10px }
 .locator { flex: none; width: 48px; height: 54px; fill: var(--accent); fill-rule: evenodd }
 .locator .california { fill: var(--muted); fill-opacity: .12; stroke: var(--muted); stroke-opacity: .85; stroke-width: 22; stroke-linejoin: round }
@@ -227,8 +251,6 @@ summary::-webkit-details-marker { display: none }
 summary:hover { color: var(--accent) }
 .details-body { font-size: 15px; padding: 0 20px 20px }
 .details-body h3 { margin: 24px 0 12px; font-size: 20px }
-.extra .rank-head, .extra .rank-row { grid-template-columns: 0 minmax(140px,1fr) repeat(2, minmax(90px,.57fr)) 1fr 80px; padding-left: 6px }
-.committee { font-size: 14px; color: var(--muted) }
 
 /* Editable coalition */
 .control-box, .house, .amend-card, .package, .routes article, .builder {
@@ -308,6 +330,10 @@ input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; f
 .switch-row input:checked { background: var(--button) }
 .switch-row input:checked::before { transform: translateX(17px); background: var(--onbutton) }
 .amend-card p { margin: 10px 0 0; font-size: 15px }
+.safeguards { margin-top: 14px; padding-left: 19px; font-size: 14px }
+.safeguards li + li { margin-top: 7px }
+.safeguards li::marker { color: var(--accent) }
+.confidence { grid-column: 1/-1; color: var(--nv); font-size: 13px; font-weight: 550 }
 .effects { display: grid; grid-template-columns: 1.12fr 1.22fr 1fr; gap: 12px; margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line) }
 .effects dt { color: var(--muted); font-size: 12px }
 .effects dd { color: var(--ink); font-size: 14px; font-weight: 600 }
@@ -375,7 +401,9 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
 }
 @media (max-width: 1160px) {
   :root { --gutter: 3.5vw }
-  .rank-head, .rank-row { padding-inline: 14px; gap: 10px; grid-template-columns: 26px 1.12fr 99px 99px 1fr 74px }
+  .deciders ul { grid-template-columns: repeat(2, 1fr) }
+  .swing-house { padding-inline: 14px; font-size: 14px }
+  .rank-head, .rank-row { padding-inline: 14px; gap: 10px; grid-template-columns: 1.12fr 99px 99px 1fr 74px }
   .person small { font-size: 12px }
   .diagram { width: 32% }
   .board { grid-template-columns: 1fr 248px; gap: 14px }
@@ -395,15 +423,18 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .authors { grid-template-columns: 1fr; gap: 12px }
 }
 @media (min-width: 901px) and (max-width: 1030px), (max-width: 750px) {
-  .rank-head, .extra .rank-head, .roster-head { display: none }
-  .rank-row, .extra .rank-row { grid-template-columns: 28px 1fr 1fr auto; gap: 11px 10px; padding: 17px 21px }
+  .rank-head, .roster-head { display: none }
+  .rank-row { grid-template-columns: 1fr 1fr auto; gap: 11px 10px; padding: 17px 21px }
   .rank-row:first-child { border: 0; border-radius: 12px 12px 0 0 }
-  .rank-row .person { grid-column: 2/4 }
-  .rank-row .contact { grid-column: 4; grid-row: 1 }
-  .rank-row .record { grid-column: 2; align-self: start }
-  .rank-row .record + .record { grid-column: 3/5 }
+  .rank-row .person { grid-column: 1/3 }
+  .rank-row .contact { grid-column: 3; grid-row: 1 }
+  .rank-row .record { grid-column: 1; align-self: start }
+  .rank-row .record + .record { grid-column: 2/4 }
   .bill-label { display: inline-block; margin-right: 5px; font-size: 12px; color: var(--muted) }
-  .reason { grid-column: 2/5 }
+  .reason { grid-column: 1/-1 }
+  .tier-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); width: 100%; min-height: 45px; font-size: 14px; color: var(--accent) }
+  .ranking:has(.tier-toggle[aria-expanded="false"]) li:nth-child(n+4),
+  .tier-toggle[aria-expanded="false"] span:last-child, .tier-toggle[aria-expanded="true"] span:first-child { display: none }
   .roster-row { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 12px 0; align-items: start }
   .roster-row > span:first-child { grid-column: 1/-1 }
   .roster-row .bill-label { display: block; margin-bottom: 5px }
@@ -426,7 +457,7 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .house-estimate strong { font-size: 17px }
   .safety-meter { margin: 4px 0 1px }
   .safety-meter i { height: 6px }
-  .switch-row input, #goals button { scroll-margin-top: 145px }
+  .switch-row input, #goals button { scroll-margin-top: 160px }
   .notes { gap: 22px }
 }
 @media (max-width: 900px) {
@@ -470,25 +501,30 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .threshold-note { font-size: 12px }
   .math { padding: 14px 0 }
   .section-top { flex-wrap: wrap; gap: 11px }
-  #swing { margin-top: 27px; display: flex; flex-direction: column }
-  #swing .section-top { display: contents }
-  #swing h2 { order: -2 }
-  .method-line { order: -1; margin: 7px 0 13px; font-size: 13px; gap: 2px 12px }
+  #swing { margin-top: 27px }
+  .deciders { margin-bottom: 28px }
+  .deciders ul { gap: 8px; margin-top: 12px }
+  .deciders li { padding: 12px }
+  .deciders h3 { font-size: 16px }
+  .deciders p { font-size: 13px }
+  .method-line { margin: 10px 0 12px; font-size: 13px; gap: 2px 12px }
+  #swing-summary { grid-template-columns: 1fr; padding: 0 14px }
+  .swing-house { padding: 11px 0 }
+  .swing-house + .swing-house { border: 0; border-top: 1px solid var(--line) }
+  .swing-house h3 { font-size: 16px }
+  .swing-house p { margin-top: 1px }
+  .gap-note, .tier > p { font-size: 13px }
+  .tier { margin-top: 22px }
+  .tier h3 { font-size: 21px; gap: 8px }
+  .tier h3 small { margin-left: auto }
+  .tier .kicker { font-size: 11px; padding: 4px 7px }
   .tabs { width: 100% }
   .tabs button { padding: 8px; min-height: 36px }
-  #chambers { margin-bottom: 12px }
   .list-links { flex-wrap: wrap }
   .authors { padding: 16px 13px }
   .authors ul { font-size: 13px }
   .authors li { display: block }
   .authors span::before { content: "· "; color: var(--muted) }
-  .extra .rank-row { padding-inline: 12px; grid-template-columns: 1fr 1fr auto }
-  .extra .rank { display: none }
-  .extra .person { grid-column: 1/3 }
-  .extra .rank-row .contact { grid-column: 3 }
-  .extra .rank-row .record { grid-column: 1 }
-  .extra .rank-row .record + .record { grid-column: 2/4 }
-  .extra .reason { grid-column: 1/-1 }
   .control-box, .house, .builder { padding: 16px }
   .control-row { gap: 12px }
   .board, .fields, .notes, .sources-row { grid-template-columns: minmax(0,1fr) }
@@ -514,9 +550,8 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .hero-text .kicker { grid-column: 1/-1 }
   .hero-text p { margin-top: 0; font-size: 15px; line-height: 1.48 }
   .capitol { grid-area: 2/2 }
-  .rank-row { grid-template-columns: 20px 1.5fr 1fr auto; gap: 10px 7px; padding: 15px 13px }
-  .rank-row .record { grid-column: 1/3 }
-  .rank-row .reason { grid-column: 1/-1; font-size: 13px }
+  .rank-row { grid-template-columns: 1.5fr 1fr auto; gap: 10px 7px; padding: 15px 13px }
+  .rank-row .reason { font-size: 13px }
   .badge { font-size: 12px; padding: 4px 6px; gap: 3px }
   .badge .icon { width: 11px; height: 11px }
   .bill-label { font-size: 11.5px; margin-right: 2px }
@@ -524,7 +559,6 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
   .locator { width: 44px; height: 50px }
   .person a { font-size: 15px }
   .person small { font-size: 12px; margin-top: 2px }
-  .rank { align-self: start; font-size: 13px; padding-top: 3px }
   .rank-row .contact { gap: 1px; font-size: 12.5px }
   .rank-row .record + .record { text-align: right }
   .list-links a.btn { width: 100% }
@@ -557,6 +591,8 @@ footer { border-top: 1px solid var(--rule); padding: 24px 0 45px; margin-top: 45
 }
 @media (max-width: 370px) {
   :root { --gutter: 14px }
+  .deciders ul { grid-template-columns: 1fr }
+  .swing-house { font-size: 13px }
   .mobile-brand { font-size: 14px }
   #open-menu { gap: 3px; font-size: 13px }
   .tabs button { font-size: 12px; padding-inline: 5px }
