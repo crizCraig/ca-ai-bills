@@ -27,7 +27,7 @@ window.AB1 = {
   ],
   hero: {
     title: "How to pass",
-    lead: "AB 1 would put independent evaluators inside the largest AI labs and give California the power to stop unsafe work. We want to keep both protections.",
+    lead: "We’re aiming for an **Assembly floor vote by the end of January 2027** and a **Senate vote in spring 2027**. AB 1 would put independent evaluators inside the largest AI labs and give California the power to stop unsafe work. We want to keep both protections.",
     rule: "AB 1’s urgency clause requires two-thirds of all seats, even with vacancies. The Assembly votes first.",
     departure: "SD 11 vacant from Jan 3, 2027",
     citation: "[[iv|Cal. Const. art. IV §8(d)]]",
@@ -196,19 +196,20 @@ window.AB1 = {
     }
   ],
   route: {
-    intro: "**Our recommendation is to keep urgency in the regular session.** It gives AB 1 an immediate start and protects it from a referendum. We’d also fund state oversight in the June 2027 budget.",
+    intro: "**Our target is an Assembly floor vote by the end of January 2027.** We recommend keeping the urgency clause in the regular session so AB 1 can take effect immediately and avoid a referendum. We’d also fund state oversight in the June 2027 budget.",
     steps: [
-      ["Committee review", "AB 1 was introduced on Dec 7, 2026 and can be heard from Jan 7, 2027. [[bulk|Legislative records]]"],
-      ["Assembly, then Senate", "Each chamber votes separately on the urgency clause and AB 1. Both votes need two-thirds. [[iv|Article IV §8(d)]]"],
-      ["Governor’s decision", "The Governor can sign or veto AB 1. With urgency, the law takes effect on enactment. [[iv|Article IV §§8, 10]]"]
+      ["Committee review", "We want committees to hear amendments in January 2027. Hearings can begin on **Jan 7, 2027**, 31 days after AB 1 was introduced on Dec 7, 2026. [[bulk|Legislative records]]"],
+      ["Assembly floor vote", "We’re aiming for a vote **by the end of January 2027**. The Assembly votes separately on the urgency clause and the bill. Each needs **54 of 80 votes**. [[iv|Article IV §8(d)]]"],
+      ["Senate floor vote", "Our next target is a Senate vote in **spring 2027**. The urgency clause and the bill each need **27 of 40 votes** in separate roll calls. [[iv|Article IV §8(d)]]"],
+      ["Governor’s decision", "The Governor can sign or veto AB 1. As an urgency bill, it takes effect as soon as the Governor signs it. [[iv|Article IV §§8, 10]]"]
     ],
     options: [
       {
         title: "Regular session with urgency", label: "Recommended",
-        votes: "54 Assembly · 27 Senate",
-        detail: "We’re using Jan 31, 2028 as the working deadline for AB 1 to clear the Assembly. Aim for a vote in 2027 so oversight can start sooner.",
-        when: "Immediate effect. No referendum.",
-        sources: "[[iv|Article IV §10(c)]] · [[calendar|Calendar]]"
+        votes: "Assembly 54 of 80 · Senate 27 of 40",
+        detail: "We’re aiming for an Assembly floor vote by the end of January 2027, then a Senate vote in spring 2027. That leaves just a few weeks for committees to hear amendments.",
+        when: "AB 1 takes effect as soon as the Governor signs it. No referendum.",
+        sources: "[[iv|Article IV §8]] · [[ii|Article II §9]]"
       },
       {
         title: "Special session", label: "Governor’s call",
@@ -225,6 +226,7 @@ window.AB1 = {
         sources: "[[iv|Article IV §8]] · [[calendar|Calendar]]"
       }
     ],
+    limit: "Jan 31, 2028 is the latest the Assembly could act under the Legislature’s rules. We’re not planning around it. [[iv|Article IV §10(c)]]",
     title: "Why a referendum matters",
     referendum: "Without urgency, opponents could ask voters to reject AB 1. Once officials report enough signatures in the initial count, the law goes on hold. If verification falls short, the hold ends. If the petition qualifies, the law stays on hold until voters decide. For a 2027 law, that could mean waiting until November 2028.",
     sources: "[[ii|Article II §9]] · [[sos|Secretary of State’s guide to referendums]]"

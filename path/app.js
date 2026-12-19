@@ -190,7 +190,7 @@
   function hero() {
     const t = D.hero;
     $("#hero").insertAdjacentHTML("afterbegin", `<div class="hero-text"><div class="kicker">${D.session}</div>
-      <h1>${t.title} <em>${D.name}</em></h1><p>${t.lead}</p></div>`);
+      <h1>${t.title} <em>${D.name}</em></h1><p>${markup(t.lead)}</p></div>`);
     $("#hero").insertAdjacentHTML("afterend", `<div class="math">
       ${pairs(D.houses, (h, house) => {
         const ms = inHouse(h);
@@ -711,6 +711,7 @@
         <div class="kicker">${route.label}</div>
         <h3>${route.title}</h3><strong>${route.votes}</strong><p>${route.detail}</p>
         <p class="when">${route.when}</p><div class="basis">${markup(route.sources)}</div></article>`).join("")}</div>
+      <p class="basis">${markup(t.limit)}</p>
       <div class="callout"><h3>${t.title}</h3><p>${t.referendum}</p><div class="basis">${markup(t.sources)}</div></div>`);
   }
 
